@@ -57,7 +57,7 @@
 "4006363100841";Nein;"Küchenfenster Leinsamen 1kg";"Lebensmittel";"Saaten, Kerne & Nüsse";"Leinsamen";"Küchenmeister";"E-Foodservice";"";1;1;"kg";2026-12-21;2,99;2,99
 "4061418221797";Ja;"bio Zucchini 500g";"Lebensmittel";"Gemüse";"Zucchini";"bio";"Aldi Süd";"";1;0,5;"kg";2026-12-21;1,79;3,58
 "4061462145568";Ja;"Bio Spitzpaprika rot, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz)";"bio";"Aldi Süd";"";1;0,18;"kg";2026-12-21;1,99;11,06
-"4003751060169";Nein;"Alpenhain Back-Camembert classic, 200g";"Lebensmittel";"Molkereiprodukte";"Back-Camembert";"Alpenhain";"Aldi Süd";"https://www.aldi-sued.de/produkt/alpenhain-back-kaese-200-g-camembert-000000000692833001";1;0,2;"kg";2026-12-21;1,99;9,95
+"4003751060169";Nein;"Alpenhain Back-Camembert classic, 200g";"Lebensmittel";"Käse";"Back-Camembert";"Alpenhain";"Aldi Süd";"https://www.aldi-sued.de/produkt/alpenhain-back-kaese-200-g-camembert-000000000692833001";1;0,2;"kg";2026-12-21;1,99;9,95
 "4061458271370";Nein;"Baden-Württembergischer Chicorée aus Deutschland, Klasse I, 500g";"Lebensmittel";"Gemüse";"Chicorée";"Birkenhof Gemüse GmbH & Co. KG";"Aldi Süd";"";1;0,5;"kg";2026-12-21;1,69;3,38
 "4061463761101";Nein;"Back Family Haselnusskerne ganz, 200g";"Lebensmittel";"Saaten, Kerne & Nüsse";"Haselnuss (ganz)";"Back Family";"Aldi Süd";"";1;0,2;"kg";2026-12-21;2,99;14,95
 "4061461689087";Nein;"Walnusskerne naturbelassen, 200g";"Lebensmittel";"Saaten, Kerne & Nüsse";"Walnusskerne";"Marsch Importhandels-GmbH";"Aldi Süd";"";1;0,2;"kg";2026-12-21;1,99;9,95
@@ -90,7 +90,7 @@
 "5000281080765";Nein;"Talisker Single Malt Scotch Whisky, 10 Jahre, 45,8% vol, 700ml";"Getränke";"Spirituosen";"Whisky";"Talisker";"E Center";"";1;0,7;"l";2026-12-21;29,99;42,84
 "4104420018709";Ja;"Alnatura Dinkel gepufft mit Honig, 200g";"Lebensmittel";"Cerealien";"Dinkel (gepufft)";"Alnatura";"E Center";"";1;0,2;"kg";2026-12-21;2,29;11,45
 "4007656023106";Nein;"Schwarzwald Sprudel, Mineralwasser still, 12x0,7l";"Getränke";"Kaltgetränke";"Wasser";"Schwarzwald Sprudel";"E Center";"";12;0,7;"l";2026-12-21;4,49;0,53
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Ferrero";"REWE";"https://www.rewe.de/produkte/nutella-750g-75g/9205233";1;0,825;"kg";2026-12-20;5,79;7,02
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g-75g/9205233";1;0,825;"kg";2026-12-20;5,79;7,02
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"REWE";"https://www.rewe.de/produkte/nutella-450g/900852";1;0,45;"kg";2026-12-20;3,99;8,87
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2026-12-20;5,79;7,72
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-75-g-000000000000621449";1;0,825;"kg";2026-12-20;5,79;7,02
@@ -5847,219 +5847,219 @@
 "0813497006215";Nein;"BUMBU Rum, 40 %, 0,7 l";"Getränke";"Spirituosen";"Rum";"BUMBU";"Aldi Süd";"https://www.aldi-sued.de/de/p.bumbu-rum----l.000000000000700498.html";1;0,7;"l";2025-12-15;27,99;39,99
 "0813497006215";Nein;"BUMBU Rum, 40 %, 0,7 l";"Getränke";"Spirituosen";"Rum";"BUMBU";"Aldi Süd";"https://www.aldi-sued.de/de/p.bumbu-rum----l.000000000000700498.html";1;0,7;"l";2025-12-08;27,99;39,99
 "0813497006215";Nein;"BUMBU Rum, 40 %, 0,7 l";"Getränke";"Spirituosen";"Rum";"BUMBU";"Kaufland";"";1;0,7;"l";2025-05-17;29,99;42,84
-"?";Nein;"Bionella Nuss-Nougat-Creme 400 g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Bionella";"Marktkauf";"";1;0,25;"kg";2025-04-25;3,49;13,96
-"?";Nein;"Bionella Nuss-Nougat-Creme 400 g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Bionella";"Marktkauf";"";1;0,4;"kg";2025-04-25;3,49;8,72
-"?";Nein;"MILKA Haselnusscreme 350g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"MILKA";"Kaufland";"";1;0,35;"kg";2025-02-11;2,59;7,40
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/ferrero-nutella-1000g/175156";1;1;"kg";2026-04-06;6,89;6,89
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-22;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-12;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-10;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-04;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/ferrero-nutella-1000g/175156";1;1;"kg";2025-10-25;6,89;6,89
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-10-20;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-10-17;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-10-06;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"";1;1;"kg";2025-12-15;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-12-08;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Marktkauf";"";1;1;"kg";2025-06-12;6,49;6,49
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-05-25;14,21;14,21
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"";1;1;"kg";2025-01-18;6,39;6,39
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;1;"kg";2025-04-27;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Marktkauf";"";1;1;"kg";2025-03-22;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-02-06;12,68;12,68
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-01-25;16,01;16,01
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella,";"Lidl";"";1;1;"kg";2026-11-09;7,49;7,49
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-29;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-15;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-09;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-01;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-08-25;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-07-25;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Lidl";"";1;1;"kg";2024-12-26;6,39;6,39
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-28;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-22;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,45;"kg";2026-05-22;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-13;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-08;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-04;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-04-20;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-04-11;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-04-06;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-23;1,99;4,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-16;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-09;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-06;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-02-23;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-02-16;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-02-08;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-27;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-23;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-12;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-05;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-09-24;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-09-11;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-09-03;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-24;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,45;"kg";2026-08-19;3,49;7,76
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-17;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,45;"kg";2026-08-13;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-10;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-03;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-07-20;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-07-13;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-07-06;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-06-29;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,45;"kg";2026-06-20;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-06-15;2,79;6,20
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-06-08;3,99;8,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,45;"kg";2025-04-14;1,99;4,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,45;"kg";2025-04-11;3,49;7,76
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2026-03-09;3,89;8,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2026-02-06;3,89;8,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-05-12;3,89;8,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-02-20;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2026-07-06;4,29;9,53
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-09-29;3,89;8,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-08-29;3,89;8,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Netto";"";1;0,45;"kg";2026-04-20;2,49;5,53
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Netto";"";1;0,45;"kg";2025-01-07;2,49;5,53
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2026-04-20;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Norma";"";1;0,45;"kg";2025-11-05;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-450g/900852";1;0,45;"kg";2025-10-25;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-14;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-11;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-07;5,24;11,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-03-03;5,24;11,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-02-20;5,33;11,84
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-09-29;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2024-12-25;5,33;11,84
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Marktkauf";"";1;0,45;"kg";2024-11-25;2,99;6,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-05-25;3,39;7,53
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-05-12;3,39;7,53
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-04-28;3,49;7,76
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-04-07;3,49;7,76
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-03-15;4,89;10,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-03-03;3,49;7,76
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-02-20;4,89;10,87
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-02-03;2,79;6,20
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-01-23;3,49;7,76
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2024-12-31;3,49;7,76
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-11-10;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-500g/910968";1;0,5;"kg";2025-04-30;3,49;6,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-11-04;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-10-20;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-10-17;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-10-06;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2026-01-23;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2026-01-16;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2026-01-10;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-30;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-22;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-15;2,22;4,44
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-08;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-05-09;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-28;3,49;6,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-22;3,49;6,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-18;1,99;3,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Netto";"";1;0,5;"kg";2025-03-07;2,99;5,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Netto";"";1;0,5;"kg";2025-03-07;2,99;5,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-17;1,99;3,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-29;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-15;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-09;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-01;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-08-25;1,99;3,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-08-19;3,79;7,58
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,5;"kg";2025-01-18;2,99;5,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-05-25;5,12;10,24
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-02-06;4,22;8,44
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Lidl";"";1;0,5;"kg";2026-09-16;3,99;7,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Netto";"";1;0,5;"kg";2026-07-30;3,99;7,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Netto";"";1;0,5;"kg";2026-06-26;2,79;5,58
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,75;"kg";2026-06-03;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-29;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-22;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-14;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-08;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-04;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-20;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2026-04-20;7,80;10,40
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-12;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-06;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-23;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-16;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-09;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-06;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-02-23;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-02-16;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-02-08;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-11-10;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-11-04;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-10-25;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-10-20;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-10-17;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-10-06;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Marktkauf";"";1;0,75;"kg";2025-10-04;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2026-01-23;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2026-01-16;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2026-01-10;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-30;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-22;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-15;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-08;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-05-09;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-04-30;3,79;5,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-04-28;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-14;7,80;10,40
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-04-14;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-04-11;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-11;7,80;10,40
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-07;7,34;9,79
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-03-03;7,34;9,79
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-02-20;7,39;9,85
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-02-20;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-02-03;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-02-03;3,91;5,21
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-01-28;3,79;5,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-01-26;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-01-23;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2024-12-31;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Netto";"";1;0,75;"kg";2026-10-16;3,99;5,32
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Netto";"";1;0,75;"kg";2026-09-24;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,75;"kg";2026-11-19;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-10-14;3,99;5,32
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,75;"kg";2026-10-06;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"";1;0,75;"kg";2026-09-07;5,75;7,67
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-24;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-17;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-10;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-03;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-07-20;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-07-13;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-07-06;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-29;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-15;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-08;5,79;7,72
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-29;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-09-29;7,80;10,40
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-15;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-09-15;3,79;5,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-09;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-01;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-08-25;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-07-10;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-07-04;3,79;5,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-06-27;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E center";"";1;0,75;"kg";2025-06-23;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2024-12-25;7,39;9,85
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-05-12;4,79;5,81
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-04-28;4,89;5,93
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-02-20;4,89;5,93
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-02-03;3,67;4,45
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Kaufland";"";1;0,825;"kg";2025-03-07;4,89;5,93
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Nutella";"E-FoodService";"";1;0,825;"kg";2025-10-25;5,34;6,47
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-01-23;4,59;5,56
-"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstrich";"Nuss- & Schokocreme";"Ferrero";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2024-12-31;4,59;5,56
+"?";Nein;"Bionella Nuss-Nougat-Creme 400 g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Bionella";"Marktkauf";"";1;0,25;"kg";2025-04-25;3,49;13,96
+"?";Nein;"Bionella Nuss-Nougat-Creme 400 g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Bionella";"Marktkauf";"";1;0,4;"kg";2025-04-25;3,49;8,72
+"?";Nein;"MILKA Haselnusscreme 350g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"MILKA";"Kaufland";"";1;0,35;"kg";2025-02-11;2,59;7,40
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/ferrero-nutella-1000g/175156";1;1;"kg";2026-04-06;6,89;6,89
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-22;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-12;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-10;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-11-04;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/ferrero-nutella-1000g/175156";1;1;"kg";2025-10-25;6,89;6,89
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-10-20;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-10-17;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-10-06;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"";1;1;"kg";2025-12-15;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-12-08;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;1;"kg";2025-06-12;6,49;6,49
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-05-25;14,21;14,21
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"";1;1;"kg";2025-01-18;6,39;6,39
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;1;"kg";2025-04-27;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;1;"kg";2025-03-22;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-02-06;12,68;12,68
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-01-25;16,01;16,01
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Lidl";"";1;1;"kg";2026-11-09;7,49;7,49
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-29;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-15;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-09;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-01;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-08-25;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-07-25;5,99;5,99
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Lidl";"";1;1;"kg";2024-12-26;6,39;6,39
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-28;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-22;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,45;"kg";2026-05-22;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-13;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-08;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-05-04;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-04-20;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-04-11;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-04-06;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-23;1,99;4,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-16;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-09;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-03-06;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-02-23;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-02-16;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-02-08;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-27;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-23;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-12;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-10-05;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-09-24;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-09-11;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-09-03;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-24;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,45;"kg";2026-08-19;3,49;7,76
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-17;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,45;"kg";2026-08-13;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-10;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-08-03;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-07-20;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-07-13;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-07-06;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-06-29;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,45;"kg";2026-06-20;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-06-15;2,79;6,20
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-450-g-000000000000155064";1;0,45;"kg";2026-06-08;3,99;8,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,45;"kg";2025-04-14;1,99;4,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,45;"kg";2025-04-11;3,49;7,76
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2026-03-09;3,89;8,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2026-02-06;3,89;8,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-05-12;3,89;8,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-02-20;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2026-07-06;4,29;9,53
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-09-29;3,89;8,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-08-29;3,89;8,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,45;"kg";2026-04-20;2,49;5,53
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,45;"kg";2025-01-07;2,49;5,53
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2026-04-20;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Norma";"";1;0,45;"kg";2025-11-05;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-450g/900852";1;0,45;"kg";2025-10-25;3,79;8,42
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-14;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-11;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-07;5,24;11,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-03-03;5,24;11,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-02-20;5,33;11,84
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-09-29;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2024-12-25;5,33;11,84
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;0,45;"kg";2024-11-25;2,99;6,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-05-25;3,39;7,53
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-05-12;3,39;7,53
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-04-28;3,49;7,76
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-04-07;3,49;7,76
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-03-15;4,89;10,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-03-03;3,49;7,76
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-02-20;4,89;10,87
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-02-03;2,79;6,20
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-01-23;3,49;7,76
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2024-12-31;3,49;7,76
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-11-10;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-500g/910968";1;0,5;"kg";2025-04-30;3,49;6,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-11-04;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-10-20;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-10-17;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-10-06;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2026-01-23;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2026-01-16;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2026-01-10;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-30;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-22;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-15;2,22;4,44
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-12-08;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-05-09;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-28;3,49;6,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-22;3,49;6,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-18;1,99;3,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,5;"kg";2025-03-07;2,99;5,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,5;"kg";2025-03-07;2,99;5,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-04-17;1,99;3,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-29;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-15;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-09;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-09-01;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-08-25;1,99;3,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-08-19;3,79;7,58
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,5;"kg";2025-01-18;2,99;5,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-05-25;5,12;10,24
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-02-06;4,22;8,44
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Lidl";"";1;0,5;"kg";2026-09-16;3,99;7,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,5;"kg";2026-07-30;3,99;7,98
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,5;"kg";2026-06-26;2,79;5,58
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,75;"kg";2026-06-03;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-29;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-22;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-14;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-08;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-04;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-20;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2026-04-20;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-12;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-06;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-23;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-16;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-09;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-06;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-02-23;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-02-16;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-02-08;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-11-10;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-11-04;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-10-25;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-10-20;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-10-17;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-10-06;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;0,75;"kg";2025-10-04;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2026-01-23;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2026-01-16;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2026-01-10;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-30;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-22;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-15;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-12-08;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-05-09;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-04-30;3,79;5,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-04-28;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-14;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-04-14;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-04-11;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-11;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-07;7,34;9,79
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-03-03;7,34;9,79
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-02-20;7,39;9,85
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-02-20;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-02-03;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-02-03;3,91;5,21
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-01-28;3,79;5,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-01-26;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-01-23;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2024-12-31;4,89;6,52
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,75;"kg";2026-10-16;3,99;5,32
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,75;"kg";2026-09-24;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,75;"kg";2026-11-19;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-10-14;3,99;5,32
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,75;"kg";2026-10-06;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"";1;0,75;"kg";2026-09-07;5,75;7,67
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-24;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-17;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-10;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-08-03;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-07-20;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-07-13;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-07-06;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-29;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-15;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-08;5,79;7,72
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-29;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-09-29;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-15;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-09-15;3,79;5,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-09;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-01;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-08-25;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-07-10;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-07-04;3,79;5,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-06-27;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,75;"kg";2025-06-23;5,29;7,05
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2024-12-25;7,39;9,85
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-05-12;4,79;5,81
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-04-28;4,89;5,93
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-02-20;4,89;5,93
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-02-03;3,67;4,45
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"";1;0,825;"kg";2025-03-07;4,89;5,93
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E-FoodService";"";1;0,825;"kg";2025-10-25;5,34;6,47
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-01-23;4,59;5,56
+"4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2024-12-31;4,59;5,56
 "?";Nein;"GOLDÄHREN Buttertoast 500 g";"Lebensmittel";"Backwaren";"Toastbrot";"GOLDÄHREN";"Aldi Süd";"https://www.aldi-sued.de/produkt/goldaehren-buttertoast-500-g-000000000000187012";1;0,5;"kg";2026-10-27;0,89;1,78
 "?";Nein;"GOLDÄHREN Buttertoast 500 g";"Lebensmittel";"Backwaren";"Toastbrot";"GOLDÄHREN";"Aldi Süd";"https://www.aldi-sued.de/produkt/goldaehren-buttertoast-500-g-000000000000187012";1;0,5;"kg";2026-10-23;0,89;1,78
 "?";Nein;"GOLDÄHREN Buttertoast 500 g";"Lebensmittel";"Backwaren";"Toastbrot";"GOLDÄHREN";"Aldi Süd";"https://www.aldi-sued.de/produkt/goldaehren-buttertoast-500-g-000000000000187012";1;0,5;"kg";2026-10-12;0,89;1,78
