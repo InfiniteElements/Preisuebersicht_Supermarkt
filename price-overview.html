@@ -690,7 +690,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.07</span>
+        <span class="version-badge">Version 1.08</span>
       </div>
     </header>
 
@@ -1816,8 +1816,15 @@
         var plotW = svgW - margin.left - margin.right;
         var plotH = svgH - margin.top - margin.bottom;
         var dCount = uniqueDates.length;
+        var minTs = dCount ? uniqueDates[0].ts : 0;
+        var maxTs = dCount ? uniqueDates[dCount - 1].ts : 0;
+        var tsSpan = maxTs - minTs;
 
-        function xAtDateIdx(dIdx) { return dCount <= 1 ? margin.left + plotW / 2 : margin.left + (dIdx / (dCount - 1)) * plotW; }
+        function xAtTs(ts) {
+          if (dCount <= 1 || tsSpan <= 0) return margin.left + plotW / 2;
+          var ratio = (ts - minTs) / tsSpan;
+          return margin.left + Math.max(0, Math.min(1, ratio)) * plotW;
+        }
         function yAt(priceVal) { return margin.top + (1 - (priceVal - yMinDomain) / (yMaxDomain - yMinDomain)) * plotH; }
 
         var bandHtml = "";
@@ -1837,15 +1844,65 @@
 
         var yAxisTitleHtml = '<text x="14" y="' + (margin.top + plotH / 2).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 14 ' + (margin.top + plotH / 2).toFixed(1) + ')">' + esc(yAxisUnitLabel) + '</text>';
 
-        var xTicksHtml = "", seenTick = {};
-        var xTickCount = Math.min(dCount, 7);
-        for (var t = 0; t < xTickCount; t++) {
-          var tIdx = xTickCount === 1 ? 0 : Math.round((t / (xTickCount - 1)) * (dCount - 1));
-          if (seenTick[tIdx]) continue;
-          seenTick[tIdx] = true;
-          var tx = xAtDateIdx(tIdx);
+        var xTicksHtml = "";
+        var candidateTicks = [];
+        if (dCount === 1 || tsSpan <= 0) {
+          candidateTicks.push({ ts: minTs, date: uniqueDates[0].date });
+        } else {
+          var seenTs = {};
+          var xTickCount = Math.min(dCount, 7);
+          for (var t = 0; t < xTickCount; t++) {
+            var targetTs = minTs + (t / (xTickCount - 1)) * tsSpan;
+            var best = uniqueDates[0];
+            var bestDiff = Math.abs(best.ts - targetTs);
+            for (var u = 1; u < uniqueDates.length; u++) {
+              var diff = Math.abs(uniqueDates[u].ts - targetTs);
+              if (diff < bestDiff) {
+                best = uniqueDates[u];
+                bestDiff = diff;
+              }
+            }
+            if (!seenTs[best.ts]) {
+              seenTs[best.ts] = true;
+              candidateTicks.push(best);
+            }
+          }
+          candidateTicks.sort(function (a, b) { return a.ts - b.ts; });
+        }
+
+        var minLabelGapPx = 66;
+        var acceptedTicks = [];
+        for (var k = 0; k < candidateTicks.length; k++) {
+          var cand = candidateTicks[k];
+          var cxTick = xAtTs(cand.ts);
+          if (!acceptedTicks.length) {
+            acceptedTicks.push({ ts: cand.ts, date: cand.date, x: cxTick });
+            continue;
+          }
+          var prevTick = acceptedTicks[acceptedTicks.length - 1];
+          if ((cxTick - prevTick.x) >= minLabelGapPx) {
+            acceptedTicks.push({ ts: cand.ts, date: cand.date, x: cxTick });
+          }
+        }
+        if (candidateTicks.length > 1 && acceptedTicks.length >= 2) {
+          var lastCand = candidateTicks[candidateTicks.length - 1];
+          var lastCandX = xAtTs(lastCand.ts);
+          var lastAcc = acceptedTicks[acceptedTicks.length - 1];
+          if (lastAcc.ts !== lastCand.ts && (lastCandX - lastAcc.x) < minLabelGapPx) {
+            acceptedTicks[acceptedTicks.length - 1] = { ts: lastCand.ts, date: lastCand.date, x: lastCandX };
+          }
+        }
+
+        for (var aIdx = 0; aIdx < acceptedTicks.length; aIdx++) {
+          var te = acceptedTicks[aIdx];
+          var tx = te.x;
+          var anchor = "middle";
+          if (acceptedTicks.length > 1) {
+            if (aIdx === 0 && tx <= margin.left + 26) anchor = "start";
+            else if (aIdx === acceptedTicks.length - 1 && tx >= margin.left + plotW - 26) anchor = "end";
+          }
           xTicksHtml += '<line x1="' + tx.toFixed(1) + '" y1="' + (margin.top + plotH) + '" x2="' + tx.toFixed(1) + '" y2="' + (margin.top + plotH + 5) + '" stroke="#94a3b8" stroke-width="1" />';
-          xTicksHtml += '<text x="' + tx.toFixed(1) + '" y="' + (margin.top + plotH + 19) + '" text-anchor="middle" font-size="11" fill="#475569">' + esc(formatShortDate(uniqueDates[tIdx].date, uniqueDates[tIdx].ts)) + '</text>';
+          xTicksHtml += '<text x="' + tx.toFixed(1) + '" y="' + (margin.top + plotH + 19) + '" text-anchor="' + anchor + '" font-size="11" fill="#475569">' + esc(formatShortDate(te.date, te.ts)) + '</text>';
         }
 
         var statLinesHtml = "";
@@ -1858,7 +1915,7 @@
           if (hiddenChartStores[ser.storeKey]) return "";
           var sPts = ser.points.filter(function (p) { return dateIndexByTs[p.ts] !== undefined; });
           if (sPts.length < 2) return "";
-          var ptsStr = sPts.map(function (pt) { return xAtDateIdx(dateIndexByTs[pt.ts]).toFixed(1) + "," + yAt(pt.unitPrice).toFixed(1); }).join(" ");
+          var ptsStr = sPts.map(function (pt) { return xAtTs(pt.ts).toFixed(1) + "," + yAt(pt.unitPrice).toFixed(1); }).join(" ");
           var dashAttr = ser.dashed ? ' stroke-dasharray="6,4"' : "";
           return '<polyline fill="none" stroke="' + esc(ser.lineColor) + '" stroke-width="2.2"' + dashAttr + ' stroke-linejoin="round" stroke-linecap="round" points="' + ptsStr + '" />';
         }).join("");
@@ -1866,14 +1923,14 @@
         var dotsHtml = visiblePoints.map(function (pt, idx) {
           var k = (String(pt.store || "").trim() || "Ohne Anbieter").toLowerCase();
           var st = styleMap[k] || buildSeriesStyle(pt.store, idx, {});
-          return renderSvgMarkerAt(st, xAtDateIdx(dateIndexByTs[pt.ts]), yAt(pt.unitPrice), idx, false);
+          return renderSvgMarkerAt(st, xAtTs(pt.ts), yAt(pt.unitPrice), idx, false);
         }).join("");
 
         var currentDotHtml = "";
         if (currentPoint && dateIndexByTs[currentPoint.ts] !== undefined) {
           currentDotHtml = renderSvgMarkerAt(
             { lineColor: "#dc2626", fillColor: "#dc2626", strokeColor: "#ffffff", shape: "current_red_star" },
-            xAtDateIdx(dateIndexByTs[currentPoint.ts]), yAt(currentPoint.unitPrice), -1, true
+            xAtTs(currentPoint.ts), yAt(currentPoint.unitPrice), -1, true
           );
         }
 
