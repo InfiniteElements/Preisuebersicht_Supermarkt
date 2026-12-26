@@ -690,7 +690,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.06</span>
+        <span class="version-badge">Version 1.07</span>
       </div>
     </header>
 
@@ -1661,7 +1661,7 @@
           if (!f.eanFilter && f.productFilter && String(item.productName || "").trim().toLowerCase().indexOf(f.productFilter) === -1) return false;
           if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
         } else if (scope === "product") {
-          if (f.productFilter && String(item.productName || "").trim().toLowerCase().indexOf(f.productFilter) === -1) return false;
+          // Produktname wird im Modus "Produkt vergleichen" bewusst ignoriert (Packungsgrößen/Varianten)
           if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
         } else if (scope === "category") {
           // EAN, Produktname und Marke werden im Modus "Produktart vergleichen" bewusst ignoriert
@@ -1922,7 +1922,6 @@
           else if (f.productFilter) parts.push("Produkt enthält: " + f.productRaw);
           if (f.brandFilter) parts.push("Marke: " + f.brandRaw);
         } else if (f.scope === "product") {
-          if (f.productFilter) parts.push("Produkt enthält: " + f.productRaw);
           if (f.brandFilter) parts.push("Marke: " + f.brandRaw);
         } else if (f.scope === "category") {
           // EAN, Produktname und Marke werden ignoriert
@@ -1938,7 +1937,7 @@
 
         var hasActiveFilter = Boolean(
           (f.scope === "exact" && (f.eanFilter || f.productFilter || f.brandFilter)) ||
-          (f.scope === "product" && (f.productFilter || f.brandFilter)) ||
+          (f.scope === "product" && f.brandFilter) ||
           f.catDetailFilter || f.selectedUnit || compareBioMode || f.scope !== "exact"
         );
         btnResetAllFilters.style.display = hasActiveFilter ? "inline-flex" : "none";
