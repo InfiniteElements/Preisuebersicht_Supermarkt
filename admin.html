@@ -1254,7 +1254,7 @@
       <h1>Supermarkt Preisübersicht  |  Administration</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 2.63</span>
+        <span class="version-badge">Version 2.64</span>
       </div>
     </header>
 
@@ -3431,7 +3431,7 @@
         var itemCatMain = String(item.catMain || "").trim().toLowerCase();
 
         if (filters.eanFilter && itemEan !== filters.eanFilter) return false;
-        if (!filters.eanFilter && filters.productFilter && itemProduct.indexOf(filters.productFilter) === -1) return false;
+        if (filters.productFilter && itemProduct.indexOf(filters.productFilter) === -1) return false;
         if (filters.brandFilter && itemBrand !== filters.brandFilter) return false;
         if (filters.selectedUnit && itemUnit !== filters.selectedUnit) return false;
         if (filters.catDetailFilter && itemCatDetail !== filters.catDetailFilter) return false;
@@ -3627,7 +3627,8 @@
         var parts = [];
         if (filters.eanFilter) {
           parts.push("EAN/ID: " + filters.eanRaw);
-        } else if (filters.productFilter) {
+        }
+        if (filters.productFilter) {
           parts.push("Produkt enthält: " + filters.productRaw);
         }
         if (filters.brandFilter) {
