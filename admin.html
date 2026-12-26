@@ -149,6 +149,58 @@
       font-weight: 600;
     }
 
+    .compare-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .compare-scope-radio-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .compare-scope-option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      line-height: 1.2;
+      user-select: none;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .compare-scope-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .compare-scope-option:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .compare-scope-option.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
     .compare-toolbar {
       display: flex;
       justify-content: space-between;
@@ -1254,7 +1306,7 @@
       <h1>Supermarkt Preisübersicht  |  Administration</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 2.64</span>
+        <span class="version-badge">Version 2.67</span>
       </div>
     </header>
 
@@ -1404,10 +1456,27 @@
     <div class="card">
       <div class="card-header">
         <h2>Preisvergleich</h2>
-        <div class="compare-bio-switch" role="group" aria-label="Bio-Filter nur für Preisvergleich">
-          <button type="button" class="compare-bio-btn active" data-compare-bio="" aria-pressed="true">Alle</button>
-          <button type="button" class="compare-bio-btn" data-compare-bio="bio" aria-pressed="false">Bio</button>
-          <button type="button" class="compare-bio-btn" data-compare-bio="nonbio" aria-pressed="false">Kein Bio</button>
+        <div class="compare-controls">
+          <div class="compare-scope-radio-group" role="radiogroup" aria-label="Vergleichsumfang">
+            <label class="compare-scope-option active" data-scope-label="exact">
+              <input type="radio" name="compare-scope" value="exact" checked />
+              <span>Genaues Produkt</span>
+            </label>
+            <label class="compare-scope-option" data-scope-label="product">
+              <input type="radio" name="compare-scope" value="product" />
+              <span>Produkt vergleichen</span>
+            </label>
+            <label class="compare-scope-option" data-scope-label="category">
+              <input type="radio" name="compare-scope" value="category" />
+              <span>Produktart vergleichen</span>
+            </label>
+          </div>
+
+          <div class="compare-bio-switch" role="group" aria-label="Bio-Filter nur für Preisvergleich">
+            <button type="button" class="compare-bio-btn active" data-compare-bio="" aria-pressed="true">Alle</button>
+            <button type="button" class="compare-bio-btn" data-compare-bio="bio" aria-pressed="false">Bio</button>
+            <button type="button" class="compare-bio-btn" data-compare-bio="nonbio" aria-pressed="false">Kein Bio</button>
+          </div>
         </div>
       </div>
 
@@ -2087,6 +2156,8 @@
       var bioEl = document.getElementById("is-bio");
       var btnResetAllFilters = document.getElementById("btn-reset-all-filters");
       var compareBioButtons = document.querySelectorAll(".compare-bio-btn[data-compare-bio]");
+      var scopeRadios = document.querySelectorAll('input[name="compare-scope"]');
+      var scopeLabels = document.querySelectorAll(".compare-scope-option[data-scope-label]");
       var catDetailEl = document.getElementById("cat-detail");
       var catGroupEl = document.getElementById("cat-group");
       var catMainEl = document.getElementById("cat-main");
@@ -2151,6 +2222,7 @@
       var sortState = { col: null, dir: "asc" };
       var lastAutoFilledUrl = "";
       var colFiltersExpanded = false;
+      var compareScope = "exact";
       var compareBioMode = "";
       var hiddenChartStores = {};
       var eanSuggestionItems = [];
@@ -2303,6 +2375,22 @@
         }
       });
 
+      function syncScopeUi() {
+        scopeLabels.forEach(function (lbl) {
+          var val = lbl.getAttribute("data-scope-label");
+          lbl.classList.toggle("active", val === compareScope);
+        });
+      }
+
+      scopeRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          if (!radio.checked) return;
+          compareScope = radio.value || "exact";
+          syncScopeUi();
+          onFilterOrTableChange();
+        });
+      });
+
       function syncCompareBioSwitchUi() {
         for (var i = 0; i < compareBioButtons.length; i++) {
           var btn = compareBioButtons[i];
@@ -2433,7 +2521,7 @@
           return Boolean(colFilterSelects[k].value);
         });
         var hasCompareBio = Boolean(compareBioMode);
-        return hasGeneral || hasCol || hasCompareBio;
+        return hasGeneral || hasCol || hasCompareBio || compareScope !== "exact";
       }
 
       function updateFilterToggleUi() {
@@ -3405,6 +3493,7 @@
 
       function getCurrentGeneralFilters() {
         return {
+          scope: compareScope,
           eanFilter: eanEl.value.trim().toLowerCase(),
           eanRaw: eanEl.value.trim(),
           productFilter: productEl.value.trim().toLowerCase(),
@@ -3422,6 +3511,7 @@
       }
 
       function matchesGeneralFilter(item, filters) {
+        var scope = filters.scope || "exact";
         var itemEan = String(item.ean || "").trim().toLowerCase();
         var itemProduct = String(item.productName || "").trim().toLowerCase();
         var itemBrand = String(item.brand || "").trim().toLowerCase();
@@ -3430,9 +3520,15 @@
         var itemCatGroup = String(item.catGroup || "").trim().toLowerCase();
         var itemCatMain = String(item.catMain || "").trim().toLowerCase();
 
-        if (filters.eanFilter && itemEan !== filters.eanFilter) return false;
-        if (filters.productFilter && itemProduct.indexOf(filters.productFilter) === -1) return false;
-        if (filters.brandFilter && itemBrand !== filters.brandFilter) return false;
+        if (scope === "exact") {
+          if (filters.eanFilter && itemEan !== filters.eanFilter) return false;
+          if (!filters.eanFilter && filters.productFilter && itemProduct.indexOf(filters.productFilter) === -1) return false;
+          if (filters.brandFilter && itemBrand !== filters.brandFilter) return false;
+        } else if (scope === "product") {
+          if (filters.brandFilter && itemBrand !== filters.brandFilter) return false;
+        } else if (scope === "category") {
+          // EAN, Produktname und Marke werden im Modus "Produktart vergleichen" bewusst ignoriert
+        }
         if (filters.selectedUnit && itemUnit !== filters.selectedUnit) return false;
         if (filters.catDetailFilter && itemCatDetail !== filters.catDetailFilter) return false;
         if (filters.catGroupFilter && itemCatGroup !== filters.catGroupFilter) return false;
@@ -3624,15 +3720,24 @@
       }
 
       function buildGeneralFilterSummaryParts(filters) {
-        var parts = [];
-        if (filters.eanFilter) {
-          parts.push("EAN/ID: " + filters.eanRaw);
-        }
-        if (filters.productFilter) {
-          parts.push("Produkt enthält: " + filters.productRaw);
-        }
-        if (filters.brandFilter) {
-          parts.push("Marke: " + filters.brandRaw);
+        var scope = filters.scope || "exact";
+        var scopeLabel = scope === "product"
+          ? "Produkt vergleichen"
+          : (scope === "category" ? "Produktart vergleichen" : "Genaues Produkt");
+        var parts = ["Modus: " + scopeLabel];
+        if (scope === "exact") {
+          if (filters.eanFilter) {
+            parts.push("EAN/ID: " + filters.eanRaw);
+          } else if (filters.productFilter) {
+            parts.push("Produkt enthält: " + filters.productRaw);
+          }
+          if (filters.brandFilter) {
+            parts.push("Marke: " + filters.brandRaw);
+          }
+        } else if (scope === "product") {
+          if (filters.brandFilter) {
+            parts.push("Marke: " + filters.brandRaw);
+          }
         }
         if (filters.catMainFilter) {
           parts.push("Hauptgruppe: " + filters.catMainRaw);
@@ -3832,6 +3937,9 @@
         catGroupEl.value = "";
         catMainEl.value = "";
         syncCategorySelects();
+        compareScope = "exact";
+        scopeRadios.forEach(function (r) { r.checked = (r.value === "exact"); });
+        syncScopeUi();
         compareBioMode = "";
         syncCompareBioSwitchUi();
         hiddenChartStores = {};
@@ -5082,6 +5190,7 @@
       });
 
       syncOpenUrlButton();
+      syncScopeUi();
       syncCompareBioSwitchUi();
       initCategories(false);
       saveAndRender();
