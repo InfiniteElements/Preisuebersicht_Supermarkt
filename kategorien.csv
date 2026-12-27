@@ -34,6 +34,9 @@ Dinkelflocken;Cerealien;Lebensmittel
 Hafer (crunchy);Cerealien;Lebensmittel
 Haferflocken;Cerealien;Lebensmittel
 Müsli;Cerealien;Lebensmittel
+Grießpudding;Desserts;Lebensmittel
+Milchreis;Desserts;Lebensmittel
+Pudding;Desserts;Lebensmittel
 Antipasti (Mix);Feinkost;Lebensmittel
 Antipasti (Paprika mit Frischkäse);Feinkost;Lebensmittel
 Kapern (Konserve);Feinkost;Lebensmittel
@@ -43,6 +46,8 @@ Fisch (paniert, tiefgefroren);Fisch & Meeresfrüchte;Lebensmittel
 Räucherlachs;Fisch & Meeresfrüchte;Lebensmittel
 Thunfisch (Konserve);Fischkonserven;Lebensmittel
 Pollo Fino;Fleisch;Lebensmittel
+Hähnchenfleisch (Konserve);Fleischkonserven;Lebensmittel
+Rindfleisch (Konserve);Fleischkonserven;Lebensmittel
 Aubergine;Gemüse;Lebensmittel
 Chicorée;Gemüse;Lebensmittel
 Kartoffeln;Gemüse;Lebensmittel
@@ -52,13 +57,29 @@ Radieschen;Gemüse;Lebensmittel
 Süßkartoffeln;Gemüse;Lebensmittel
 Tomaten;Gemüse;Lebensmittel
 Zucchini;Gemüse;Lebensmittel
+Champignons (Konserve);Gemüsekonserven;Lebensmittel
 Kidneybohnen (Konserve);Gemüsekonserven;Lebensmittel
 Mais (Konserve);Gemüsekonserven;Lebensmittel
-Essig (Balsamico);Gewürze & Würzmittel;Lebensmittel
-Fruchtessig;Gewürze & Würzmittel;Lebensmittel
+Schwarze Bohnen (Konserve);Gemüsekonserven;Lebensmittel
+Tomaten (geschält);Gemüsekonserven;Lebensmittel
+Tomaten (passiert);Gemüsekonserven;Lebensmittel
+Tomaten (stückig);Gemüsekonserven;Lebensmittel
+Essig (Balsamico, dunkel);Gewürze & Würzmittel;Lebensmittel
+Essig (Balsamico, weiß);Gewürze & Würzmittel;Lebensmittel
+Essig (Tafel);Gewürze & Würzmittel;Lebensmittel
+Essig (Himbeere);Gewürze & Würzmittel;Lebensmittel
+Essig (Apfel);Gewürze & Würzmittel;Lebensmittel
+Essig (Kräuter);Gewürze & Würzmittel;Lebensmittel
+Essig (Preiselbeere);Gewürze & Würzmittel;Lebensmittel
+Essig (Frucht);Gewürze & Würzmittel;Lebensmittel
+Essig (Kirsch);Gewürze & Würzmittel;Lebensmittel
+Olivenöl;Gewürze & Würzmittel;Lebensmittel
+Pflanzenöl;Gewürze & Würzmittel;Lebensmittel
+Rapsöl;Gewürze & Würzmittel;Lebensmittel
 Röstzwiebeln;Gewürze & Würzmittel;Lebensmittel
 Salz;Gewürze & Würzmittel;Lebensmittel
 Senf;Gewürze & Würzmittel;Lebensmittel
+Sonnenblumenöl;Gewürze & Würzmittel;Lebensmittel
 Zimt (gemahlen);Gewürze & Würzmittel;Lebensmittel
 Teebeutel;Heißgetränke;Lebensmittel
 Teebeutel (groß);Heißgetränke;Lebensmittel
@@ -73,6 +94,7 @@ Frischkäse;Molkereiprodukte;Lebensmittel
 Frischkäsezubereitung;Molkereiprodukte;Lebensmittel
 Frischmilch;Molkereiprodukte;Lebensmittel
 H-Milch;Molkereiprodukte;Lebensmittel
+H-Milch (laktosefrei);Molkereiprodukte;Lebensmittel
 Joghurt (Frucht);Molkereiprodukte;Lebensmittel
 Joghurt (Natur);Molkereiprodukte;Lebensmittel
 Joghurt (Natur, Schaf);Molkereiprodukte;Lebensmittel
@@ -117,6 +139,8 @@ Cashewkerne (pikant);Snacks;Lebensmittel
 Dominosteine;Süßigkeiten;Lebensmittel
 Marzipan-Kartoffeln;Süßigkeiten;Lebensmittel
 Rumkugeln;Süßigkeiten;Lebensmittel
+Schokoriegel;Süßigkeiten;Lebensmittel
+Schokoriegel (Milchcreme);Süßigkeiten;Lebensmittel
 Tafelschokolade;Süßigkeiten;Lebensmittel
 Kochschinken (Aufschnitt);Wurst;Lebensmittel
 Leberwurst;Wurst;Lebensmittel
@@ -131,9 +155,3 @@ Wiener Würstchen (Geflügel);Wurst;Lebensmittel
 Wurst (Aufschnitt);Wurst;Lebensmittel
 Leberwurst (Konserve);Wurstkonserven;Lebensmittel
 Wurst (Konserve);Wurstkonserven;Lebensmittel
-Schokoriegel;Süßigkeiten;Lebensmittel
-Schokoriegel (Milchcreme);Süßigkeiten;Lebensmittel
-Grießpudding;Desserts;Lebensmittel
-Milchreis;Desserts;Lebensmittel
-Pudding;Desserts;Lebensmittel
-H-Milch (laktosefrei);Molkereiprodukte;Lebensmittel
