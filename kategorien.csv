@@ -19,6 +19,12 @@ Servietten;Papierwaren;Haushaltswaren
 Toilettenpapier;Papierwaren;Haushaltswaren
 Haushaltshandschuhe;Reinigen & Waschen;Haushaltswaren
 Essig-Reiniger;Reinigen & Waschen;Haushaltswaren
+Spülmittel;Reinigen & Waschen;Haushaltswaren
+Klarspüler;Reinigen & Waschen;Haushaltswaren
+Weichspüler;Reinigen & Waschen;Haushaltswaren
+Spülmaschinentabs;Reinigen & Waschen;Haushaltswaren
+Spülmaschinensalz;Reinigen & Waschen;Haushaltswaren
+Spülmaschinenreiniger;Reinigen & Waschen;Haushaltswaren
 Burger Buns;Backwaren;Lebensmittel
 Toastbrot;Backwaren;Lebensmittel
 Backpulver;Backzutaten & Vorrat;Lebensmittel
@@ -87,6 +93,8 @@ Teebeutel;Heißgetränke;Lebensmittel
 Teebeutel (groß);Heißgetränke;Lebensmittel
 Back-Camembert;Käse;Lebensmittel
 Käse (Aufschnitt);Käse;Lebensmittel
+Käse (Ziege, Aufschnitt);Käse;Lebensmittel
+Käse (Raclette, Aufschnitt);Käse;Lebensmittel
 Käse (gerieben);Käse;Lebensmittel
 Käse (Stück);Käse;Lebensmittel
 Käse (Ziege, Stück);Käse;Lebensmittel
@@ -138,6 +146,9 @@ Kopfsalat;Salat;Lebensmittel
 Salat-Mix;Salat;Lebensmittel
 Cashewkerne (geröstet & gesalzen);Snacks;Lebensmittel
 Cashewkerne (pikant);Snacks;Lebensmittel
+Chips (Kartoffel);Snacks;Lebensmittel
+Chips (Linsen);Snacks;Lebensmittel
+Tortilla-Chips;Snacks;Lebensmittel
 Dominosteine;Süßigkeiten;Lebensmittel
 Marzipan-Kartoffeln;Süßigkeiten;Lebensmittel
 Rumkugeln;Süßigkeiten;Lebensmittel
