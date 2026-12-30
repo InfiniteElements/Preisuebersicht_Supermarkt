@@ -636,7 +636,7 @@
         <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.09</span>
+          <span class="version-badge">Version 1.10</span>
         </div>
       </header>
 
@@ -1415,10 +1415,11 @@
               .map(function (e) { return e.unitPrice; })
           : matched.map(function (e) { return e.unitPrice; }).filter(function (v) { return typeof v === "number" && isFinite(v); });
 
-        var sMetrics = calcMetrics(singleVals);
+        var isExactMatch = (exactMatches.length > 0);
+        var sMetrics = isExactMatch ? calcMetrics(singleVals) : null;
         var uMetrics = calcMetrics(unitVals);
 
-        if (!sMetrics && !uMetrics) {
+        if (!uMetrics && !sMetrics) {
           return {
             scopeLabel: scopeLabel,
             contextText: contextText,
@@ -1427,17 +1428,6 @@
         }
 
         var html = [];
-        if (sMetrics) {
-          html.push(
-            '<div class="stats-section-title">Einzelpreis (pro Packung)</div>' +
-            '<div class="stats-grid">' +
-              '<div class="stat-tile"><div class="stat-tile-label">Min</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.min)) + '</div></div>' +
-              '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.max)) + '</div></div>' +
-              '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.avg)) + '</div></div>' +
-              '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.median)) + '</div></div>' +
-            '</div>'
-          );
-        }
         if (uMetrics) {
           var suffix = dominantUnit || "Einheit";
           html.push(
@@ -1447,6 +1437,17 @@
               '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.max, suffix)) + '</div></div>' +
               '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.avg, suffix)) + '</div></div>' +
               '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.median, suffix)) + '</div></div>' +
+            '</div>'
+          );
+        }
+        if (sMetrics) {
+          html.push(
+            '<div class="stats-section-title">Einzelpreis (pro Packung)</div>' +
+            '<div class="stats-grid">' +
+              '<div class="stat-tile"><div class="stat-tile-label">Min</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.min)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.max)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.avg)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.median)) + '</div></div>' +
             '</div>'
           );
         }
