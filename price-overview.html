@@ -690,7 +690,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.08</span>
+        <span class="version-badge">Version 1.09</span>
       </div>
     </header>
 
@@ -1095,6 +1095,27 @@
       var entries = [];
       var catalog = {};
 
+      var filterDebounceTimer = null;
+      var FILTER_DEBOUNCE_MS = 140;
+
+      function scheduleFilterUpdate() {
+        if (filterDebounceTimer) clearTimeout(filterDebounceTimer);
+        filterDebounceTimer = setTimeout(function () {
+          filterDebounceTimer = null;
+          updatePriceComparison();
+          if (sectionList.classList.contains("open")) renderTableOnly();
+        }, FILTER_DEBOUNCE_MS);
+      }
+
+      function flushFilterUpdateNow() {
+        if (filterDebounceTimer) {
+          clearTimeout(filterDebounceTimer);
+          filterDebounceTimer = null;
+        }
+        updatePriceComparison();
+        if (sectionList.classList.contains("open")) renderTableOnly();
+      }
+
       function showStatus(type, msg) {
         if (!msg) { statusBox.className = ""; statusBox.textContent = ""; return; }
         statusBox.className = type;
@@ -1274,8 +1295,7 @@
         eanEl.value = String(code || "").trim();
         closeEanSuggestions(); closeProductSuggestions(); closeBrandSuggestions();
         applyCatalogForCode(eanEl.value);
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        flushFilterUpdateNow();
       }
 
       eanSuggestMenu.addEventListener("mousedown", function (e) {
@@ -1290,8 +1310,7 @@
       eanEl.addEventListener("input", function () {
         renderEanSuggestions(eanEl.value, true);
         applyCatalogForCode(eanEl.value);
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        scheduleFilterUpdate();
       });
       eanEl.addEventListener("blur", function () {
         setTimeout(function () { if (!eanFieldWrap.contains(document.activeElement)) closeEanSuggestions(); }, 120);
@@ -1405,15 +1424,13 @@
         productEl.value = String(name || "").trim();
         closeProductSuggestions();
         applyExistingProductByNameIfExact();
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        flushFilterUpdateNow();
       }
 
       function selectBrandSuggestion(brandName) {
         brandEl.value = String(brandName || "").trim();
         closeBrandSuggestions();
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        flushFilterUpdateNow();
       }
 
       productSuggestMenu.addEventListener("mousedown", function (e) {
@@ -1542,7 +1559,7 @@
         if (cur === null || cur < 0) { showStatus("err", "Bitte zuerst einen gültigen Preis eingeben."); priceEl.focus(); return; }
         var adjusted = Math.round(cur * (1 + vatPercent / 100) * 100) / 100;
         priceEl.value = adjusted.toFixed(2).replace(".", ",");
-        updatePriceComparison();
+        flushFilterUpdateNow();
         showStatus("ok", "Preis um +" + vatPercent + "% erhöht (" + adjusted.toFixed(2).replace(".", ",") + " €).");
       }
       btnVat7.addEventListener("click", function () { applyVatMarkup(7); });
@@ -1560,8 +1577,7 @@
           if (!radio.checked) return;
           compareScope = radio.value || "exact";
           syncScopeUi();
-          updatePriceComparison();
-          if (sectionList.classList.contains("open")) renderTableOnly();
+          flushFilterUpdateNow();
         });
       });
 
@@ -1573,8 +1589,7 @@
             b.classList.toggle("active", active);
             b.setAttribute("aria-pressed", active ? "true" : "false");
           });
-          updatePriceComparison();
-          if (sectionList.classList.contains("open")) renderTableOnly();
+          flushFilterUpdateNow();
         });
       });
 
@@ -1661,10 +1676,8 @@
           if (!f.eanFilter && f.productFilter && String(item.productName || "").trim().toLowerCase().indexOf(f.productFilter) === -1) return false;
           if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
         } else if (scope === "product") {
-          // Produktname wird im Modus "Produkt vergleichen" bewusst ignoriert (Packungsgrößen/Varianten)
           if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
         } else if (scope === "category") {
-          // EAN, Produktname und Marke werden im Modus "Produktart vergleichen" bewusst ignoriert
         }
         if (f.selectedUnit && normUnit(item.unit) !== f.selectedUnit) return false;
         if (f.catDetailFilter && String(item.catDetail || "").trim().toLowerCase() !== f.catDetailFilter) return false;
@@ -1966,7 +1979,7 @@
         if (!btn) return;
         var k = btn.getAttribute("data-toggle-series");
         if (hiddenChartStores[k]) delete hiddenChartStores[k]; else hiddenChartStores[k] = true;
-        updatePriceComparison();
+        flushFilterUpdateNow();
       });
 
       function updatePriceComparison() {
@@ -1981,7 +1994,6 @@
         } else if (f.scope === "product") {
           if (f.brandFilter) parts.push("Marke: " + f.brandRaw);
         } else if (f.scope === "category") {
-          // EAN, Produktname und Marke werden ignoriert
         }
 
         if (f.catDetailFilter) parts.push("Produktart: " + f.catDetailRaw);
@@ -2102,8 +2114,7 @@
         amountEl.value = it.amount != null ? String(it.amount).replace(".", ",") : "";
         unitEl.value = normUnit(it.unit);
         if (it.catDetail) catDetailEl.value = it.catDetail;
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        flushFilterUpdateNow();
         showStatus("ok", "Artikel '" + (it.productName || it.ean) + "' übernommen.");
       });
 
@@ -2112,12 +2123,11 @@
         countAmountEl.value = "1"; amountEl.value = ""; unitEl.value = ""; catDetailEl.value = "";
         closeEanSuggestions();
         linkOff.href = "https://world.openfoodfacts.org/";
-        updatePriceComparison();
+        flushFilterUpdateNow();
       }
 
       document.getElementById("btn-reset-entry").addEventListener("click", function () {
         clearEntryFields();
-        if (sectionList.classList.contains("open")) renderTableOnly();
         showStatus("ok", "Felder geleert.");
       });
 
@@ -2129,35 +2139,30 @@
         compareBioMode = "";
         compareBioButtons.forEach(function (b) { var act = (b.getAttribute("data-compare-bio") || "") === ""; b.classList.toggle("active", act); b.setAttribute("aria-pressed", act ? "true" : "false"); });
         hiddenChartStores = {};
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        flushFilterUpdateNow();
       });
 
-      [eanEl, brandEl, priceEl, countAmountEl, amountEl].forEach(function (el) {
+      [brandEl, priceEl, countAmountEl, amountEl].forEach(function (el) {
         el.addEventListener("input", function () {
           var code = eanEl.value.trim();
           linkOff.href = /^\d{8,14}$/.test(code) ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(code) : "https://world.openfoodfacts.org/";
-          updatePriceComparison();
-          if (sectionList.classList.contains("open")) renderTableOnly();
+          scheduleFilterUpdate();
         });
       });
 
       productEl.addEventListener("input", function () {
         renderProductSuggestions(productEl.value, true);
         applyExistingProductByNameIfExact();
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        scheduleFilterUpdate();
       });
       productEl.addEventListener("change", function () {
         applyExistingProductByNameIfExact();
-        updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        flushFilterUpdateNow();
       });
 
       [unitEl, catDetailEl].forEach(function (el) {
         el.addEventListener("change", function () {
-          updatePriceComparison();
-          if (sectionList.classList.contains("open")) renderTableOnly();
+          flushFilterUpdateNow();
         });
       });
 
@@ -2181,8 +2186,7 @@
             try { await html5QrCode.stop(); await html5QrCode.clear(); } catch (_) {} isScanning = false;
             btnManual.classList.add("active"); btnScan.classList.remove("active"); scannerBox.style.display = "none";
             applyCatalogForCode(eanEl.value);
-            updatePriceComparison();
-            if (sectionList.classList.contains("open")) renderTableOnly();
+            flushFilterUpdateNow();
           }, function () {});
         } catch (_) { isScanning = false; scanStatus.textContent = "Kamera konnte nicht gestartet werden."; }
       });
@@ -2215,8 +2219,7 @@
           rebuildCatalogFromEntries();
           populateProductTypeSelect();
           refreshSuggestions();
-          updatePriceComparison();
-          if (sectionList.classList.contains("open")) renderTableOnly();
+          flushFilterUpdateNow();
           showStatus("ok", entries.length + " Einträge importiert.");
         };
         reader.readAsText(file, "UTF-8");
@@ -2257,8 +2260,7 @@
             rebuildCatalogFromEntries();
             populateProductTypeSelect();
             refreshSuggestions();
-            updatePriceComparison();
-            if (sectionList.classList.contains("open")) renderTableOnly();
+            flushFilterUpdateNow();
           }
         })
         .catch(function () {});
