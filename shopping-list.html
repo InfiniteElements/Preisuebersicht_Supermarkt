@@ -636,7 +636,7 @@
         <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.12</span>
+          <span class="version-badge">Version 1.13</span>
         </div>
       </header>
 
@@ -770,6 +770,12 @@
         }
         statusBox.className = type;
         statusBox.textContent = msg;
+      }
+
+      function normalizeOptionalValue(val) {
+        var s = String(val == null ? "" : val).trim();
+        if (s === "-" || s === "–" || s === "—") return "";
+        return s;
       }
 
       function esc(v) {
@@ -912,7 +918,7 @@
           var row = parseCsvLine(lines[i], sep);
           var alias = String(row[idxAlias] || "").trim();
           var pType = String(row[idxType] || "").trim();
-          var brand = idxBrand !== -1 ? String(row[idxBrand] || "").trim() : "";
+          var brand = idxBrand !== -1 ? normalizeOptionalValue(row[idxBrand]) : "";
           if (!alias || !pType) continue;
           var key = alias.toLowerCase();
           if (!seen[key]) {
@@ -1285,8 +1291,9 @@
         if (found.productType && (forceTypeUpdate || !typeManuallyOverridden)) {
           populateProductTypeDropdown(found.productType);
         }
-        if (found.brand && (overwriteBrand || !entryBrandEl.value.trim())) {
-          entryBrandEl.value = found.brand;
+        var cleanFoundBrand = normalizeOptionalValue(found.brand);
+        if (cleanFoundBrand && (overwriteBrand || !normalizeOptionalValue(entryBrandEl.value))) {
+          entryBrandEl.value = cleanFoundBrand;
         }
       }
 
@@ -1384,7 +1391,7 @@
         var seen = {};
         var list = [];
         function addB(b) {
-          var clean = String(b || "").trim();
+          var clean = normalizeOptionalValue(b);
           if (!clean) return;
           var key = clean.toLowerCase();
           if (!seen[key]) {
@@ -1522,7 +1529,7 @@
 
         var prodLow = String(target.productName || "").trim().toLowerCase();
         var typeLow = String(target.productType || "").trim().toLowerCase();
-        var brandLow = String(target.brand || "").trim().toLowerCase();
+        var brandLow = normalizeOptionalValue(target.brand).toLowerCase();
 
         var exactMatches = priceListEntries.filter(function (e) {
           return e.productName && e.productName.toLowerCase() === prodLow;
@@ -1780,7 +1787,7 @@
 
         var countVal = normalizeCountDisplay(entryCountEl.value);
         var productType = entryTypeEl.value.trim();
-        var brandVal = entryBrandEl.value.trim();
+        var brandVal = normalizeOptionalValue(entryBrandEl.value);
 
         if (editingIdx >= 0 && editingIdx < items.length) {
           items[editingIdx].count = countVal;
