@@ -1,4 +1,38 @@
 ﻿EAN/ID;BIO;Produkt;Hauptgruppe;Warengruppe;Produktart;Marke;Anbieter;Link;Anzahl;Menge;Einheit;Datum;Preis;Grundpreis
+"?";Nein;"KINDER Riegel, 11 x 21g";"Lebensmittel";"Süßigkeiten";"Schokoriegel (Milchcreme)";"KINDER";"Aldi Süd";"https://www.aldi-sued.de/produkt/kinder-riegel-10-1-231-g-000000000000317433";11;0,021;"kg";2026-12-30;1,99;8,61
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-12-30;2,95;0,05
+"?";Nein;"Carefree Plus Long Slipeinagen mit Frischeduft, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-plus-long-mit-frischeduft-40-stueck-000000000459606003";1;40;"St.";2026-12-30;2,95;0,07
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"REWE";"https://www.rewe.de/produkte/carefree-slipeinlagen-plus-long-40-stueck/8759164";1;40;"St.";2026-12-30;2,95;0,07
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2026-12-30;2,99;4,98
+"WURST_SCHINKEN_WACHOLDER";Nein;"Wacholderschinken, je kg";"Lebensmittel";"Wurst";"Schinken (Aufschnitt)";"Frischetheke";"E Center";"";1;1;"kg";2026-12-30;19,90;19,90
+"4104420140967";Ja;"Alnatura Bio Schafjoghurt, 400g";"Lebensmittel";"Molkereiprodukte";"Joghurt (Natur, Schaf)";"Alnatura";"E Center";"";1;0,4;"kg";2026-12-30;2,99;7,48
+"4311501094013";Nein;"Gut & Günstig Toilettenpapier klassik, 3 lagig, 10x220 Blatt";"Haushaltswaren";"Papierwaren";"Toilettenpapier";"Gut & Günstig";"E-Foodservice";"";10;220;"Blatt";2026-12-30;3,75;0,00
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,6;"kg";2026-12-30;2,99;4,98
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-12-30;0,75;0,75
+"2311173720263641003136";Nein;"Rispentomaten, je kg";"Lebensmittel";"Gemüse";"Tomaten";"-";"E center";"";1;1;"kg";2026-12-30;4,99;4,99
+"4311527162536";Ja;"EDEKA Bio Speisezwiebeln gelb, Ursprung: Deutschland, Klasse II, 750g";"Lebensmittel";"Gemüse";"Zwiebeln";"EDEKA Bio";"E center";"";1;0,75;"kg";2026-12-30;1,99;2,65
+"4311501344972";Nein;"EDEKA Herzstücke Spargel-Stangen, Abtropfgewicht: 320g";"Lebensmittel";"Gemüsekonserven";"Spargel (Konserve)";"EDEKA Herzstücke";"E center";"";1;0,32;"kg";2026-12-30;3,99;12,47
+"4311596434220";Nein;"Gut & Günstig Champignons ganze Köpfe, I. Wahl, Abtropfgewicht: 230g";"Lebensmittel";"Gemüsekonserven";"Champignons (Konserve)";"Gut & Günstig";"E center";"";1;0,23;"kg";2026-12-30;1,49;6,48
+"4311501736425";Ja;"EDEKA Bio Gemüsemais natursüß, Abtropfgewicht 140g";"Lebensmittel";"Gemüsekonserven";"Mais (Konserve)";"EDEKA Bio";"E center";"";1;0,14;"kg";2026-12-30;0,99;7,07
+"4311501355725";Nein;"EDEKA Herzstücke Kidney-Bohnen, Abtropfgewicht 530g";"Lebensmittel";"Gemüsekonserven";"Kidneybohnen (Konserve)";"EDEKA Herzstücke";"E center";"";1;0,53;"kg";2026-12-30;1,99;3,75
+"4311501475805";Nein;"EDEKA Herzstücke Asia Nuts, Wasabi Style, 150g";"Lebensmittel";"Snacks";"Erdnüsse (Wasabi)";"EDEKA";"E center";"";1;0,15;"kg";2026-12-30;1,99;13,27
+"4008400222028";Nein;"KINDER Riegel, 20 x 21g";"Lebensmittel";"Süßigkeiten";"Schokoriegel (Milchcreme)";"KINDER";"E center";"";20;0,021;"kg";2026-12-30;4,99;11,88
+"4311501161555";Nein;"EDEKA Herzstücke Chips Cracker Sour Cream & Onion, 125g";"Lebensmittel";"Snacks";"Cracker";"EDEKA Herzstücke";"E center";"";1;0,125;"kg";2026-12-30;1,79;14,32
+"4311501061923";Nein;"Gut & Günstig Linsenchips Paprika, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"Gut & Günstig";"E center";"";1;0,09;"kg";2026-12-30;0,79;8,78
+"4311596046843";Nein;"Papa Joe's Gätchup Steven Gätjen Limited Edition, 500ml";"Lebensmittel";"Gewürze & Würzmittel";"Ketchup";"Papa Joe's";"E center";"";1;0,5;"l";2026-12-30;1,59;3,18
+"8710522890943";Nein;"Knorr Paprika-Sauce, 250ml";"Lebensmittel";"Gewürze & Würzmittel";"Grillsauce";"Knorr";"E center";"";1;0,25;"l";2026-12-30;0,99;3,96
+"8712566065011";Nein;"Knorr Karibik-Sauce, 250ml";"Lebensmittel";"Gewürze & Würzmittel";"Grillsauce";"Knorr";"E center";"";1;0,25;"l";2026-12-30;0,99;3,96
+"4311501716625";Nein;"Gut & Günstig Curry-Sauce, 250ml";"Lebensmittel";"Gewürze & Würzmittel";"Grillsauce";"Gut & Günstig";"E center";"";1;0,25;"l";2026-12-30;0,99;3,96
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"E center";"";1;40;"St.";2026-12-30;2,95;0,07
+"4002448079088";Nein;"Sagrotan 2in1 Desinfektionstücher, 15 Stück";"Haushaltswaren";"Reinigen & Waschen";"Desinfektionstücher";"SAGROTAN";"E center";"";1;15;"St.";2026-12-30;1,99;0,13
+"4311596043231";Nein;"jolea 3-Blade Einwegrasierer, 8 Stück";"Drogerie";"Körperpflege";"Einwegrasierer";"jolea";"E center";"";1;8;"St.";2026-12-30;1,99;0,25
+"4031339005240";Nein;"Thomas Kurz Remstalsalami, 100g";"Lebensmittel";"Wurst";"Salami (Aufschnitt)";"THomas Kurz";"E center";"";1;0,1;"kg";2026-12-30;2,49;24,90
+"?";Nein;"QUELLBRUNN Natürliches Mineralwasser Medium 1,5 l";"Getränke";"Kaltgetränke";"Wasser";"QUELLBRUNN";"Aldi Süd";"https://www.aldi-sued.de/produkt/quellbrunn-natuerliches-mineralwasser-medium-1-5-l-000000000000203661";1;1,5;"l";2026-12-30;0,29;0,19
+"?";Nein;"KOKETT Toilettenpapier, 3-lagig, 10x220 Blatt";"Haushaltswaren";"Papierwaren";"Toilettenpapier";"KOKETT";"Aldi Süd";"https://www.aldi-sued.de/produkt/kokett-toilettenpapier-3-lagig-10-x-220-blatt-000000000000525191";10;220;"Blatt";2026-12-30;3,75;0,00
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-12-30;5,79;7,72
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"REWE";"https://www.rewe.de/produkte/nutella-450g/900852";1;0,45;"kg";2026-12-30;2,99;6,64
+"?";Nein;"Coca-Cola Zero, 1,5l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-zero-sugar-1-5l/54163";1;1,5;"l";2026-12-30;1,59;1,06
+"?";Nein;"Coca-Cola 4x1,5l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-4x1-5l/6731201";4;1,5;"l";2026-12-30;6,36;1,06
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2026-12-29;5,59;6,78
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g-75g/9205233";1;0,825;"kg";2026-12-29;5,79;7,02
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-75-g-000000000000621449";1;0,825;"kg";2026-12-29;5,79;7,02
@@ -31,7 +65,6 @@
 "?";Nein;"FUNNY FRISCH Linsenchips Paprika Style, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"FUNNY FRISCH";"REWE";"https://www.rewe.de/produkte/funny-frisch-linsenchips-paprika-style-90g/7836814";1;0,09;"kg";2026-12-28;1,99;22,11
 "?";Nein;"SUNSNACKS Linsen Chips Sour Cream, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"SUNSNACKS";"Aldi Süd";"https://www.aldi-sued.de/produkt/sunsnacks-linsen-chips-90-g-sour-cream-000000000185454002";1;0,09;"kg";2026-12-28;0,79;8,78
 "?";Nein;"SUNSNACKS Linsen Chips Paprika, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"SUNSNACKS";"Aldi Süd";"https://www.aldi-sued.de/produkt/sunsnacks-linsen-chips-90-g-paprika-000000000185454001";1;0,09;"kg";2026-12-28;0,79;8,78
-"?";Nein;"Le Rustique Raclette ohne Rinde, 360 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,36;"kg";2026-12-28;3,59;9,97
 "?";Nein;"Le Rustique Raclette l’Originale, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,4;"kg";2026-12-28;3,59;8,97
 "?";Nein;"EMMI Raclette Famous Selection, 300g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Emmi";"Aldi Süd";"https://www.aldi-sued.de/produkt/emmi-raclette-famous-selection-300-g-000000000000297068";1;0,3;"kg";2026-12-28;3,99;13,30
 "?";Nein;"Le Rustique Raclette Classique, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"Aldi Süd";"https://www.aldi-sued.de/produkt/le-rustique-raclette-kaese-400-g-000000000000780606";1;0,4;"kg";2026-12-28;3,99;9,97
@@ -356,7 +389,7 @@
 "?";Nein;"Coca-Cola/Fanta/mezzo mix/Sprite versch. Sorten 2l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"Aldi Süd";"https://www.aldi-sued.de/de/p.coca-cola--l-regular.000000000675818001.html";1;2;"l";2025-08-25;1,19;0,59
 "?";Nein;"Coca-Cola auch Zero, Fanta Orange oder Mezzo Mix¹ Orange, 6 x 0,33 L";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"E center";"";6;0,33;"l";2025-08-22;4,29;2,17
 "?";Nein;"Coca-Cola 4x1,5l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-4x1-5l/6731201";4;1,5;"l";2025-08-01;4,76;0,79
-"?";Nein;"Coca-Cola Zero Sugar 1,5l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-zero-sugar-1-5l/54163";1;1,5;"l";2025-08-01;1,19;0,79
+"?";Nein;"Coca-Cola Zero Sugar, 1,5l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-zero-sugar-1-5l/54163";1;1,5;"l";2025-08-01;1,19;0,79
 "?";Nein;"Schweppes Bitter Lemon 1,25l";"Getränke";"Kaltgetränke";"Limonade";"Schweppes";"REWE";"https://www.rewe.de/produkte/schweppes-bitter-lemon-1-25l/106491";1;1,25;"l";2025-08-01;1,49;1,19
 "?";Nein;"Schweppes Ginger Ale 1,25l";"Getränke";"Kaltgetränke";"Limonade";"Schweppes";"REWE";"https://www.rewe.de/produkte/schweppes-ginger-ale-1-25l/106502";1;1,25;"l";2025-08-01;1,49;1,19
 "?";Nein;"Coca-Cola 6x0,33l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-6x0-33l/436772";6;0,33;"l";2025-08-01;4,29;2,17
@@ -786,8 +819,8 @@
 "?";Nein;"RIO D'ORO Premium Ananas-Direktsaft, 1l";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"https://www.aldi-sued.de/produkt/rio-d-oro-premium-direktsaft-1-l-ananas-000000000205953001";1;1;"l";2026-09-24;2,45;2,45
 "?";Nein;"VALENSINA Orangensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"VALENSINA";"Aldi Süd";"https://www.aldi-sued.de/produkt/valensina-orangensaft-1-l-000000000000297348";1;1;"l";2026-09-24;2,49;2,49
 "?";Nein;"EDEKA Herzstücke Fruchtsaft, versch. Sorten, z.B. Milde Orange, Apfel, Maracuja, Frühstückssaft, Multivitaminsaft, 1 L";"Getränke";"Kaltgetränke";"Saft";"EDEKA Herzstücke";"E center";"";1;1;"l";2026-09-22;1,11;1,11
-"?";Nein;"Amecke Sanfte Säfte 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-09-18;1,99;1,99
-"?";Nein;"Amecke Sanfte Säfte Himbeer Johannisber Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-09-18;1,99;1,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-09-18;1,99;1,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-09-18;1,99;1,99
 "?";Nein;"Schwarzwaldhof Apfelsaft naturtrüb 1l";"Getränke";"Kaltgetränke";"Saft";"Schwarzwaldhof";"E center";"";1;1;"l";2026-09-18;1,49;1,49
 "?";Ja;"BIO Bio-Apfeldirektsaft 1 l";"Getränke";"Kaltgetränke";"Saft";"BIO";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-apfeldirektsaft-1-l-000000000000536425";1;1;"l";2026-09-11;1,55;1,55
 "?";Ja;"BIO Bio-Orangensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"Bio";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-orangensaft-1-l-000000000000585969";1;1;"l";2026-09-11;2,45;2,45
@@ -849,7 +882,7 @@
 "?";Nein;"RIO D´ORO Traubendirektsaft, 1l";"Getränke";"Kaltgetränke";"Saft";"RIO D´ORO";"Aldi Süd";"https://www.aldi-sued.de/produkt/rio-d-oro-traubendirektsaft-1-l-000000000000202703";1;1;"l";2026-07-13;1,49;1,49
 "?";Nein;"RIO D'ORO Premium Ananas-Direktsaft, 1l";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"https://www.aldi-sued.de/produkt/rio-d-oro-premium-direktsaft-1-l-ananas-000000000205953001";1;1;"l";2026-07-13;2,45;2,45
 "?";Nein;"VALENSINA Orangensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"VALENSINA";"Aldi Süd";"https://www.aldi-sued.de/produkt/valensina-orangensaft-1-l-000000000000297348";1;1;"l";2026-07-13;2,49;2,49
-"?";Nein;"Amecke Sanfte Säfte Himbeer-Johannisbeer-Apfel 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2026-07-06;2,99;2,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2026-07-06;2,99;2,99
 "?";Nein;"Amecke Sanfte Säfte Mandarine-Orange 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Mandarine-Orange-1L.html";1;1;"l";2026-07-06;2,99;2,99
 "?";Ja;"BIO Bio-Apfeldirektsaft 1 l";"Getränke";"Kaltgetränke";"Saft";"BIO";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-apfeldirektsaft-1-l-000000000000536425";1;1;"l";2026-07-06;1,55;1,55
 "?";Ja;"BIO Bio-Orangensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"Bio";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-orangensaft-1-l-000000000000585969";1;1;"l";2026-07-06;2,45;2,45
@@ -894,7 +927,7 @@
 "?";Nein;"Amecke Apfelsaft 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-05-28;1,99;1,99
 "?";Nein;"Amecke Sanfte Säfte 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-05-28;1,99;1,99
 "?";Nein;"Amecke Sanfte Säfte Erdbeere Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-05-28;1,99;1,99
-"?";Nein;"Amecke Sanfte Säfte Himbeer Johannisber Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-05-28;1,99;1,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-05-28;1,99;1,99
 "?";Nein;"Amecke Sanfte Säfte Vitamin D 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2026-05-28;1,99;1,99
 "?";Ja;"BIO Bio-Apfeldirektsaft 1 l";"Getränke";"Kaltgetränke";"Saft";"BIO";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-apfeldirektsaft-1-l-000000000000536425";1;1;"l";2026-05-26;1,55;1,55
 "?";Ja;"BIO Bio-Apfeldirektsaft 1 l";"Getränke";"Kaltgetränke";"Saft";"BIO";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-apfeldirektsaft-1-l-000000000000536425";1;1;"l";2026-05-22;1,55;1,55
@@ -967,7 +1000,7 @@
 "?";Nein;"Albi Orangensaft 1l";"Getränke";"Kaltgetränke";"Saft";"albi";"E center";"";1;1;"l";2026-03-09;1,49;1,49
 "?";Nein;"Albi Saft aus Konzentrat oder Nektar, versch. Sorten, 1 L";"Getränke";"Kaltgetränke";"Saft";"albi";"E center";"";1;1;"l";2026-03-09;1,49;1,49
 "4003240912009";Nein;"Albi Traubensaft, 1l";"Getränke";"Kaltgetränke";"Saft";"albi";"E center";"";1;1;"l";2026-03-09;1,49;1,49
-"?";Nein;"Amecke Sanfte Säfte Himbeer-Johannisbeer-Apfel 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2026-03-09;2,99;2,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2026-03-09;2,99;2,99
 "?";Nein;"Amecke Sanfte Säfte Mandarine-Orange 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Mandarine-Orange-1L.html";1;1;"l";2026-03-09;2,99;2,99
 "?";Ja;"BIO Bio-Orangensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"Bio";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-orangensaft-1-l-000000000000585969";1;1;"l";2026-03-09;2,45;2,45
 "?";Ja;"BIO Bio-Apfeldirektsaft 1 l";"Getränke";"Kaltgetränke";"Saft";"BIO";"Aldi Süd";"https://www.aldi-sued.de/produkt/bio-bio-apfeldirektsaft-1-l-000000000000536425";1;1;"l";2026-03-09;1,55;1,55
@@ -1001,7 +1034,7 @@
 "?";Nein;"RIO D´ORO Apfelsaft 1 l, Direktsaft";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"https://www.aldi-sued.de/produkt/rio-d-oro-apfelsaft-1-l-direktsaft-000000000000205628";1;1;"l";2026-02-08;1,29;1,29
 "?";Nein;"RIO D´ORO Orangensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"https://www.aldi-sued.de/produkt/rio-d-oro-orangensaft-1-l-000000000465286002";1;1;"l";2026-02-08;1,59;1,59
 "?";Nein;"RIO D´ORO Traubendirektsaft, 1l";"Getränke";"Kaltgetränke";"Saft";"RIO D´ORO";"Aldi Süd";"https://www.aldi-sued.de/produkt/rio-d-oro-traubendirektsaft-1-l-000000000000202703";1;1;"l";2026-02-08;1,49;1,49
-"?";Nein;"Amecke Sanfte Säfte Himbeer-Johannisbeer-Apfel 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2026-02-06;2,99;2,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2026-02-06;2,99;2,99
 "?";Nein;"Amecke Sanfte Säfte Mandarine-Orange 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Mandarine-Orange-1L.html";1;1;"l";2026-02-06;2,99;2,99
 "?";Nein;"RIO D'ORO Landfruchtsäfte 1 l";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"";1;1;"l";2026-01-28;1,59;1,59
 "?";Nein;"Hohes C Multivitaminsaft, 1,5l";"Getränke";"Kaltgetränke";"Saft";"HOHES C";"Aldi Süd";"";1;1,5;"l";2026-01-23;2,99;1,99
@@ -1111,7 +1144,7 @@
 "?";Nein;"Amecke Sanfte Säfte +Zink, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-12-05;1,99;1,99
 "?";Nein;"Amecke Sanfte Säfte 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-12-05;1,99;1,99
 "?";Nein;"Amecke Sanfte Säfte Erdbeere Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-12-05;1,99;1,99
-"?";Nein;"Amecke Sanfte Säfte Himbeer Johannisber Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-12-05;1,99;1,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-12-05;1,99;1,99
 "?";Nein;"Amecke Sanfte Säfte Vitamin D 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-12-05;1,99;1,99
 "?";Nein;"RIO D´ORO Apfelsaft 1 l, Direktsaft";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"https://www.aldi-sued.de/de/p.rio-doro-apfelsaft--l-direktsaft.000000000000205628.html";1;1;"l";2025-12-01;1,29;1,29
 "?";Nein;"EDEKA Herzstücke Fruchtsaft, Orangensaft und weitere Sorten oder Nektar, versch. Sorten, 1 L";"Getränke";"Kaltgetränke";"Saft";"EDEKA Herzstücke";"E center";"";1;1;"l";2025-11-29;1,49;1,49
@@ -1201,7 +1234,7 @@
 "?";Nein;"EDEKA Herzstücke Milder Multivitamin 1l";"Getränke";"Kaltgetränke";"Saft";"EDEKA Herzstücke";"E-FoodService";"";1;1;"l";2025-10-04;2,01;2,01
 "?";Nein;"EDEKA Herzstücke Orangensaft 0,33l";"Getränke";"Kaltgetränke";"Saft";"EDEKA Herzstücke";"E-FoodService";"";1;0,33;"l";2025-10-04;0,82;2,48
 "?";Nein;"Hohes C Multivitaminsaft, 1,5l";"Getränke";"Kaltgetränke";"Saft";"HOHES C";"Aldi Süd";"https://www.aldi-sued.de/de/p.hohes-c-multivitaminsaft--l.000000000000452546.html";1;1,5;"l";2025-09-29;2,99;1,99
-"?";Nein;"Amecke Sanfte Säfte Himbeer-Johannisbeer-Apfel 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2025-09-29;2,99;2,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2025-09-29;2,99;2,99
 "?";Nein;"Amecke Sanfte Säfte Mandarine-Orange 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Mandarine-Orange-1L.html";1;1;"l";2025-09-29;3,29;3,29
 "?";Ja;"GUT BIO Bio-Gartensaft 1 l, Tomate";"Getränke";"Kaltgetränke";"Saft";"GUT BIO";"Aldi Süd";"https://www.aldi-sued.de/de/p.gut-bio-bio-gartensaft--l-tomate.000000000202710002.html";1;1;"l";2025-09-29;1,79;1,79
 "?";Ja;"GUT BIO Bio-Gartensaft 1 l, Tomate-Gemüse";"Getränke";"Kaltgetränke";"Saft";"GUT BIO";"Aldi Süd";"https://www.aldi-sued.de/de/p.gut-bio-bio-gartensaft--l-tomate-gemuese.000000000202710003.html";1;1;"l";2025-09-29;1,79;1,79
@@ -1266,7 +1299,7 @@
 "?";Nein;"RIO D'ORO Traubensaft 1 l";"Getränke";"Kaltgetränke";"Saft";"RIO D'ORO";"Aldi Süd";"https://www.aldi-sued.de/de/p.rio-doro-traubensaft--l.490000000000002339.html";1;1;"l";2025-09-01;1,39;1,39
 "?";Ja;"GUT BIO Bio-Apfeldirektsaft 0,75 l";"Getränke";"Kaltgetränke";"Saft";"GUT BIO";"Aldi Süd";"https://www.aldi-sued.de/de/p.gut-bio-bio-apfeldirektsaft--l.000000000000204969.html";1;0,75;"l";2025-09-01;1,89;2,52
 "?";Ja;"GUT BIO Bio-Orangendirektsaft 0,75 l";"Getränke";"Kaltgetränke";"Saft";"GUT BIO";"Aldi Süd";"https://www.aldi-sued.de/de/p.gut-bio-bio-orangendirektsaft--l.000000000000204970.html";1;0,75;"l";2025-09-01;3,19;4,25
-"?";Nein;"Amecke Sanfte Säfte Himbeer-Johannisbeer-Apfel 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2025-08-29;2,99;2,99
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Himbeer-Johannisbeer-Apfel-1L.html";1;1;"l";2025-08-29;2,99;2,99
 "?";Nein;"Amecke Sanfte Säfte Mandarine-Orange 1L";"Getränke";"Kaltgetränke";"Saft";"Amecke";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Getraenke/Saefte/Amecke-Sanfte-Saefte-Mandarine-Orange-1L.html";1;1;"l";2025-08-29;3,79;3,79
 "?";Nein;"Hohes C Multivitaminsaft, 1,5l";"Getränke";"Kaltgetränke";"Saft";"HOHES C";"Aldi Süd";"https://www.aldi-sued.de/de/p.hohes-c-multivitaminsaft--l.000000000000452546.html";1;1,5;"l";2025-08-25;2,99;1,99
 "?";Ja;"GUT BIO Bio-Gartensaft 1 l, Tomate";"Getränke";"Kaltgetränke";"Saft";"GUT BIO";"Aldi Süd";"https://www.aldi-sued.de/de/p.gut-bio-bio-gartensaft--l-tomate.000000000202710002.html";1;1;"l";2025-08-25;1,79;1,79
@@ -1410,7 +1443,7 @@
 "?";Nein;"Albi Orangensaft 1l";"Getränke";"Kaltgetränke";"Saft";"albi";"E center";"";1;1;"l";2025-01-24;2,69;2,69
 "?";Nein;"Amecke Sanfte Säfte Apfel natürtrüb 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
 "?";Nein;"Amecke Sanfte Säfte Erdbeere Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
-"?";Nein;"Amecke Sanfte Säfte Himbeer Johannisber Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
+"4005517004110";Nein;"Amecke Sanfte Säfte Himbeer Johannisbeer Apfel, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
 "?";Nein;"Amecke Sanfte Säfte Mango Apfel Orange 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
 "?";Nein;"Amecke Sanfte Säfte Multivitamin, 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
 "?";Nein;"Amecke Sanfte Säfte Pfirsich Mandarine Apfel 1l";"Getränke";"Kaltgetränke";"Saft";"Amecke";"E center";"";1;1;"l";2025-01-24;2,79;2,79
@@ -5960,12 +5993,9 @@
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"";1;1;"kg";2025-12-15;5,99;5,99
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-12-08;5,99;5,99
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;1;"kg";2025-06-12;6,49;6,49
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-05-25;14,21;14,21
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"";1;1;"kg";2025-01-18;6,39;6,39
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;1;"kg";2025-04-27;5,99;5,99
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;1;"kg";2025-03-22;5,99;5,99
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-02-06;12,68;12,68
-"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-01-25;16,01;16,01
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Lidl";"";1;1;"kg";2026-11-09;7,49;7,49
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-29;5,99;5,99
 "?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.nutella--kg.000000000000284553.html";1;1;"kg";2025-09-15;5,99;5,99
@@ -6021,16 +6051,8 @@
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"EDEKA24";"https://www.edeka24.de/Lebensmittel/Fruehstueck-Snacks/Nuss-Schokocreme/Ferrero-Nutella-Nuss-Nougat-Creme-450G.html";1;0,45;"kg";2025-08-29;3,89;8,64
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,45;"kg";2026-04-20;2,49;5,53
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,45;"kg";2025-01-07;2,49;5,53
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2026-04-20;5,60;12,44
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Norma";"";1;0,45;"kg";2025-11-05;3,79;8,42
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-450g/900852";1;0,45;"kg";2025-10-25;3,79;8,42
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-14;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-11;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-07;5,24;11,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-03-03;5,24;11,64
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-02-20;5,33;11,84
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-09-29;5,60;12,44
-"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2024-12-25;5,33;11,84
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Marktkauf";"";1;0,45;"kg";2024-11-25;2,99;6,64
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-05-25;3,39;7,53
 "?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/";1;0,45;"kg";2025-05-12;3,39;7,53
@@ -6068,8 +6090,6 @@
 "4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-08-25;1,99;3,98
 "4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000155064.html";1;0,5;"kg";2025-08-19;3,79;7,58
 "4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,5;"kg";2025-01-18;2,99;5,98
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-05-25;5,12;10,24
-"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-02-06;4,22;8,44
 "4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Lidl";"";1;0,5;"kg";2026-09-16;3,99;7,98
 "4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,5;"kg";2026-07-30;3,99;7,98
 "4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Netto";"";1;0,5;"kg";2026-06-26;2,79;5,58
@@ -6080,7 +6100,6 @@
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-08;5,79;7,72
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-05-04;5,79;7,72
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-20;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2026-04-20;7,80;10,40
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-12;5,29;7,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-04-06;5,29;7,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-03-23;5,29;7,05
@@ -6107,13 +6126,8 @@
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-05-09;5,29;7,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-04-30;3,79;5,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-04-28;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-14;7,80;10,40
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-04-14;4,89;6,52
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-04-11;4,89;6,52
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-11;7,80;10,40
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-07;7,34;9,79
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-03-03;7,34;9,79
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-02-20;7,39;9,85
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-02-20;4,89;6,52
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html?search=nutella";1;0,75;"kg";2025-02-03;4,89;6,52
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=655118";1;0,75;"kg";2025-02-03;3,91;5,21
@@ -6138,7 +6152,6 @@
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-15;5,79;7,72
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/produkt/ferrero-nutella-750-g-000000000000182730";1;0,75;"kg";2026-06-08;5,79;7,72
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-29;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-09-29;7,80;10,40
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-15;5,29;7,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"REWE";"https://www.rewe.de/produkte/nutella-750g/5095220";1;0,75;"kg";2025-09-15;3,79;5,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-09-09;5,29;7,05
@@ -6148,7 +6161,6 @@
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-07-04;3,79;5,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Aldi Süd";"https://www.aldi-sued.de/de/p.ferrero-nutella--g.000000000000182730.html";1;0,75;"kg";2025-06-27;5,29;7,05
 "?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"E center";"";1;0,75;"kg";2025-06-23;5,29;7,05
-"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2024-12-25;7,39;9,85
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-05-12;4,79;5,81
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-04-28;4,89;5,93
 "4008400409627";Nein;"Nutella 825g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Müller";"https://www.mueller.de/p/nutella-schoko-haselnuss-aufstrich-7109198446/?itemId=2963514";1;0,825;"kg";2025-02-20;4,89;5,93
@@ -8671,12 +8683,12 @@
 "?";Nein;"GREEN ACTION Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"GREEN ACTION";"Aldi Süd";"https://www.aldi-sued.de/de/p.green-action-essigreiniger--l.000000000000488472.html";1;1;"l";2025-03-05;0,69;0,69
 "?";Nein;"GREEN ACTION Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"GREEN ACTION";"Aldi Süd";"https://www.aldi-sued.de/de/p.green-action-essigreiniger--l.000000000000488472.html";1;1;"l";2025-03-03;0,69;0,69
 "?";Nein;"GREEN ACTION Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"GREEN ACTION";"Aldi Süd";"https://www.aldi-sued.de/de/p.green-action-essigreiniger--l.000000000000488472.html";1;1;"l";2025-02-24;0,85;0,85
-"?";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2025-04-22;0,85;0,85
-"?";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-09-19;0,60;0,60
-"?";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-04-20;0,75;0,75
-"?";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-01-26;0,75;0,75
-"?";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2025-11-14;0,75;0,75
-"?";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2025-06-24;0,79;0,79
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2025-04-22;0,85;0,85
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-09-19;0,60;0,60
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-04-20;0,75;0,75
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2026-01-26;0,75;0,75
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2025-11-14;0,75;0,75
+"4311501155363";Nein;"Gut & Günstig Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"Gut & Günstig";"E center";"";1;1;"l";2025-06-24;0,79;0,79
 "?";Nein;"ja! Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"ja!";"REWE";"https://www.rewe.de/produkte/ja-essigreiniger-1l/7900645";1;1;"l";2025-05-30;0,79;0,79
 "?";Nein;"ja! Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"ja!";"REWE";"https://www.rewe.de/produkte/ja-essigreiniger-1l/7900645";1;1;"l";2025-04-30;0,85;0,85
 "?";Nein;"POWER FORCE Essigreiniger, 1l";"Haushaltswaren";"Reinigen & Waschen";"Essig-Reiniger";"POWER FORCE";"Aldi Süd";"https://www.aldi-sued.de/produkt/power-force-essigreiniger-1-l-000000000000646076";1;1;"l";2026-10-27;0,75;0,75
@@ -8929,8 +8941,8 @@
 "?";Nein;"Le Rustique Raclette l’Originale, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,4;"kg";2025-12-30;3,49;8,72
 "?";Nein;"Le Rustique Raclette l’Originale, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,4;"kg";2025-12-27;3,49;8,72
 "?";Nein;"Le Rustique Raclette l’Originale, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,4;"kg";2025-11-29;3,99;9,97
-"?";Nein;"Le Rustique Raclette ohne Rinde, 360 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,36;"kg";2025-12-27;3,49;9,69
-"?";Nein;"Le Rustique Raclette ohne Rinde, 360 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,36;"kg";2025-11-29;3,99;11,08
+"3176580107730";Nein;"Le Rustique Raclette ohne Rinde, 360 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,36;"kg";2025-12-27;3,49;9,69
+"3176580107730";Nein;"Le Rustique Raclette ohne Rinde, 360 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E center";"";1;0,36;"kg";2025-11-29;3,99;11,08
 "?";Nein;"Le Rustique Raclette l’Originale, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"REWE";"https://www.rewe.de/produkte/le-rustique-raclette-scheiben-400g/7671806";1;0,4;"kg";2025-01-24;5,99;14,97
 "?";Nein;"Le Rustique Raclette l’Originale, 400 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"REWE";"https://www.rewe.de/produkte/le-rustique-raclette-scheiben-400g/7671806";1;0,4;"kg";2024-12-28;5,99;14,97
 "?";Nein;"Original Swiss Raclette geräuchert, Chili, mit Pfeffer oder mit Kräutermantel Schweizer Schnittkäse aus Kuhmilch, mind. 45% Fett i. Tr., auch Schweizer Raclette-Käse natur, mind. 45% Fett i. Tr., laktose- und glutenfrei, 100 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Original Swiss";"E center";"";1;0,1;"kg";2025-01-03;1,79;17,90
@@ -9288,7 +9300,7 @@
 "?";Nein;"FUNNY FRISCH Linsenchips Paprika Style, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"FUNNY FRISCH";"E center";"";1;0,09;"kg";2025-03-22;1,49;16,56
 "?";Nein;"FUNNY FRISCH Linsenchips Paprika Style, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"FUNNY FRISCH";"E center";"";1;0,09;"kg";2025-03-10;1,49;16,56
 "?";Nein;"FUNNY FRISCH Ofenchips, 125g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Marktkauf";"";1;0,125;"kg";2025-04-25;0,99;7,92
-"?";Nein;"Gut & Günstig Linsenchips Paprika, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"Gut & Günstig";"E center";"";1;0,09;"kg";2026-03-26;0,99;11,00
+"4311501061923";Nein;"Gut & Günstig Linsenchips Paprika, 90g";"Lebensmittel";"Snacks";"Chips (Linsen)";"Gut & Günstig";"E center";"";1;0,09;"kg";2026-03-26;0,99;11,00
 "?";Nein;"Gut & Günstig Stapelchips versch. Sorten, 175g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"Gut & Günstig";"E center";"";1;0,175;"kg";2025-05-11;1,39;7,94
 "?";Nein;"ja! Salted Chips, 200g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"ja!";"REWE";"https://www.rewe.de/produkte/ja-salted-chips-200g/8260720";1;0,2;"kg";2025-09-13;1,09;5,45
 "?";Nein;"ja! Salted Chips, 200g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"ja!";"REWE";"https://www.rewe.de/produkte/ja-salted-chips-200g/8260720";1;0,2;"kg";2025-08-01;1,09;5,45
@@ -9935,3 +9947,369 @@
 "?";Nein;"WEIHENSTEPHAN Streichzart, ungesalzen, 250g";"Lebensmittel";"Molkereiprodukte";"Margarine";"WEIHENSTEPHAN";"Aldi Süd";"https://www.aldi-sued.de/de/p.weihenstephan-streichzart--g-ungesalzen.000000000487125002.html";1;0,25;"kg";2025-09-09;2,19;8,76
 "?";Nein;"WEIHENSTEPHAN Streichzart, ungesalzen, 250g";"Lebensmittel";"Molkereiprodukte";"Margarine";"WEIHENSTEPHAN";"Aldi Süd";"https://www.aldi-sued.de/de/p.weihenstephan-streichzart--g-ungesalzen.000000000487125002.html";1;0,25;"kg";2025-09-01;2,19;8,76
 "?";Nein;"WEIHENSTEPHAN Streichzart, ungesalzen, 250g";"Lebensmittel";"Molkereiprodukte";"Margarine";"WEIHENSTEPHAN";"Aldi Süd";"https://www.aldi-sued.de/de/p.weihenstephan-streichzart--g-ungesalzen.000000000487125002.html";1;0,25;"kg";2025-08-25;2,19;8,76
+"?";Nein;"Coca-Cola Zero Sugar 1,5l";"Getränke";"Kaltgetränke";"Limonade";"Coca-Cola";"REWE";"https://www.rewe.de/produkte/coca-cola-zero-sugar-1-5l/54163";1;1,5;"l";2025-08-01;1,19;0,79
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-05-25;14,21;14,21
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-02-06;12,68;12,68
+"?";Nein;"Nutella 1kg";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/369921594/?vid=332736601";1;1;"kg";2025-01-25;16,01;16,01
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2026-04-20;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-14;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-11;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-04-07;5,24;11,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-03-03;5,24;11,64
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-02-20;5,33;11,84
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2025-09-29;5,60;12,44
+"?";Nein;"Nutella 450g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-450g";1;0,45;"kg";2024-12-25;5,33;11,84
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-05-25;5,12;10,24
+"4008400402222";Nein;"Nutella 500g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"Kaufland";"https://www.kaufland.de/product/332736601/";1;0,5;"kg";2025-02-06;4,22;8,44
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2026-04-20;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-14;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-11;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-04-07;7,34;9,79
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-03-03;7,34;9,79
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-02-20;7,39;9,85
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2025-09-29;7,80;10,40
+"?";Nein;"Nutella 750g";"Lebensmittel";"Brotaufstriche";"Nuss-Nougat-Creme";"Nutella";"SuperMarkt24";"https://www.supermarkt24h.de/Nutella-750g";1;0,75;"kg";2024-12-25;7,39;9,85
+"3176580107730";Nein;"Le Rustique Raclette ohne Rinde, 360 g";"Lebensmittel";"Käse";"Käse (Raclette, Aufschnitt)";"Le Rustique";"E Center";"";1;0,36;"kg";2026-12-30;3,59;9,97
+"4311501166918";Nein;"EDEKA Herzstücke Gouda jung, 250g";"Lebensmittel";"Käse";"Käse (Aufschnitt)";"EDEKA Herzstücke";"E Center";"";1;0,25;"kg";2026-12-30;1,69;6,76
+"8721800405377";Nein;"Leerdammee Delacrème, 125g";"Lebensmittel";"Käse";"Käse (Aufschnitt)";"Leerdammer";"E Center";"";1;0,125;"kg";2026-12-30;1,29;10,32
+"42448167";Nein;"Thomas Delikatess Mayo mit Freilandeiern, 400ml";"Lebensmittel";"Gewürze & Würzmittel";"Mayonnaise";"Thomy";"E Center";"";1;0,4;"l";2026-12-30;2,79;6,97
+"4260009460113";Ja;"Unsere Heimat Bioland Champignons braun, Ursprung: Deutschland, Klasse II, 200g";"Lebensmittel";"Pilze";"Champignons";"Unsere Heimat Bio";"E Center";"";1;0,2;"kg";2026-12-30;2,29;11,45
+"5054563924872";Nein;"Dr. Best Zahnbürsten, Hoch-Tief, Mittel, 3 Stück";"Drogerie";"Körperpflege";"Zahnbürste";"Dr. Best";"E Center";"";1;3;"St.";2026-12-30;3,49;1,16
+"4311596042258";Nein;"jolea Ocean Fresh Flüssigseife Nachfüllpack, 2l";"Drogerie";"Körperpflege";"Seife (flüssig)";"jolea";"E Center";"";1;2;"l";2026-12-30;1,99;0,99
+"4311501589359";Nein;"Gut & Günstig Recycling Alufolie, 20m";"Haushaltswaren";"Haushaltsfolien";"Alufolie";"Gut & Günstig";"E Center";"";1;20;"";2026-12-30;2,49;
+"4311501624258";Nein;"EDEKA Herzstück Ananas-Scheiben in eigenem Saft, Abtropfgewicht 272g";"Lebensmittel";"Obstkonserven";"Ananas (Konserve)";"EDEKA Herzstücke";"E Center";"";1;0,272;"kg";2026-12-30;1,99;7,32
+"4250476306717";Ja;"Bio Spitzpaprika rot aus Spanien, Klasse II, 180g";"Lebensmittel";"Gemüse";"Paprika (spitz)";"-";"E Center";"";1;0,18;"kg";2026-12-30;2,79;15,50
+"8033874789957";Ja;"Bio Mini-Datteltomaten aus Italien, Klasse II, 250g";"Lebensmittel";"Gemüse";"Tomaten";"-";"E Center";"";1;0,25;"kg";2026-12-30;2,49;9,96
+"4310224029852";Nein;"blackbird Duo-Wattepads, 140 Stück";"Drogerie";"Körperpflege";"Wattepads";"Blackbird";"E Center";"";1;140;"St.";2026-12-30;0,99;0,01
+"4007656023106";Nein;"Schwarzwald Sprudel, Mineralwasser still, 12x0,7l";"Getränke";"Kaltgetränke";"Wasser";"Schwarzwald Sprudel";"E Center";"";12;0,7;"l";2026-12-30;5,49;0,65
+"4002724000997";Nein;"ALSAN-S Pflanzen-Margarine, 250g";"Lebensmittel";"Molkereiprodukte";"Margarine";"ALSAN-S";"E Center";"";1;0,25;"kg";2026-12-21;1,39;5,56
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-10-27;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-10-23;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-10-12;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-10-05;0,89;5,93
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-09-24;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-09-11;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-09-03;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-08-24;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-08-17;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-08-10;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-08-03;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-07-20;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-07-13;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-07-06;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-06-29;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-06-15;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-06-08;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-05-29;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-05-22;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-05-14;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-05-08;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-05-04;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-04-20;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-04-11;1,11;7,40
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/produkt/funny-frisch-chipsfrisch-150-g-oriental-000000000461487003";1;0,15;"kg";2026-04-06;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2026-01-23;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2026-01-16;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2026-01-10;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-12-22;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-12-15;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-11-22;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-11-10;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-11-04;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-10-20;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-10-17;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-10-06;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-09-29;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-09-15;1,19;7,93
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-09-09;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-09-01;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-08-25;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-06-27;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-06-04;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-05-25;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-04-07;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-04-05;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-03-29;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"E-FoodService";"";1;0,15;"kg";2026-04-17;2,02;13,47
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-oriental-150g/7752166";1;0,15;"kg";2025-09-13;1,29;8,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-oriental-150g/7752166";1;0,15;"kg";2025-09-13;1,29;8,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-oriental-150g/7752166";1;0,15;"kg";2025-08-01;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,15;"kg";2025-05-30;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,15;"kg";2025-05-25;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-oriental-150g/7752166";1;0,15;"kg";2025-05-17;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 215g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,215;"kg";2025-06-19;1,99;9,26
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-150g/9988845";1;0,15;"kg";2025-09-13;1,29;8,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-150g/9988845";1;0,15;"kg";2025-08-01;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-150g/9988845";1;0,15;"kg";2025-06-02;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-150g/9988845";1;0,15;"kg";2025-06-01;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2026-03-26;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2025-11-10;1,99;12,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2025-07-10;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2025-05-18;1,79;11,19
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Netto";"";4;0,04;"kg";2026-09-24;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Lidl";"";4;0,08;"kg";2025-11-29;1,99;6,22
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Lidl";"";4;0,04;"kg";2025-11-29;1,99;12,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-4x40g/9981290";4;0,04;"kg";2025-09-13;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-4x40g/9981290";4;0,04;"kg";2025-08-01;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-ungarisch-4x40g/9981290";4;0,25;"kg";2025-04-30;2,79;2,79
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,15;"kg";2026-11-06;1,11;7,40
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,15;"kg";2025-10-17;1,19;7,93
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,15;"kg";2025-05-25;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Marktkauf";"";1;0,15;"kg";2025-04-25;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Netto";"";1;0,15;"kg";2026-06-13;1,49;9,93
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Netto";"";1;0,15;"kg";2025-06-27;1,29;8,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Lidl";"https://www.lidl.de/p/funny-frisch-chipsfrisch/p10054722";1;0,15;"kg";2025-11-14;1,29;8,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Lidl";"https://www.lidl.de/p/funny-frisch-chipsfrisch/p10054722";1;0,15;"kg";2025-05-17;0,99;6,60
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2026-08-19;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2026-08-13;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2026-07-02;2,79;17,44
+"?";Nein;"FUNNY FRISCH Chipsfrisch Ungarisch, 4 x 40g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";4;0,04;"kg";2026-06-22;2,79;17,44
+"?";Nein;"FUNNY FRISCH Frit-Sticks ungarisch, 100g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,1;"kg";2025-03-31;1,11;11,10
+"?";Nein;"FUNNY FRISCH Kesselchips Sweet Chili & Red Pepper, 120g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,12;"kg";2025-03-24;1,49;12,42
+"?";Nein;"FUNNY FRISCH Ofenchips, 125g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Marktkauf";"";1;0,125;"kg";2025-04-25;0,99;7,92
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-oriental-150g/7752166";1;0,15;"kg";2025-03-03;1,11;7,40
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"E center";"";1;0,15;"kg";2025-02-28;1,00;6,67
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"REWE";"https://www.rewe.de/produkte/funny-frisch-chipsfrisch-oriental-150g/7752166";1;0,15;"kg";2025-02-15;0,80;5,33
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-02-11;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"FUNNY FRISCH";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-02-03;1,11;7,40
+"?";Nein;"FUNNY FRISCH Chipsfrisch Gesalzen, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-gesalzen.000000000461487001.html";1;0,15;"kg";2025-01-28;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Oriental, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-oriental.000000000461487003.html";1;0,15;"kg";2025-01-28;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Peperoni, 150g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-peperoni.000000000461487004.html";1;0,15;"kg";2025-01-28;1,99;13,27
+"?";Nein;"FUNNY FRISCH Chipsfrisch Sour Cream & Wild Onion, 150 g";"Lebensmittel";"Snacks";"Chips (Kartoffel)";"funny-frisch";"Aldi Süd";"https://www.aldi-sued.de/de/p.funny-frisch-chipsfrisch--g-sour-cream--wild-onion.000000000461487002.html";1;0,15;"kg";2025-01-28;1,99;13,27
+"?";Nein;"AGRARFROST Back-Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"AGRARFROST";"Kaufland";"";1;0,75;"kg";2025-03-07;1,99;2,65
+"?";Nein;"AGRARFROST Pommes Frites Feinschnitt tiefgefroren, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"AGRARFROST";"E center";"";1;2,5;"kg";2025-04-07;4,44;1,78
+"?";Nein;"AGRARFROST Pommes Frites Feinschnitt tiefgefroren, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"AGRARFROST";"E center";"";1;2,5;"kg";2025-03-22;4,44;1,78
+"?";Nein;"AGRARFROST Pommes Frites Feinschnitt tiefgefroren, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"AGRARFROST";"E center";"";1;2,5;"kg";2025-01-24;4,99;2,00
+"?";Nein;"AGRARFROST Pommes Juliennes tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"AGRARFROST";"E center";"";1;0,75;"kg";2025-03-24;1,99;2,65
+"?";Nein;"AGRARFROST Pommes Juliennes tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"AGRARFROST";"E center";"";1;0,75;"kg";2025-02-03;1,99;2,65
+"?";Ja;"Bio EDEKA Pommes, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"EDEKA Bio";"SuperMarkt24";"https://www.supermarkt24h.de/Bio-EDEKA-Pommes-600g";1;0,6;"kg";2026-04-20;4,04;6,73
+"?";Ja;"Bio EDEKA Pommes, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"EDEKA Bio";"SuperMarkt24";"https://www.supermarkt24h.de/Bio-EDEKA-Pommes-600g";1;0,6;"kg";2025-09-29;4,04;6,73
+"?";Ja;"Bio EDEKA Pommes, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"EDEKA Bio";"SuperMarkt24";"https://www.supermarkt24h.de/Bio-EDEKA-Pommes-600g";1;0,6;"kg";2025-04-14;4,04;6,73
+"?";Nein;"EDEKA Herzstücke Steakhouse Frites mit Schale tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"EDEKA Herzstücke";"E center";"";1;0,75;"kg";2025-08-01;1,39;1,85
+"?";Nein;"EDEKA Süßkartoffel-Pommes, tiefgefroren, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"EDEKA";"SuperMarkt24";"https://www.supermarkt24h.de/a-1349520653";1;0,5;"kg";2026-04-20;4,20;8,40
+"?";Nein;"EDEKA Süßkartoffel-Pommes, tiefgefroren, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"EDEKA";"SuperMarkt24";"https://www.supermarkt24h.de/a-1349520653";1;0,5;"kg";2025-09-29;4,20;8,40
+"?";Nein;"EDEKA Süßkartoffel-Pommes, tiefgefroren, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"EDEKA";"SuperMarkt24";"https://www.supermarkt24h.de/a-1349520653";1;0,5;"kg";2025-04-14;4,20;8,40
+"?";Nein;"EDEKA Süßkartoffel-Pommes, tiefgefroren, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"EDEKA";"SuperMarkt24";"https://www.supermarkt24h.de/a-1349520653";1;0,5;"kg";2025-04-11;4,20;8,40
+"?";Nein;"EDEKA Süßkartoffel-Pommes, tiefgefroren, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"EDEKA";"SuperMarkt24";"https://www.supermarkt24h.de/a-1349520653";1;0,5;"kg";2025-04-07;4,44;8,88
+"?";Nein;"EDEKA Süßkartoffel-Pommes, tiefgefroren, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"EDEKA";"E center";"";1;0,5;"kg";2025-01-12;2,49;4,98
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"Gut & Günstig";"E-FoodService";"";1;1;"kg";2025-02-10;1,79;1,79
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"Gut & Günstig";"E-FoodService";"";1;1;"kg";2025-10-25;1,49;1,49
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"Gut & Günstig";"E-FoodService";"";1;1;"kg";2025-08-01;1,69;1,69
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"Gut & Günstig";"E center";"";1;1;"kg";2025-01-12;1,79;1,79
+"?";Nein;"Gut & Günstig Curly Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/Gut-Guenstig-Curly-Fries-600g?srsltid=AfmBOoqrZHsRwnYElvPznRR2zcwsdt_QWEqVFTCMLPF3dUcHMGjSnu2T";1;0,6;"kg";2026-04-20;3,60;6,00
+"?";Nein;"Gut & Günstig Curly Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/Gut-Guenstig-Curly-Fries-600g?srsltid=AfmBOoqrZHsRwnYElvPznRR2zcwsdt_QWEqVFTCMLPF3dUcHMGjSnu2T";1;0,6;"kg";2025-09-29;3,60;6,00
+"?";Nein;"Gut & Günstig Curly Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/Gut-Guenstig-Curly-Fries-600g?srsltid=AfmBOoqrZHsRwnYElvPznRR2zcwsdt_QWEqVFTCMLPF3dUcHMGjSnu2T";1;0,6;"kg";2025-04-14;3,60;6,00
+"?";Nein;"Gut & Günstig Curly Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/Gut-Guenstig-Curly-Fries-600g?srsltid=AfmBOoqrZHsRwnYElvPznRR2zcwsdt_QWEqVFTCMLPF3dUcHMGjSnu2T";1;0,6;"kg";2025-04-11;3,60;6,00
+"?";Nein;"Gut & Günstig Curly Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/Gut-Guenstig-Curly-Fries-600g?srsltid=AfmBOoqrZHsRwnYElvPznRR2zcwsdt_QWEqVFTCMLPF3dUcHMGjSnu2T";1;0,6;"kg";2025-04-07;3,90;6,50
+"?";Nein;"Gut & Günstig Curly Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"Gut & Günstig";"E center";"";1;0,6;"kg";2025-08-01;1,79;2,98
+"?";Nein;"Gut & Günstig Grid Fries, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"Gut & Günstig";"E center";"";1;0,6;"kg";2025-01-12;1,59;2,65
+"?";Ja;"GUT BIO Bio-Pommes-Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT BIO";"Aldi Süd";"";1;0,75;"kg";2025-01-19;2,69;3,59
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2026-04-20;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2025-09-29;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2025-04-14;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2025-04-11;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2025-04-07;2,86;2,86
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2025-03-03;2,86;2,86
+"?";Nein;"Gut & Günstig  Backofen - Frites Feinschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Feinschnitt-1000g";1;1;"kg";2025-02-20;3,03;3,03
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2026-04-20;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2025-09-29;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2025-04-14;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2025-04-11;3,20;3,20
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2025-04-07;2,86;2,86
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2025-03-03;2,86;2,86
+"?";Nein;"Gut & Günstig  Backofen - Frites Wellenschnitt, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"GUT & GÜNSTIG";"SuperMarkt24";"https://www.supermarkt24h.de/GUTGUeNSTIG-Backofen-Pommes-Frites-Wellenschnitt-1000g";1;1;"kg";2025-02-20;3,03;3,03
+"?";Ja;"K-BIO Bioland Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"K-BIO";"Kaufland";"";1;0,75;"kg";2025-01-20;1,99;2,65
+"?";Nein;"K-CLASSIC Pommes Crinkles, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"K-CLASSIC";"Kaufland";"";1;1;"kg";2025-01-30;1,49;1,49
+"?";Nein;"K-CLASSIC Pommes Frites, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"K-CLASSIC";"Kaufland";"";1;1;"kg";2025-01-30;1,49;1,49
+"?";Nein;"McCain 1-2-3 Frites Original, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,75;"kg";2025-04-27;1,59;2,12
+"?";Nein;"McCain 1-2-3 Frites Original, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,75;"kg";2025-02-01;1,59;2,12
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,75;"kg";2025-03-31;1,59;2,12
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-chef-frites-750g/5019494";1;0,75;"kg";2025-10-25;2,99;3,99
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-chef-frites-750g/5019494";1;0,75;"kg";2025-08-01;1,59;2,12
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-chef-frites-750g/5019494";1;0,75;"kg";2025-04-30;2,99;3,99
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-chef-frites-750g/5019494";1;0,75;"kg";2025-04-25;1,59;2,12
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Marktkauf";"";1;0,75;"kg";2025-01-23;1,59;2,12
+"?";Nein;"McCain Chef Frites, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Marktkauf";"";1;0,75;"kg";2024-11-25;1,59;2,12
+"?";Nein;"McCain Frites Deluxe, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,6;"kg";2025-04-27;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,6;"kg";2025-03-31;1,59;2,65
+"?";Nein;"McCain Golden Longs, tiefgefroren, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;1;"kg";2025-02-10;2,99;2,99
+"?";Nein;"McCain Golden Longs, tiefgefroren, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Aldi Süd";"";1;0,75;"kg";2025-04-27;1,99;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Marktkauf";"";1;0,6;"kg";2025-01-23;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Marktkauf";"";1;0,6;"kg";2024-11-25;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"E center";"";1;0,6;"kg";2026-12-30;2,99;4,98
+"?";Nein;"McCain Pommes Crinkle Deluxe, 550g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-crinkle-deluxe-550g/9968551";1;0,55;"kg";2025-10-25;2,79;5,07
+"?";Nein;"McCain Pommes Crinkle Deluxe, 550g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-crinkle-deluxe-550g/9968551";1;0,55;"kg";2025-08-01;2,79;5,07
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-10-25;2,99;4,98
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-08-01;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-04-30;2,99;4,98
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-04-25;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-03-03;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-02-20;2,99;4,98
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-02-05;1,59;2,65
+"8710438105087";Nein;"McCain Golden Longs, tiefgefroren, 600g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-pommes-frites-golden-longs-600g/2895090";1;0,6;"kg";2025-01-24;2,99;4,98
+"?";Nein;"McCain Steakhouse Frites, 650g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-steakhouse-frites-650g/2895121";1;0,65;"kg";2025-10-25;2,99;4,60
+"?";Nein;"McCain Steakhouse Frites, 650g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-steakhouse-frites-650g/2895121";1;0,65;"kg";2025-08-01;1,59;2,45
+"?";Nein;"McCain Steakhouse Frites, 650g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-steakhouse-frites-650g/2895121";1;0,65;"kg";2025-04-30;2,99;4,60
+"?";Nein;"McCain Steakhouse Frites, 650g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"REWE";"https://www.rewe.de/produkte/mccain-steakhouse-frites-650g/2895121";1;0,65;"kg";2025-04-25;1,59;2,45
+"?";Nein;"McCain Steakhouse Frites, 650g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Marktkauf";"";1;0,65;"kg";2025-01-23;1,59;2,45
+"?";Nein;"McCain Steakhouse Frites, 650g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"McCain";"Marktkauf";"";1;0,65;"kg";2024-11-15;1,59;2,45
+"?";Nein;"REWE Beste Wahl Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-pommes-frites-750g/9034801";1;0,75;"kg";2025-10-25;1,69;2,25
+"?";Nein;"REWE Beste Wahl Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-pommes-frites-750g/9034801";1;0,75;"kg";2025-08-01;1,69;2,25
+"?";Nein;"REWE Beste Wahl Süsskartoffel Pommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-suesskartoffel-pommes-500g/7057887";1;0,5;"kg";2025-10-25;2,29;4,58
+"?";Nein;"REWE Beste Wahl Süsskartoffel Pommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-suesskartoffel-pommes-500g/7057887";1;0,5;"kg";2025-08-01;2,29;4,58
+"?";Nein;"REWE Beste Wahl Süsskartoffel Pommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-suesskartoffel-pommes-500g/7057887";1;0,5;"kg";2025-04-30;2,29;4,58
+"?";Nein;"REWE Beste Wahl Süsskartoffel Pommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"REWE Beste Wahl";"REWE";"https://www.rewe.de/produkte/rewe-beste-wahl-suesskartoffel-pommes-500g/7057887";1;0,5;"kg";2025-03-03;2,49;4,98
+"?";Ja;"REWE Bio Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-pommes-frites-750g/198686";1;0,75;"kg";2025-10-25;2,99;3,99
+"?";Ja;"REWE Bio Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-pommes-frites-750g/198686";1;0,75;"kg";2025-08-01;2,49;3,32
+"?";Ja;"REWE Bio Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-pommes-frites-750g/198686";1;0,75;"kg";2025-04-30;2,49;3,32
+"?";Ja;"REWE Bio Pommes Frites, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"REWE Bio";"REWE";"https://www.rewe.de/produkte/rewe-bio-pommes-frites-750g/198686";1;0,75;"kg";2025-03-03;2,69;3,59
+"?";Nein;"SPEISEZEIT Pommes frites, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"";1;1;"kg";2025-02-07;1,49;1,49
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"";1;2,5;"kg";2025-11-10;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-11-04;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-10-20;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-10-17;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-10-06;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-09-29;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-09-15;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-09-09;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-09-01;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-08-25;3,49;1,40
+"?";Nein;"SPEISEZEIT Pommes frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.pommes-frites--kg.000000000000444704.html";1;2,5;"kg";2025-01-24;3,49;1,40
+"?";Nein;"SPEISEZEIT Steakhouse-Pommes, 750g";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"";1;0,75;"kg";2025-01-19;1,59;2,12
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"";1;0,5;"kg";2026-01-23;1,39;2,78
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2026-01-16;1,99;3,98
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2026-01-10;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-12-30;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-12-22;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-12-15;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-11-22;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-11-10;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-11-04;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-10-20;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-10-17;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-10-06;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-09-29;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-09-15;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-09-09;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-09-01;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-08-25;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-05-12;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-05-09;1,49;2,98
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-04-28;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-03-15;2,29;4,58
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-03-03;2,00;4,00
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-02-24;2,49;4,98
+"?";Nein;"SPEISEZEIT Süßkartoffelpommes, 500g";"Lebensmittel";"Beilagen";"Pommes Frites (Süßkartoffel, tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"https://www.aldi-sued.de/de/p.speisezeit-suesskartoffelpommes--g.000000000000473389.html";1;0,5;"kg";2025-01-23;2,49;4,98
+"?";Nein;"SPEISEZEIT Wellenschnittpommes, 1kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SPEISEZEIT";"Aldi Süd";"";1;1;"kg";2025-01-19;1,49;1,49
+"?";Nein;"SÜDOLDENBURGER KARTOFFELHAUS Pommes Frites, 2,5kg";"Lebensmittel";"Beilagen";"Pommes Frites (tiefgefroren)";"SÜDOLDENBURGER KARTOFFELHAUS";"Kaufland";"";1;2,5;"kg";2025-03-17;3,99;1,60
+"?";Nein;"ALWAYS Discreet, 24 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Kaufland";"";1;24;"St.";2025-01-23;2,99;0,12
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2026-01-23;6,99;0,17
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2026-01-16;6,99;0,17
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2026-01-10;6,99;0,17
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-12-30;6,99;0,17
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-12-22;6,99;0,17
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-12-15;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-12-08;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-11-22;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-11-10;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-11-04;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-10-20;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-10-17;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-10-06;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-09-29;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-09-15;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-09-09;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-09-01;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-08-25;7,77;0,19
+"?";Nein;"ALWAYS Discreet, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-discreet.000000000000568909.html";1;40;"St.";2025-02-15;7,77;0,19
+"?";Nein;"ALWAYS Discreet, Small, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/produkt/always-discreet-small-40-stueck-000000000568909001";1;40;"St.";2026-02-16;6,99;0,17
+"?";Nein;"ALWAYS Discreet, Small, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/produkt/always-discreet-small-40-stueck-000000000568909001";1;40;"St.";2026-02-08;6,99;0,17
+"?";Nein;"ALWAYS Slipeinlagen, 74 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Kaufland";"";1;74;"St.";2026-02-08;2,59;0,03
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"";1;76;"St.";2026-01-23;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2026-01-16;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2026-01-10;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-12-30;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-12-22;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-11-22;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-11-10;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-11-04;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-10-20;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-10-17;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-10-06;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-09-29;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-09-15;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-09-09;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-09-01;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-08-25;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-06-27;3,85;0,05
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-06-04;3,29;0,04
+"?";Nein;"ALWAYS Slipeinlagen, 76 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"ALWAYS";"Aldi Süd";"https://www.aldi-sued.de/de/p.always-slipeinlagen-gigapack.000000000000480605.html";1;76;"St.";2025-02-15;3,29;0,04
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"E center";"";1;40;"St.";2026-10-09;2,29;0,06
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"E center";"";1;40;"St.";2026-04-20;2,95;0,07
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"E center";"";1;40;"St.";2026-02-10;2,29;0,06
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Kaufland";"";1;40;"St.";2025-03-07;1,99;0,05
+"3574661661940";Nein;"Carefree Plus Long Slipeinagen, 40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Kaufland";"";1;40;"St.";2025-01-30;1,99;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2026-01-23;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2026-01-16;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2026-01-10;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-12-30;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-12-22;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-12-15;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-11-10;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-11-04;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-10-20;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-10-17;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-10-06;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-09-29;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-09-15;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-09-09;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-09-01;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-08-25;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-07-04;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-06-27;1,99;0,04
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-06-04;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-05-09;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-04-28;1,99;0,04
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-04-25;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/de/p.carefree-slipeinlagen.000000000000459606.html";1;56;"St.";2025-02-15;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"Aldi Süd";"";1;56;"St.";2025-04-27;1,99;0,04
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"REWE";"https://www.rewe.de/produkte/carefree-slipeinlagen-cotton-feel-normal-56-stueck/7792502";1;56;"St.";2025-06-13;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-10-27;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-10-23;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-10-12;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-10-05;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-09-24;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-09-11;1,99;0,04
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-09-03;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-08-24;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-08-17;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-08-10;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-08-03;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-07-20;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-07-13;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-07-10;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-07-06;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-06-29;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-06-15;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-06-08;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-05-29;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-05-22;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-05-14;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-05-08;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-05-04;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-04-20;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-04-12;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-04-06;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-03-23;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-03-16;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-03-09;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-03-06;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-02-23;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-02-16;2,95;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"CAREFREE";"Aldi Süd";"https://www.aldi-sued.de/produkt/carefree-slipeinlagen-cotton-feel-normal-56-stueck-000000000459606001";1;56;"St.";2026-02-08;2,95;0,05
+"?";Nein;"CAREFREE Slipeinlagen Plus Large – mit Frischeduft,  48 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"Aldi Süd";"";1;48;"St.";2025-04-27;1,99;0,04
+"?";Nein;"CAREFREE Slipeinlagen Plus Large – mit Frischeduft,  40 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"Aldi Süd";"";1;40;"St.";2025-04-27;1,99;0,05
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"E center";"";1;56;"St.";2025-05-11;2,29;0,04
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, Flexiform, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"E center";"";1;56;"St.";2026-02-10;2,29;0,04
+"?";Nein;"Carefree Slipeinlagen Cotton Feel Normal, 56 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"Carefree";"Netto";"";1;56;"St.";2025-02-15;2,29;0,04
+"?";Nein;"COSMEA Slipeinlagen, 58 Stück";"Drogerie";"Körperpflege";"Slipeinlagen";"COSMEA";"Kaufland";"";1;58;"St.";2025-03-17;1,69;0,03

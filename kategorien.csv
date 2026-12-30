@@ -25,6 +25,8 @@ Weichspüler;Reinigen & Waschen;Haushaltswaren
 Spülmaschinentabs;Reinigen & Waschen;Haushaltswaren
 Spülmaschinensalz;Reinigen & Waschen;Haushaltswaren
 Spülmaschinenreiniger;Reinigen & Waschen;Haushaltswaren
+Desinfektionstücher;Reinigen & Waschen;Haushaltswaren
+Desinfektionsspray;Reinigen & Waschen;Haushaltswaren
 Burger Buns;Backwaren;Lebensmittel
 Toastbrot;Backwaren;Lebensmittel
 Backpulver;Backzutaten & Vorrat;Lebensmittel
@@ -65,6 +67,7 @@ Radieschen;Gemüse;Lebensmittel
 Süßkartoffeln;Gemüse;Lebensmittel
 Tomaten;Gemüse;Lebensmittel
 Zucchini;Gemüse;Lebensmittel
+Zwiebeln;Gemüse;Lebensmittel
 Champignons (Konserve);Gemüsekonserven;Lebensmittel
 Kidneybohnen (Konserve);Gemüsekonserven;Lebensmittel
 Mais (Konserve);Gemüsekonserven;Lebensmittel
@@ -89,6 +92,9 @@ Salz;Gewürze & Würzmittel;Lebensmittel
 Senf;Gewürze & Würzmittel;Lebensmittel
 Sonnenblumenöl;Gewürze & Würzmittel;Lebensmittel
 Zimt (gemahlen);Gewürze & Würzmittel;Lebensmittel
+Ketchup;Gewürze & Würzmittel;Lebensmittel
+Grillsauce;Gewürze & Würzmittel;Lebensmittel
+Mayonnaise;Gewürze & Würzmittel;Lebensmittel
 Teebeutel;Heißgetränke;Lebensmittel
 Teebeutel (groß);Heißgetränke;Lebensmittel
 Back-Camembert;Käse;Lebensmittel
@@ -148,7 +154,12 @@ Cashewkerne (geröstet & gesalzen);Snacks;Lebensmittel
 Cashewkerne (pikant);Snacks;Lebensmittel
 Chips (Kartoffel);Snacks;Lebensmittel
 Chips (Linsen);Snacks;Lebensmittel
+Erdnüsse (Wasabi);Snacks;Lebensmittel
+Erdnüsse (gesalzen & geröstet);Snacks;Lebensmittel
+Erdnüsse im Teigmantel;Snacks;Lebensmittel
+Erdnüsse (pikant);Snacks;Lebensmittel
 Tortilla-Chips;Snacks;Lebensmittel
+Cracker;Snacks;Lebensmittel
 Dominosteine;Süßigkeiten;Lebensmittel
 Marzipan-Kartoffeln;Süßigkeiten;Lebensmittel
 Rumkugeln;Süßigkeiten;Lebensmittel
@@ -176,3 +187,12 @@ Gewürzgurken (Scheiben);Gemüsekonserven;Lebensmittel
 Hackfleisch (gemischt);Fleisch;Lebensmittel
 Hackfleisch (Rind);Fleisch;Lebensmittel
 Hackfleisch (Schwein);Fleisch;Lebensmittel
+Pommes Frites (tiefgefroren);Beilagen;Lebensmittel
+Pommes Frites (Süßkartoffel, tiefgefroren);Beilagen;Lebensmittel
+Wattepads;Körperpflege;Drogerie
+Slipeinlagen;Körperpflege;Drogerie
+Spargel (Konserve);Gemüsekonserven;Lebensmittel
+Einwegrasierer;Körperpflege;Drogerie
+Zahnbürste;Körperpflege;Drogerie
+Seife (flüssig);Körperpflege;Drogerie
+Alufolie;Haushaltsfolien;Haushaltswaren
