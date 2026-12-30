@@ -1306,7 +1306,7 @@
       <h1>Supermarkt Preisübersicht  |  Administration</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 2.70</span>
+        <span class="version-badge">Version 2.71</span>
       </div>
     </header>
 
@@ -3964,8 +3964,6 @@
 
       productEl.addEventListener("input", function () {
         renderProductSuggestions(productEl.value, true);
-        applyExistingProductByNameIfExact();
-        onFilterOrTableChange();
       });
       productEl.addEventListener("change", function () {
         applyExistingProductByNameIfExact();
@@ -3973,6 +3971,8 @@
       });
       brandEl.addEventListener("input", function () {
         renderBrandSuggestions(brandEl.value, true);
+      });
+      brandEl.addEventListener("change", function () {
         onFilterOrTableChange();
       });
       priceEl.addEventListener("input", updatePriceComparison);
@@ -4214,8 +4214,6 @@
 
       eanEl.addEventListener("input", function () {
         renderEanSuggestions(eanEl.value, true);
-        applyCatalog();
-        onFilterOrTableChange();
       });
 
       eanEl.addEventListener("blur", function () {
@@ -4425,6 +4423,8 @@
             closeProductSuggestions();
           }
         }, 120);
+        applyExistingProductByNameIfExact();
+        onFilterOrTableChange();
       });
 
       productEl.addEventListener("keydown", function (e) {
@@ -4465,6 +4465,7 @@
             closeBrandSuggestions();
           }
         }, 120);
+        onFilterOrTableChange();
       });
 
       brandEl.addEventListener("keydown", function (e) {
