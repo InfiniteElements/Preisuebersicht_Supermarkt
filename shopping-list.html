@@ -559,7 +559,7 @@
       <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.03</span>
+        <span class="version-badge">Version 1.04</span>
       </div>
     </header>
 
@@ -1037,12 +1037,32 @@
         productSuggestMenu.classList.add("open");
       }
 
-      function applyProductTypeFromName(name) {
+      function findCatalogProduct(name) {
         var key = String(name || "").trim().toLowerCase();
-        if (!key) return;
-        var found = priceListCatalog[key];
-        if (found && found.productType) {
+        if (!key) return null;
+        if (priceListCatalog[key]) return priceListCatalog[key];
+        var keys = Object.keys(storedCatalog);
+        for (var i = 0; i < keys.length; i++) {
+          var c = storedCatalog[keys[i]];
+          if (c && String(c.productName || "").trim().toLowerCase() === key) {
+            return {
+              productName: c.productName,
+              brand: c.brand || "",
+              productType: c.catDetail || ""
+            };
+          }
+        }
+        return null;
+      }
+
+      function applyProductDetailsFromName(name, overwriteBrand) {
+        var found = findCatalogProduct(name);
+        if (!found) return;
+        if (found.productType) {
           populateProductTypeDropdown(found.productType);
+        }
+        if (found.brand && (overwriteBrand || !entryBrandEl.value.trim())) {
+          entryBrandEl.value = found.brand;
         }
       }
 
@@ -1057,7 +1077,17 @@
         if (chosen.productType) {
           populateProductTypeDropdown(chosen.productType);
         }
+        if (chosen.brand) {
+          entryBrandEl.value = chosen.brand;
+        } else {
+          applyProductDetailsFromName(chosen.productName, true);
+        }
         closeProductSuggestions();
+        renderPriceStats({
+          productName: chosen.productName,
+          productType: chosen.productType || entryTypeEl.value,
+          brand: entryBrandEl.value
+        });
       });
 
       entryProductEl.addEventListener("focus", function () {
@@ -1069,7 +1099,7 @@
       });
 
       entryProductEl.addEventListener("change", function () {
-        applyProductTypeFromName(entryProductEl.value);
+        applyProductDetailsFromName(entryProductEl.value, true);
       });
 
       entryProductEl.addEventListener("blur", function () {
@@ -1078,7 +1108,7 @@
             closeProductSuggestions();
           }
         }, 120);
-        applyProductTypeFromName(entryProductEl.value);
+        applyProductDetailsFromName(entryProductEl.value, false);
       });
 
       entryProductEl.addEventListener("keydown", function (e) {
@@ -1096,6 +1126,8 @@
           if (chosen) {
             entryProductEl.value = chosen.productName;
             if (chosen.productType) populateProductTypeDropdown(chosen.productType);
+            if (chosen.brand) entryBrandEl.value = chosen.brand;
+            else applyProductDetailsFromName(chosen.productName, true);
           }
           closeProductSuggestions();
           return;
@@ -1489,15 +1521,20 @@
       shoppingListEl.addEventListener("change", function (e) {
         var cb = e.target.closest('input[type="checkbox"][data-toggle]');
         if (!cb) return;
+        e.stopPropagation();
         var idx = Number(cb.getAttribute("data-toggle"));
         if (!isNaN(idx) && items[idx]) {
           items[idx].bought = Boolean(cb.checked);
+          activeStatsIdx = idx;
+          activeStatsItem = items[idx];
           saveItems();
           renderList();
+          renderPriceStats(activeStatsItem);
         }
       });
 
       shoppingListEl.addEventListener("click", function (e) {
+        if (e.target.closest('input[type="checkbox"][data-toggle]')) return;
         var editBtn = e.target.closest("button[data-edit]");
         if (editBtn) {
           var eIdx = Number(editBtn.getAttribute("data-edit"));
