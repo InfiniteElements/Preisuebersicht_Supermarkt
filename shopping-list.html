@@ -30,11 +30,126 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1320px;
       min-width: 0;
       margin: 0 auto;
       display: grid;
       gap: 18px;
+    }
+
+    .main-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left-column {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .stats-sidebar {
+      position: sticky;
+      top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .stats-sidebar {
+        position: static;
+      }
+    }
+
+    .stats-scope-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .stats-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 12px 0;
+      line-height: 1.4;
+    }
+
+    .stats-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin: 12px 0 7px 0;
+    }
+
+    .stats-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .stat-tile-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-tile-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .stats-empty {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .block-brand {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .shopping-block.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
     }
 
     .top-banner {
@@ -183,6 +298,23 @@
       background: #fee2e2;
     }
 
+    button.edit-btn {
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    button.edit-btn:hover {
+      background: #dbeafe;
+    }
+
+    .block-actions {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     button.icon-btn {
       width: 34px;
       height: 34px;
@@ -226,7 +358,7 @@
 
     .entry-grid {
       display: grid;
-      grid-template-columns: minmax(110px, 0.55fr) minmax(220px, 1.45fr) minmax(220px, 1.2fr);
+      grid-template-columns: minmax(95px, 0.5fr) minmax(190px, 1.3fr) minmax(170px, 1fr) minmax(170px, 1fr);
       gap: 12px;
       margin-bottom: 14px;
       align-items: end;
@@ -427,7 +559,7 @@
       <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.00</span>
+        <span class="version-badge">Version 1.03</span>
       </div>
     </header>
 
@@ -445,7 +577,7 @@
 
     <section class="card entry-panel" id="entry-panel" aria-label="Neuen Einkaufslisteneintrag anlegen">
       <div class="entry-panel-header">
-        <h2>Neuen Eintrag erstellen</h2>
+        <h2 id="entry-panel-title">Neuen Eintrag erstellen</h2>
         <button type="button" id="btn-close-panel">Schließen</button>
       </div>
 
@@ -467,15 +599,35 @@
             <option value="">– wählen –</option>
           </select>
         </label>
+
+        <div class="field-wrap" id="brand-field-wrap">
+          <label for="entry-brand">Marke</label>
+          <input type="text" id="entry-brand" autocomplete="off" placeholder="z. B. Milka, Ja!..." />
+          <div class="suggest-menu" id="brand-suggest-menu" role="listbox" aria-label="Bekannte Marken"></div>
+        </div>
       </div>
 
       <div class="entry-actions">
         <button type="button" id="btn-save-entry" class="primary">Eintrag übernehmen</button>
+        <button type="button" id="btn-cancel-edit" style="display:none;">Bearbeitung abbrechen</button>
         <button type="button" id="btn-clear-entry" class="danger">Felder leeren</button>
       </div>
     </section>
 
-    <main class="shopping-list" id="shopping-list" aria-live="polite"></main>
+    <div class="main-split">
+      <div class="left-column">
+        <main class="shopping-list" id="shopping-list" aria-live="polite"></main>
+      </div>
+
+      <aside class="card stats-sidebar" id="price-stats-panel" aria-label="Preisstatistik aus Preisliste">
+        <div class="entry-panel-header" style="margin-bottom:6px;">
+          <h2 style="margin:0;font-size:1.08rem;">Preisstatistik</h2>
+          <span class="stats-scope-badge" id="stats-scope-badge">Keine Auswahl</span>
+        </div>
+        <p class="stats-subtitle" id="stats-context-text">Erstelle oder wähle einen Eintrag, um Min, Max, Mittelwert und Median aus der Preisliste zu sehen.</p>
+        <div id="stats-content"></div>
+      </aside>
+    </div>
   </div>
 
   <script>
@@ -502,15 +654,29 @@
       var entryProductEl = document.getElementById("entry-product");
       var productSuggestMenu = document.getElementById("product-suggest-menu");
       var entryTypeEl = document.getElementById("entry-type");
+      var brandFieldWrap = document.getElementById("brand-field-wrap");
+      var entryBrandEl = document.getElementById("entry-brand");
+      var brandSuggestMenu = document.getElementById("brand-suggest-menu");
+      var entryPanelTitleEl = document.getElementById("entry-panel-title");
       var btnSaveEntry = document.getElementById("btn-save-entry");
+      var btnCancelEdit = document.getElementById("btn-cancel-edit");
       var btnClearEntry = document.getElementById("btn-clear-entry");
+      var statsScopeBadgeEl = document.getElementById("stats-scope-badge");
+      var statsContextTextEl = document.getElementById("stats-context-text");
+      var statsContentEl = document.getElementById("stats-content");
 
       var categoryRows = [];
       var priceListCatalog = {};
+      var priceListEntries = [];
       var storedCatalog = {};
       var items = [];
       var productSuggestions = [];
       var activeSuggestionIdx = -1;
+      var brandSuggestions = [];
+      var activeBrandIdx = -1;
+      var editingIdx = -1;
+      var activeStatsItem = null;
+      var activeStatsIdx = -1;
 
       function showStatus(type, msg) {
         if (!msg) {
@@ -681,23 +847,62 @@
         var idxBrand = findCol(["marke", "hersteller", "brand"], 3);
         var idxType = findCol(["produktart", "artikelart", "feinkategorie", "kategorie_1"], -1);
 
+        var idxCount = findCol(["anzahl", "packcount", "count"], -1);
+        var idxAmt = findCol(["menge", "amount", "quantity"], 4);
+        var idxUnit = findCol(["einheit", "unit"], 5);
+        var idxPrice = findCol(["preis_eur", "preis", "price"], 7);
+        var idxStore = findCol(["anbieter", "markt", "store"], 6);
+
+        function parseNumLocal(raw) {
+          if (raw === null || raw === undefined) return null;
+          var s = String(raw).trim().replace(/\s+/g, "").replace(",", ".");
+          if (s === "") return null;
+          var n = Number(s);
+          return isFinite(n) ? n : null;
+        }
+
         var map = {};
+        var parsedEntries = [];
         for (var r = 1; r < lines.length; r++) {
           var row = parseCsvLine(lines[r], sep);
           var prod = String(row[idxProd] || "").trim();
+          var brandVal = idxBrand !== -1 ? String(row[idxBrand] || "").trim() : "";
+          var typeVal = idxType !== -1 ? String(row[idxType] || "").trim() : "";
+          var priceVal = idxPrice !== -1 ? parseNumLocal(row[idxPrice]) : null;
+          var countVal = idxCount !== -1 ? (parseNumLocal(row[idxCount]) || 1) : 1;
+          var amtVal = idxAmt !== -1 ? parseNumLocal(row[idxAmt]) : null;
+          var unitVal = idxUnit !== -1 ? String(row[idxUnit] || "").trim() : "";
+          var storeVal = idxStore !== -1 ? String(row[idxStore] || "").trim() : "";
+          var unitPriceVal = (priceVal !== null && amtVal !== null && amtVal > 0 && countVal > 0)
+            ? priceVal / (countVal * amtVal)
+            : null;
+
+          if (prod || typeVal || brandVal) {
+            parsedEntries.push({
+              productName: prod,
+              brand: brandVal,
+              productType: typeVal,
+              price: priceVal,
+              unitPrice: unitPriceVal,
+              unit: unitVal,
+              store: storeVal
+            });
+          }
+
           if (!prod) continue;
           var key = prod.toLowerCase();
           if (!map[key]) {
             map[key] = {
               productName: prod,
-              brand: idxBrand !== -1 ? String(row[idxBrand] || "").trim() : "",
-              productType: idxType !== -1 ? String(row[idxType] || "").trim() : ""
+              brand: brandVal,
+              productType: typeVal
             };
           } else {
-            if (!map[key].brand && idxBrand !== -1) map[key].brand = String(row[idxBrand] || "").trim();
-            if (!map[key].productType && idxType !== -1) map[key].productType = String(row[idxType] || "").trim();
+            if (!map[key].brand && brandVal) map[key].brand = brandVal;
+            if (!map[key].productType && typeVal) map[key].productType = typeVal;
           }
         }
+        priceListEntries = parsedEntries;
         return map;
       }
 
@@ -741,6 +946,7 @@
           .then(function (resp) { return resp.ok ? resp.text() : Promise.reject(new Error("HTTP " + resp.status)); })
           .then(function (txt) {
             priceListCatalog = parsePriceListForProducts(txt);
+            renderPriceStats();
           })
           .catch(function () {});
 
@@ -904,6 +1110,212 @@
         }
       });
 
+      function getKnownBrands() {
+        var seen = {};
+        var list = [];
+        function addB(b) {
+          var clean = String(b || "").trim();
+          if (!clean) return;
+          var key = clean.toLowerCase();
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push(clean);
+          }
+        }
+        for (var i = 0; i < priceListEntries.length; i++) addB(priceListEntries[i].brand);
+        Object.keys(storedCatalog).forEach(function (k) {
+          if (storedCatalog[k]) addB(storedCatalog[k].brand);
+        });
+        for (var j = 0; j < items.length; j++) addB(items[j].brand);
+        list.sort(function (a, b) {
+          return a.localeCompare(b, "de", { sensitivity: "base", numeric: true });
+        });
+        return list;
+      }
+
+      function closeBrandSuggestions() {
+        brandSuggestMenu.classList.remove("open");
+        activeBrandIdx = -1;
+      }
+
+      function renderBrandSuggestions(query, openMenu) {
+        var q = String(query || "").trim().toLowerCase();
+        var all = getKnownBrands();
+        var matches = [];
+        for (var i = 0; i < all.length; i++) {
+          if (!q || all[i].toLowerCase().indexOf(q) !== -1) {
+            matches.push(all[i]);
+          }
+          if (matches.length >= 25) break;
+        }
+        brandSuggestions = matches;
+        activeBrandIdx = -1;
+        if (!openMenu || !matches.length) {
+          brandSuggestMenu.innerHTML = "";
+          brandSuggestMenu.classList.remove("open");
+          return;
+        }
+        brandSuggestMenu.innerHTML = matches.map(function (b, idx) {
+          return '<div class="suggest-item" role="option" data-brand-idx="' + idx + '">' +
+            '<span class="suggest-name">' + esc(b) + "</span></div>";
+        }).join("");
+        brandSuggestMenu.classList.add("open");
+      }
+
+      brandSuggestMenu.addEventListener("mousedown", function (e) {
+        var row = e.target.closest(".suggest-item[data-brand-idx]");
+        if (!row) return;
+        e.preventDefault();
+        var idx = Number(row.getAttribute("data-brand-idx"));
+        if (!isNaN(idx) && brandSuggestions[idx]) {
+          entryBrandEl.value = brandSuggestions[idx];
+          closeBrandSuggestions();
+          renderPriceStats();
+        }
+      });
+
+      entryBrandEl.addEventListener("focus", function () {
+        renderBrandSuggestions(entryBrandEl.value, true);
+      });
+      entryBrandEl.addEventListener("input", function () {
+        renderBrandSuggestions(entryBrandEl.value, true);
+        renderPriceStats();
+      });
+      entryBrandEl.addEventListener("blur", function () {
+        setTimeout(function () {
+          if (!brandFieldWrap.contains(document.activeElement)) closeBrandSuggestions();
+        }, 120);
+      });
+      entryBrandEl.addEventListener("keydown", function (e) {
+        if (!brandSuggestMenu.classList.contains("open") || !brandSuggestions.length) return;
+        var rows = brandSuggestMenu.querySelectorAll(".suggest-item");
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeBrandIdx = (activeBrandIdx + 1) % rows.length;
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeBrandIdx = (activeBrandIdx - 1 + rows.length) % rows.length;
+        } else if (e.key === "Enter" && activeBrandIdx >= 0) {
+          e.preventDefault();
+          entryBrandEl.value = brandSuggestions[activeBrandIdx];
+          closeBrandSuggestions();
+          renderPriceStats();
+          return;
+        } else if (e.key === "Escape") {
+          closeBrandSuggestions();
+          return;
+        } else {
+          return;
+        }
+        for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("active", i === activeBrandIdx);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!brandFieldWrap.contains(e.target)) closeBrandSuggestions();
+        if (!productFieldWrap.contains(e.target)) closeProductSuggestions();
+      });
+
+      function calcMetrics(values) {
+        if (!values.length) return null;
+        var sorted = values.slice().sort(function (a, b) { return a - b; });
+        var sum = 0;
+        for (var i = 0; i < sorted.length; i++) sum += sorted[i];
+        var mid = Math.floor(sorted.length / 2);
+        var median = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+        return {
+          count: sorted.length,
+          min: sorted[0],
+          max: sorted[sorted.length - 1],
+          avg: sum / sorted.length,
+          median: median
+        };
+      }
+
+      function fmtEur(val) {
+        if (val === null || val === undefined || isNaN(val)) return "–";
+        return Number(val).toFixed(2).replace(".", ",") + " €";
+      }
+
+      function renderPriceStats(overrideItem) {
+        var target = overrideItem || activeStatsItem;
+        if (!target || !target.productName) {
+          statsScopeBadgeEl.textContent = "Keine Auswahl";
+          statsContextTextEl.textContent = "Erstelle oder wähle einen Eintrag, um Min, Max, Mittelwert und Median aus der Preisliste zu sehen.";
+          statsContentEl.innerHTML = '<div class="stats-empty">Noch kein Eintrag ausgewählt.</div>';
+          return;
+        }
+
+        var prodLow = String(target.productName || "").trim().toLowerCase();
+        var typeLow = String(target.productType || "").trim().toLowerCase();
+        var brandLow = String(target.brand || "").trim().toLowerCase();
+
+        var exactMatches = priceListEntries.filter(function (e) {
+          return e.productName && e.productName.toLowerCase() === prodLow;
+        });
+
+        var scopeLabel = "";
+        var contextText = "";
+        var matched = [];
+
+        if (exactMatches.length > 0) {
+          matched = exactMatches;
+          scopeLabel = "Exakter Artikel";
+          contextText = "Gefiltert auf genau diesen Artikel: „" + target.productName + "“ (" + matched.length + " Einträge in Preisliste).";
+        } else {
+          matched = priceListEntries.filter(function (e) {
+            var okType = !typeLow || (e.productType && e.productType.toLowerCase() === typeLow);
+            var okBrand = !brandLow || (e.brand && e.brand.toLowerCase() === brandLow);
+            return okType && okBrand && (typeLow || brandLow);
+          });
+          var parts = [];
+          if (typeLow) parts.push("Produktart: " + target.productType);
+          if (brandLow) parts.push("Marke: " + target.brand);
+          scopeLabel = parts.length ? "Filter" : "Kein Treffer";
+          contextText = parts.length
+            ? "Artikel nicht direkt in Preisliste – gefiltert auf " + parts.join(" · ") + " (" + matched.length + " Einträge)."
+            : "Artikel nicht in Preisliste und keine Produktart/Marke angegeben.";
+        }
+
+        statsScopeBadgeEl.textContent = scopeLabel;
+        statsContextTextEl.textContent = contextText;
+
+        var singleVals = matched.map(function (e) { return e.price; }).filter(function (v) { return typeof v === "number" && isFinite(v); });
+        var unitVals = matched.map(function (e) { return e.unitPrice; }).filter(function (v) { return typeof v === "number" && isFinite(v); });
+
+        var sMetrics = calcMetrics(singleVals);
+        var uMetrics = calcMetrics(unitVals);
+
+        if (!sMetrics && !uMetrics) {
+          statsContentEl.innerHTML = '<div class="stats-empty">Keine Preisdaten in der Preisliste für diese Auswahl gefunden.</div>';
+          return;
+        }
+
+        var html = [];
+        if (sMetrics) {
+          html.push(
+            '<div class="stats-section-title">Einzelpreis (pro Packung)</div>' +
+            '<div class="stats-grid">' +
+              '<div class="stat-tile"><div class="stat-tile-label">Min</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.min)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.max)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.avg)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(sMetrics.median)) + '</div></div>' +
+            '</div>'
+          );
+        }
+        if (uMetrics) {
+          html.push(
+            '<div class="stats-section-title">Grundpreis (pro Einheit)</div>' +
+            '<div class="stats-grid">' +
+              '<div class="stat-tile"><div class="stat-tile-label">Min</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.min)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.max)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.avg)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.median)) + '</div></div>' +
+            '</div>'
+          );
+        }
+        statsContentEl.innerHTML = html.join("");
+      }
+
       function normalizeCountDisplay(raw) {
         var s = String(raw || "").trim();
         if (!s) return "1x";
@@ -932,6 +1344,7 @@
               count: normalizeCountDisplay(it.count),
               productName: String(it.productName || "").trim(),
               productType: String(it.productType || "").trim(),
+              brand: String(it.brand || "").trim(),
               bought: Boolean(it.bought)
             };
           }).filter(function (it) { return Boolean(it.productName); });
@@ -953,26 +1366,52 @@
         }
 
         shoppingListEl.innerHTML = items.map(function (it, idx) {
+          var isSelected = (idx === activeStatsIdx);
           return (
-            '<div class="shopping-block' + (it.bought ? " bought" : "") + '" data-idx="' + idx + '">' +
+            '<div class="shopping-block' + (it.bought ? " bought" : "") + (isSelected ? " selected" : "") + '" data-idx="' + idx + '">' +
               '<input type="checkbox" class="buy-checkbox" data-toggle="' + idx + '"' + (it.bought ? " checked" : "") + ' title="Artikel als gekauft markieren" aria-label="Artikel als gekauft markieren" />' +
               '<div class="block-content">' +
                 '<span class="block-count">' + esc(normalizeCountDisplay(it.count)) + "</span>" +
                 '<span class="block-product">' + esc(it.productName) + "</span>" +
                 (it.productType ? '<span class="block-type">' + esc(it.productType) + "</span>" : '<span class="block-meta">Ohne Produktart</span>') +
+                (it.brand ? '<span class="block-brand">' + esc(it.brand) + "</span>" : "") +
               "</div>" +
-              '<button type="button" class="icon-btn danger" data-del="' + idx + '" title="Eintrag löschen" aria-label="Eintrag löschen">🗑</button>' +
+              '<div class="block-actions">' +
+                '<button type="button" class="icon-btn edit-btn" data-edit="' + idx + '" title="Eintrag bearbeiten" aria-label="Eintrag bearbeiten">✎</button>' +
+                '<button type="button" class="icon-btn danger" data-del="' + idx + '" title="Eintrag löschen" aria-label="Eintrag löschen">🗑</button>' +
+              '</div>' +
             "</div>"
           );
         }).join("");
       }
 
-      function openPanel() {
+      function syncPanelMode() {
+        var isEditing = editingIdx >= 0 && editingIdx < items.length;
+        entryPanelTitleEl.textContent = isEditing ? "Eintrag bearbeiten" : "Neuen Eintrag erstellen";
+        btnSaveEntry.textContent = isEditing ? "Änderung speichern" : "Eintrag übernehmen";
+        btnCancelEdit.style.display = isEditing ? "inline-flex" : "none";
+      }
+
+      function openPanel(editIndex) {
+        if (typeof editIndex === "number" && editIndex >= 0 && editIndex < items.length) {
+          editingIdx = editIndex;
+          var target = items[editIndex];
+          entryCountEl.value = normalizeCountDisplay(target.count);
+          entryProductEl.value = target.productName;
+          populateProductTypeDropdown(target.productType);
+          entryBrandEl.value = target.brand || "";
+        } else {
+          editingIdx = -1;
+          clearForm();
+        }
+        syncPanelMode();
         entryPanel.classList.add("open");
         entryCountEl.focus();
       }
 
       function closePanel() {
+        editingIdx = -1;
+        syncPanelMode();
         entryPanel.classList.remove("open");
         closeProductSuggestions();
       }
@@ -981,18 +1420,19 @@
         entryCountEl.value = "1x";
         entryProductEl.value = "";
         entryTypeEl.value = "";
+        entryBrandEl.value = "";
         closeProductSuggestions();
+        closeBrandSuggestions();
       }
 
       btnNewEntry.addEventListener("click", function () {
-        if (entryPanel.classList.contains("open")) {
-          entryCountEl.focus();
-        } else {
-          openPanel();
-        }
+        editingIdx = -1;
+        clearForm();
+        openPanel(-1);
       });
 
       btnClosePanel.addEventListener("click", closePanel);
+      btnCancelEdit.addEventListener("click", closePanel);
       btnClearEntry.addEventListener("click", function () {
         clearForm();
         entryCountEl.focus();
@@ -1008,16 +1448,39 @@
 
         var countVal = normalizeCountDisplay(entryCountEl.value);
         var productType = entryTypeEl.value.trim();
+        var brandVal = entryBrandEl.value.trim();
 
-        items.unshift({
+        if (editingIdx >= 0 && editingIdx < items.length) {
+          items[editingIdx].count = countVal;
+          items[editingIdx].productName = productName;
+          items[editingIdx].productType = productType;
+          items[editingIdx].brand = brandVal;
+          activeStatsItem = items[editingIdx];
+          activeStatsIdx = editingIdx;
+          saveItems();
+          renderList();
+          renderPriceStats(activeStatsItem);
+          renderList();
+          clearForm();
+          closePanel();
+          showStatus("ok", "Eintrag '" + productName + "' aktualisiert.");
+          return;
+        }
+
+        var createdItem = {
           count: countVal,
           productName: productName,
           productType: productType,
+          brand: brandVal,
           bought: false
-        });
+        };
+        items.unshift(createdItem);
+        activeStatsItem = createdItem;
+        activeStatsIdx = 0;
 
         saveItems();
         renderList();
+        renderPriceStats(createdItem);
         clearForm();
         closePanel();
         showStatus("ok", "Eintrag '" + productName + "' zur Einkaufsliste hinzugefügt.");
@@ -1035,15 +1498,45 @@
       });
 
       shoppingListEl.addEventListener("click", function (e) {
+        var editBtn = e.target.closest("button[data-edit]");
+        if (editBtn) {
+          var eIdx = Number(editBtn.getAttribute("data-edit"));
+          if (!isNaN(eIdx) && items[eIdx]) {
+            openPanel(eIdx);
+            entryPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          return;
+        }
+
         var delBtn = e.target.closest("button[data-del]");
-        if (!delBtn) return;
-        var idx = Number(delBtn.getAttribute("data-del"));
-        if (!isNaN(idx) && items[idx]) {
-          var removed = items[idx];
-          items.splice(idx, 1);
-          saveItems();
-          renderList();
-          showStatus("ok", "Eintrag '" + removed.productName + "' gelöscht.");
+        if (delBtn) {
+          var idx = Number(delBtn.getAttribute("data-del"));
+          if (!isNaN(idx) && items[idx]) {
+            var removed = items[idx];
+            items.splice(idx, 1);
+            if (activeStatsIdx === idx) {
+              activeStatsIdx = -1;
+              activeStatsItem = items[0] || null;
+            } else if (activeStatsIdx > idx) {
+              activeStatsIdx--;
+            }
+            saveItems();
+            renderList();
+            renderPriceStats();
+            showStatus("ok", "Eintrag '" + removed.productName + "' gelöscht.");
+          }
+          return;
+        }
+
+        var block = e.target.closest(".shopping-block[data-idx]");
+        if (block) {
+          var bIdx = Number(block.getAttribute("data-idx"));
+          if (!isNaN(bIdx) && items[bIdx]) {
+            activeStatsIdx = bIdx;
+            activeStatsItem = items[bIdx];
+            renderList();
+            renderPriceStats(activeStatsItem);
+          }
         }
       });
 
@@ -1058,12 +1551,13 @@
       }
 
       function buildShoppingCsv() {
-        var header = ["Anzahl", "Produktname", "Produktart", "Gekauft"];
+        var header = ["Anzahl", "Produktname", "Produktart", "Marke", "Gekauft"];
         var rows = items.map(function (it) {
           return [
             '"' + String(normalizeCountDisplay(it.count)).replace(/"/g, '""') + '"',
             '"' + String(it.productName || "").replace(/"/g, '""') + '"',
             '"' + String(it.productType || "").replace(/"/g, '""') + '"',
+            '"' + String(it.brand || "").replace(/"/g, '""') + '"',
             it.bought ? "Ja" : "Nein"
           ].join(";");
         });
@@ -1139,7 +1633,8 @@
           var idxCount = findCol(["anzahl", "count"], 0);
           var idxProd = findCol(["produktname", "produkt", "name"], 1);
           var idxType = findCol(["produktart", "kategorie", "type"], 2);
-          var idxBought = findCol(["gekauft", "bought", "erledigt"], 3);
+          var idxBrand = findCol(["marke", "hersteller", "brand"], 3);
+          var idxBought = findCol(["gekauft", "bought", "erledigt"], 4);
 
           var imported = [];
           for (var r = 1; r < lines.length; r++) {
@@ -1152,6 +1647,7 @@
               count: normalizeCountDisplay(row[idxCount] || "1x"),
               productName: prod,
               productType: idxType !== -1 ? String(row[idxType] || "").trim() : "",
+              brand: idxBrand !== -1 ? String(row[idxBrand] || "").trim() : "",
               bought: isBought
             });
           }
@@ -1161,6 +1657,7 @@
             return;
           }
 
+          editingIdx = -1;
           items = imported;
           saveItems();
           renderList();
@@ -1173,7 +1670,9 @@
       });
 
       items = loadItems();
+      if (items.length) { activeStatsIdx = 0; activeStatsItem = items[0]; }
       renderList();
+      renderPriceStats();
       loadBackgroundCsvData();
     })();
   </script>
