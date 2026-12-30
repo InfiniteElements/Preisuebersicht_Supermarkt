@@ -434,7 +434,7 @@
 
     .entry-grid {
       display: grid;
-      grid-template-columns: minmax(95px, 0.5fr) minmax(190px, 1.3fr) minmax(170px, 1fr) minmax(170px, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 14px;
       align-items: end;
@@ -636,7 +636,7 @@
         <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.10</span>
+          <span class="version-badge">Version 1.11</span>
         </div>
       </header>
 
@@ -653,47 +653,47 @@
       </div>
     </div>
 
-    <section class="card entry-panel" id="entry-panel" aria-label="Neuen Einkaufslisteneintrag anlegen">
-      <div class="entry-panel-header">
-        <h2 id="entry-panel-title">Neuen Eintrag erstellen</h2>
-        <button type="button" id="btn-close-panel">Schließen</button>
-      </div>
-
-      <div class="entry-grid">
-        <label>
-          Anzahl *
-          <input type="text" id="entry-count" inputmode="numeric" value="1x" placeholder="z. B. 2x" />
-        </label>
-
-        <div class="field-wrap" id="product-field-wrap">
-          <label for="entry-product">Produktname *</label>
-          <input type="text" id="entry-product" autocomplete="off" placeholder="z. B. Toilettenpapier" />
-          <div class="suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
-        </div>
-
-        <label>
-          Produktart
-          <select id="entry-type">
-            <option value="">– wählen –</option>
-          </select>
-        </label>
-
-        <div class="field-wrap" id="brand-field-wrap">
-          <label for="entry-brand">Marke</label>
-          <input type="text" id="entry-brand" autocomplete="off" placeholder="z. B. Milka, Ja!..." />
-          <div class="suggest-menu" id="brand-suggest-menu" role="listbox" aria-label="Bekannte Marken"></div>
-        </div>
-      </div>
-
-      <div class="entry-actions">
-        <button type="button" id="btn-save-entry" class="primary">Eintrag übernehmen</button>
-        <button type="button" id="btn-cancel-edit" style="display:none;">Bearbeitung abbrechen</button>
-        <button type="button" id="btn-clear-entry" class="danger">Felder leeren</button>
-      </div>
-    </section>
-
     <div class="main-split">
       <div class="left-column">
+        <section class="card entry-panel" id="entry-panel" aria-label="Neuen Einkaufslisteneintrag anlegen">
+          <div class="entry-panel-header">
+            <h2 id="entry-panel-title">Neuen Eintrag erstellen</h2>
+            <button type="button" id="btn-close-panel">Schließen</button>
+          </div>
+
+          <div class="entry-grid">
+            <label>
+              Anzahl *
+              <input type="text" id="entry-count" inputmode="text" value="1x" placeholder="z. B. 2x oder 3 kg" />
+            </label>
+
+            <div class="field-wrap" id="product-field-wrap">
+              <label for="entry-product">Produktname *</label>
+              <input type="text" id="entry-product" autocomplete="off" placeholder="z. B. Toilettenpapier" />
+              <div class="suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
+            </div>
+
+            <label>
+              Produktart
+              <select id="entry-type">
+                <option value="">– wählen –</option>
+              </select>
+            </label>
+
+            <div class="field-wrap" id="brand-field-wrap">
+              <label for="entry-brand">Marke</label>
+              <input type="text" id="entry-brand" autocomplete="off" placeholder="z. B. Milka, Ja!..." />
+              <div class="suggest-menu" id="brand-suggest-menu" role="listbox" aria-label="Bekannte Marken"></div>
+            </div>
+          </div>
+
+          <div class="entry-actions">
+            <button type="button" id="btn-save-entry" class="primary">Eintrag übernehmen</button>
+            <button type="button" id="btn-cancel-edit" style="display:none;">Bearbeitung abbrechen</button>
+            <button type="button" id="btn-clear-entry" class="danger">Felder leeren</button>
+          </div>
+        </section>
+
         <main class="shopping-list" id="shopping-list" aria-live="polite"></main>
       </div>
 
