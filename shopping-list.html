@@ -559,7 +559,7 @@
       <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.06</span>
+        <span class="version-badge">Version 1.07</span>
       </div>
     </header>
 
@@ -1263,9 +1263,13 @@
         };
       }
 
-      function fmtEur(val) {
+      function fmtEur(val, unitSuffix) {
         if (val === null || val === undefined || isNaN(val)) return "–";
-        return Number(val).toFixed(2).replace(".", ",") + " €";
+        var formatted = Number(val).toFixed(2).replace(".", ",");
+        if (unitSuffix) {
+          return formatted + " €/" + unitSuffix;
+        }
+        return formatted + " €";
       }
 
       function renderPriceStats(overrideItem) {
@@ -1356,14 +1360,14 @@
           );
         }
         if (uMetrics) {
-          var unitLabel = dominantUnit ? " (pro " + dominantUnit + ")" : " (pro Einheit)";
+          var suffix = dominantUnit || "Einheit";
           html.push(
-            '<div class="stats-section-title">Grundpreis' + esc(unitLabel) + '</div>' +
+            '<div class="stats-section-title">Grundpreis (pro Einheit)</div>' +
             '<div class="stats-grid">' +
-              '<div class="stat-tile"><div class="stat-tile-label">Min</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.min)) + '</div></div>' +
-              '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.max)) + '</div></div>' +
-              '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.avg)) + '</div></div>' +
-              '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.median)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Min</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.min, suffix)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Max</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.max, suffix)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Mittelwert</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.avg, suffix)) + '</div></div>' +
+              '<div class="stat-tile"><div class="stat-tile-label">Median</div><div class="stat-tile-val">' + esc(fmtEur(uMetrics.median, suffix)) + '</div></div>' +
             '</div>'
           );
         }
