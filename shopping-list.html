@@ -44,6 +44,12 @@
       align-items: start;
     }
 
+    @media (min-width: 981px) and (max-width: 1352px) {
+      .stats-sidebar {
+        width: calc((100vw - 32px - 18px) * 0.85 / 2.3);
+      }
+    }
+
     @media (max-width: 980px) {
       .main-split {
         grid-template-columns: 1fr;
@@ -56,11 +62,36 @@
       min-width: 0;
     }
 
+    .desktop-sticky-header {
+      display: grid;
+      gap: 14px;
+    }
+
     .stats-sidebar {
       position: sticky;
       top: 16px;
       display: grid;
       gap: 14px;
+    }
+
+    @media (min-width: 981px) {
+      .desktop-sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--bg);
+        padding: 16px 0 12px 0;
+        margin-top: -16px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .stats-sidebar {
+        position: fixed;
+        top: 168px;
+        width: min(440px, calc((1320px - 18px) * 0.85 / 2.3));
+        max-height: calc(100vh - 184px);
+        overflow-y: auto;
+      }
     }
 
     @media (max-width: 980px) {
@@ -315,6 +346,51 @@
       flex-shrink: 0;
     }
 
+    .inline-stats-panel {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .stats-sidebar {
+        display: none;
+      }
+
+      .block-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 34px);
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .shopping-group {
+        display: grid;
+        gap: 6px;
+      }
+
+      .inline-stats-panel {
+        display: block;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        padding: 12px 14px 14px 14px;
+        margin-top: -12px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      }
+
+      .shopping-group.has-stats .shopping-block.selected {
+        border-radius: 10px 10px 0 0;
+      }
+
+      .inline-stats-panel .stats-section-title {
+        margin-top: 10px;
+      }
+
+      .inline-stats-panel .stats-section-title:first-child {
+        margin-top: 2px;
+      }
+    }
+
     button.icon-btn {
       width: 34px;
       height: 34px;
@@ -555,24 +631,26 @@
 </head>
 <body>
   <div class="container">
-    <header class="top-banner">
-      <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
-      <div class="top-banner-actions">
-        <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.07</span>
-      </div>
-    </header>
+    <div class="desktop-sticky-header" id="desktop-sticky-header">
+      <header class="top-banner">
+        <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
+        <div class="top-banner-actions">
+          <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
+          <span class="version-badge">Version 1.09</span>
+        </div>
+      </header>
 
-    <div id="status-box"></div>
+      <div id="status-box"></div>
 
-    <div class="toolbar-row">
-      <div class="toolbar-actions">
-        <button type="button" id="btn-new-entry" class="primary">+ neuer Eintrag</button>
-        <button type="button" id="btn-import-list">Einkaufliste importieren</button>
-        <button type="button" id="btn-export-list">Einkaufsliste exportieren</button>
-        <input type="file" id="import-file-input" accept=".csv,text/csv" style="display:none;" />
+      <div class="toolbar-row">
+        <div class="toolbar-actions">
+          <button type="button" id="btn-new-entry" class="primary">+ neuer Eintrag</button>
+          <button type="button" id="btn-import-list">Einkaufliste importieren</button>
+          <button type="button" id="btn-export-list">Einkaufsliste exportieren</button>
+          <input type="file" id="import-file-input" accept=".csv,text/csv" style="display:none;" />
+        </div>
+        <div class="list-meta" id="list-summary">0 Einträge (0 gekauft)</div>
       </div>
-      <div class="list-meta" id="list-summary">0 Einträge (0 gekauft)</div>
     </div>
 
     <section class="card entry-panel" id="entry-panel" aria-label="Neuen Einkaufslisteneintrag anlegen">
@@ -946,6 +1024,7 @@
           .then(function (resp) { return resp.ok ? resp.text() : Promise.reject(new Error("HTTP " + resp.status)); })
           .then(function (txt) {
             priceListCatalog = parsePriceListForProducts(txt);
+            renderList();
             renderPriceStats();
           })
           .catch(function () {});
@@ -1272,13 +1351,13 @@
         return formatted + " €";
       }
 
-      function renderPriceStats(overrideItem) {
-        var target = overrideItem || activeStatsItem;
+      function computePriceStatsData(target) {
         if (!target || !target.productName) {
-          statsScopeBadgeEl.textContent = "Keine Auswahl";
-          statsContextTextEl.textContent = "Erstelle oder wähle einen Eintrag, um Min, Max, Mittelwert und Median aus der Preisliste zu sehen.";
-          statsContentEl.innerHTML = '<div class="stats-empty">Noch kein Eintrag ausgewählt.</div>';
-          return;
+          return {
+            scopeLabel: "Keine Auswahl",
+            contextText: "Erstelle oder wähle einen Eintrag, um Min, Max, Mittelwert und Median aus der Preisliste zu sehen.",
+            bodyHtml: '<div class="stats-empty">Noch kein Eintrag ausgewählt.</div>'
+          };
         }
 
         var prodLow = String(target.productName || "").trim().toLowerCase();
@@ -1312,9 +1391,6 @@
             : "Artikel nicht in Preisliste und keine Produktart/Marke angegeben.";
         }
 
-        statsScopeBadgeEl.textContent = scopeLabel;
-        statsContextTextEl.textContent = contextText;
-
         var singleVals = matched.map(function (e) { return e.price; }).filter(function (v) { return typeof v === "number" && isFinite(v); });
 
         var unitEntries = matched.filter(function (e) {
@@ -1343,8 +1419,11 @@
         var uMetrics = calcMetrics(unitVals);
 
         if (!sMetrics && !uMetrics) {
-          statsContentEl.innerHTML = '<div class="stats-empty">Keine Preisdaten in der Preisliste für diese Auswahl gefunden.</div>';
-          return;
+          return {
+            scopeLabel: scopeLabel,
+            contextText: contextText,
+            bodyHtml: '<div class="stats-empty">Keine Preisdaten in der Preisliste für diese Auswahl gefunden.</div>'
+          };
         }
 
         var html = [];
@@ -1371,7 +1450,19 @@
             '</div>'
           );
         }
-        statsContentEl.innerHTML = html.join("");
+        return {
+          scopeLabel: scopeLabel,
+          contextText: contextText,
+          bodyHtml: html.join("")
+        };
+      }
+
+      function renderPriceStats(overrideItem) {
+        var target = overrideItem || activeStatsItem;
+        var data = computePriceStatsData(target);
+        statsScopeBadgeEl.textContent = data.scopeLabel;
+        statsContextTextEl.textContent = data.contextText;
+        statsContentEl.innerHTML = data.bodyHtml;
       }
 
       function normalizeCountDisplay(raw) {
@@ -1425,21 +1516,37 @@
 
         shoppingListEl.innerHTML = items.map(function (it, idx) {
           var isSelected = (idx === activeStatsIdx);
+          var inlineStatsHtml = "";
+          if (isSelected) {
+            var statsData = computePriceStatsData(it);
+            inlineStatsHtml =
+              '<div class="inline-stats-panel" aria-label="Preisstatistik zum Eintrag">' +
+                '<div class="entry-panel-header" style="margin-bottom:4px;">' +
+                  '<strong style="font-size:0.95rem;">Preisstatistik</strong>' +
+                  '<span class="stats-scope-badge">' + esc(statsData.scopeLabel) + '</span>' +
+                '</div>' +
+                '<p class="stats-subtitle" style="margin-bottom:8px;">' + esc(statsData.contextText) + '</p>' +
+                statsData.bodyHtml +
+              '</div>';
+          }
           return (
-            '<div class="shopping-block' + (it.bought ? " bought" : "") + (isSelected ? " selected" : "") + '" data-idx="' + idx + '">' +
-              '<input type="checkbox" class="buy-checkbox" data-toggle="' + idx + '"' + (it.bought ? " checked" : "") + ' title="Artikel als gekauft markieren" aria-label="Artikel als gekauft markieren" />' +
-              '<div class="block-content">' +
-                '<span class="block-count">' + esc(normalizeCountDisplay(it.count)) + "</span>" +
-                '<span class="block-product">' + esc(it.productName) + "</span>" +
-                (it.productType ? '<span class="block-type">' + esc(it.productType) + "</span>" : '<span class="block-meta">Ohne Produktart</span>') +
-                (it.brand ? '<span class="block-brand">' + esc(it.brand) + "</span>" : "") +
+            '<div class="shopping-group' + (isSelected ? " has-stats" : "") + '">' +
+              '<div class="shopping-block' + (it.bought ? " bought" : "") + (isSelected ? " selected" : "") + '" data-idx="' + idx + '">' +
+                '<input type="checkbox" class="buy-checkbox" data-toggle="' + idx + '"' + (it.bought ? " checked" : "") + ' title="Artikel als gekauft markieren" aria-label="Artikel als gekauft markieren" />' +
+                '<div class="block-content">' +
+                  '<span class="block-count">' + esc(normalizeCountDisplay(it.count)) + "</span>" +
+                  '<span class="block-product">' + esc(it.productName) + "</span>" +
+                  (it.productType ? '<span class="block-type">' + esc(it.productType) + "</span>" : '<span class="block-meta">Ohne Produktart</span>') +
+                  (it.brand ? '<span class="block-brand">' + esc(it.brand) + "</span>" : "") +
+                "</div>" +
+                '<div class="block-actions">' +
+                  '<button type="button" class="icon-btn" data-up="' + idx + '" title="Nach oben verschieben" aria-label="Nach oben verschieben"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+                  '<button type="button" class="icon-btn" data-down="' + idx + '" title="Nach unten verschieben" aria-label="Nach unten verschieben"' + (idx === items.length - 1 ? ' disabled' : '') + '>↓</button>' +
+                  '<button type="button" class="icon-btn edit-btn" data-edit="' + idx + '" title="Eintrag bearbeiten" aria-label="Eintrag bearbeiten">✎</button>' +
+                  '<button type="button" class="icon-btn danger" data-del="' + idx + '" title="Eintrag löschen" aria-label="Eintrag löschen">🗑</button>' +
+                '</div>' +
               "</div>" +
-              '<div class="block-actions">' +
-                '<button type="button" class="icon-btn" data-up="' + idx + '" title="Nach oben verschieben" aria-label="Nach oben verschieben"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
-                '<button type="button" class="icon-btn" data-down="' + idx + '" title="Nach unten verschieben" aria-label="Nach unten verschieben"' + (idx === items.length - 1 ? ' disabled' : '') + '>↓</button>' +
-                '<button type="button" class="icon-btn edit-btn" data-edit="' + idx + '" title="Eintrag bearbeiten" aria-label="Eintrag bearbeiten">✎</button>' +
-                '<button type="button" class="icon-btn danger" data-del="' + idx + '" title="Eintrag löschen" aria-label="Eintrag löschen">🗑</button>' +
-              '</div>' +
+              inlineStatsHtml +
             "</div>"
           );
         }).join("");
@@ -1627,6 +1734,12 @@
         if (block) {
           var bIdx = Number(block.getAttribute("data-idx"));
           if (!isNaN(bIdx) && items[bIdx]) {
+            var isMobile = window.matchMedia && window.matchMedia("(max-width: 980px)").matches;
+            if (isMobile && activeStatsIdx === bIdx) {
+              activeStatsIdx = -1;
+              renderList();
+              return;
+            }
             activeStatsIdx = bIdx;
             activeStatsItem = items[bIdx];
             renderList();
@@ -1764,10 +1877,42 @@
         reader.readAsText(file, "UTF-8");
       });
 
+      var stickyHeaderEl = document.getElementById("desktop-sticky-header");
+      var statsSidebarEl = document.getElementById("price-stats-panel");
+      var leftColumnEl = document.querySelector(".left-column");
+
+      function syncDesktopFixedPositions() {
+        if (!stickyHeaderEl || !statsSidebarEl || !leftColumnEl) return;
+        var isDesktop = window.matchMedia && window.matchMedia("(min-width: 981px)").matches;
+        if (!isDesktop) {
+          statsSidebarEl.style.top = "";
+          statsSidebarEl.style.left = "";
+          statsSidebarEl.style.width = "";
+          statsSidebarEl.style.maxHeight = "";
+          return;
+        }
+        var headerRect = stickyHeaderEl.getBoundingClientRect();
+        var leftRect = leftColumnEl.getBoundingClientRect();
+        var containerRect = leftColumnEl.parentElement.getBoundingClientRect();
+        var gap = 18;
+        var topOffset = Math.max(16, Math.round(headerRect.bottom + 14));
+        var sidebarLeft = Math.round(leftRect.right + gap);
+        var sidebarWidth = Math.max(280, Math.round(containerRect.right - sidebarLeft));
+
+        statsSidebarEl.style.top = topOffset + "px";
+        statsSidebarEl.style.left = sidebarLeft + "px";
+        statsSidebarEl.style.width = sidebarWidth + "px";
+        statsSidebarEl.style.maxHeight = "calc(100vh - " + (topOffset + 16) + "px)";
+      }
+
+      window.addEventListener("resize", syncDesktopFixedPositions);
+      window.addEventListener("scroll", syncDesktopFixedPositions, { passive: true });
+
       items = loadItems();
       if (items.length) { activeStatsIdx = 0; activeStatsItem = items[0]; }
       renderList();
       renderPriceStats();
+      syncDesktopFixedPositions();
       loadBackgroundCsvData();
     })();
   </script>
