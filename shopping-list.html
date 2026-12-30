@@ -636,7 +636,7 @@
         <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.11</span>
+          <span class="version-badge">Version 1.12</span>
         </div>
       </header>
 
@@ -669,7 +669,7 @@
 
             <div class="field-wrap" id="product-field-wrap">
               <label for="entry-product">Produktname *</label>
-              <input type="text" id="entry-product" autocomplete="off" placeholder="z. B. Toilettenpapier" />
+              <input type="text" id="entry-product" autocomplete="off" placeholder="z. B. Toilettenpapier, Apfel, Lyoner" />
               <div class="suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
             </div>
 
@@ -712,10 +712,12 @@
     (function () {
       var CATEGORIES_URL = "./kategorien.csv";
       var PRICE_LIST_URL = "./preisliste.csv";
+      var PRODUCT_MAPPINGS_URL = "./produkt_zuordnungen.csv";
 
       var SHOPPING_STORAGE_KEY = "einkauf_shopping_list_v1";
       var CATALOG_KEY = "einkauf_katalog_clean_v1";
       var CATEGORIES_CACHE_KEY = "einkauf_kategorien_cache_v1";
+      var MAPPINGS_CACHE_KEY = "einkauf_produkt_zuordnungen_cache_v1";
 
       var statusBox = document.getElementById("status-box");
       var entryPanel = document.getElementById("entry-panel");
@@ -744,6 +746,7 @@
       var statsContentEl = document.getElementById("stats-content");
 
       var categoryRows = [];
+      var productMappings = [];
       var priceListCatalog = {};
       var priceListEntries = [];
       var storedCatalog = {};
@@ -755,6 +758,9 @@
       var editingIdx = -1;
       var activeStatsItem = null;
       var activeStatsIdx = -1;
+
+      var typeManuallyOverridden = false;
+      var lastProductKeyForOverride = "";
 
       function showStatus(type, msg) {
         if (!msg) {
@@ -860,6 +866,69 @@
         return parsed;
       }
 
+      function parseProductMappingsCsv(text) {
+        var cleanText = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var lines = cleanText.split("\n").filter(function (l) {
+          var t = l.trim();
+          return t !== "" && t.charAt(0) !== "#";
+        });
+        if (!lines.length) return [];
+
+        var firstLine = lines[0];
+        var sep = (firstLine.split(";").length >= firstLine.split(",").length) ? ";" : ",";
+        var firstCols = parseCsvLine(firstLine, sep).map(function (c) { return c.trim(); });
+        var lowCols = firstCols.map(function (c) { return c.toLowerCase(); });
+
+        var hasHeader =
+          lowCols.indexOf("begriff") !== -1 ||
+          lowCols.indexOf("suchbegriff") !== -1 ||
+          lowCols.indexOf("alias") !== -1 ||
+          lowCols.indexOf("produktname") !== -1 ||
+          lowCols.indexOf("produktart") !== -1;
+
+        var idxAlias = 0;
+        var idxType = 1;
+        var idxBrand = 2;
+
+        if (hasHeader) {
+          var aPos = lowCols.findIndex(function (h) {
+            return ["begriff", "suchbegriff", "alias", "eingabe", "produktname", "produkt"].indexOf(h) !== -1;
+          });
+          var tPos = lowCols.findIndex(function (h) {
+            return ["produktart", "artikelart", "feinkategorie", "kategorie"].indexOf(h) !== -1;
+          });
+          var bPos = lowCols.findIndex(function (h) {
+            return ["marke", "hersteller", "brand"].indexOf(h) !== -1;
+          });
+          if (aPos !== -1) idxAlias = aPos;
+          if (tPos !== -1) idxType = tPos;
+          if (bPos !== -1) idxBrand = bPos;
+        }
+
+        var startRow = hasHeader ? 1 : 0;
+        var seen = {};
+        var parsed = [];
+        for (var i = startRow; i < lines.length; i++) {
+          var row = parseCsvLine(lines[i], sep);
+          var alias = String(row[idxAlias] || "").trim();
+          var pType = String(row[idxType] || "").trim();
+          var brand = idxBrand !== -1 ? String(row[idxBrand] || "").trim() : "";
+          if (!alias || !pType) continue;
+          var key = alias.toLowerCase();
+          if (!seen[key]) {
+            seen[key] = true;
+            parsed.push({
+              alias: alias,
+              aliasLow: key,
+              productType: pType,
+              brand: brand
+            });
+          }
+        }
+        parsed.sort(function (a, b) { return b.aliasLow.length - a.aliasLow.length; });
+        return parsed;
+      }
+
       function getUniqueProductTypes() {
         var seen = {};
         var list = [];
@@ -870,6 +939,15 @@
           if (!seen[key]) {
             seen[key] = true;
             list.push(d);
+          }
+        }
+        for (var m = 0; m < productMappings.length; m++) {
+          var mt = String(productMappings[m].productType || "").trim();
+          if (!mt) continue;
+          var mKey = mt.toLowerCase();
+          if (!seen[mKey]) {
+            seen[mKey] = true;
+            list.push(mt);
           }
         }
         for (var j = 0; j < items.length; j++) {
@@ -997,6 +1075,17 @@
         } catch (_) {}
 
         try {
+          var cachedMapRaw = localStorage.getItem(MAPPINGS_CACHE_KEY);
+          if (cachedMapRaw) {
+            var cachedMap = JSON.parse(cachedMapRaw);
+            if (cachedMap && Array.isArray(cachedMap.rows)) {
+              productMappings = cachedMap.rows;
+              populateProductTypeDropdown();
+            }
+          }
+        } catch (_) {}
+
+        try {
           var rawCat = localStorage.getItem(CATALOG_KEY);
           if (rawCat) {
             var parsedCat = JSON.parse(rawCat);
@@ -1020,6 +1109,20 @@
           })
           .catch(function () {});
 
+        var mapPromise = fetch(PRODUCT_MAPPINGS_URL + "?_ts=" + Date.now(), { cache: "no-store" })
+          .then(function (resp) { return resp.ok ? resp.text() : Promise.reject(new Error("HTTP " + resp.status)); })
+          .then(function (txt) {
+            var parsed = parseProductMappingsCsv(txt);
+            if (parsed.length) {
+              productMappings = parsed;
+              try {
+                localStorage.setItem(MAPPINGS_CACHE_KEY, JSON.stringify({ rows: productMappings, source: PRODUCT_MAPPINGS_URL }));
+              } catch (_) {}
+              populateProductTypeDropdown();
+            }
+          })
+          .catch(function () {});
+
         var pricePromise = fetch(PRICE_LIST_URL + "?_ts=" + Date.now(), { cache: "no-store" })
           .then(function (resp) { return resp.ok ? resp.text() : Promise.reject(new Error("HTTP " + resp.status)); })
           .then(function (txt) {
@@ -1029,7 +1132,30 @@
           })
           .catch(function () {});
 
-        await Promise.all([catPromise, pricePromise]);
+        await Promise.all([catPromise, mapPromise, pricePromise]);
+      }
+
+      function findMappingForName(name) {
+        var q = String(name || "").trim().toLowerCase();
+        if (!q || !productMappings.length) return null;
+
+        for (var i = 0; i < productMappings.length; i++) {
+          if (productMappings[i].aliasLow === q) {
+            return productMappings[i];
+          }
+        }
+
+        var tokens = q.split(/[^a-zäöüß0-9]+/).filter(Boolean);
+        for (var j = 0; j < productMappings.length; j++) {
+          var m = productMappings[j];
+          if (tokens.indexOf(m.aliasLow) !== -1) {
+            return m;
+          }
+          if (m.aliasLow.length >= 4 && q.indexOf(m.aliasLow) !== -1) {
+            return m;
+          }
+        }
+        return null;
       }
 
       function getKnownProducts() {
@@ -1060,6 +1186,10 @@
           var c = storedCatalog[ean];
           if (c) addCandidate(c.productName, c.brand, c.catDetail);
         });
+
+        for (var m = 0; m < productMappings.length; m++) {
+          addCandidate(productMappings[m].alias, productMappings[m].brand, productMappings[m].productType);
+        }
 
         for (var i = 0; i < items.length; i++) {
           addCandidate(items[i].productName, "", items[i].productType);
@@ -1131,19 +1261,43 @@
             };
           }
         }
+        var mapped = findMappingForName(key);
+        if (mapped) {
+          return {
+            productName: mapped.alias,
+            brand: mapped.brand || "",
+            productType: mapped.productType || ""
+          };
+        }
         return null;
       }
 
-      function applyProductDetailsFromName(name, overwriteBrand) {
+      function applyProductDetailsFromName(name, overwriteBrand, forceTypeUpdate) {
+        var cleanKey = String(name || "").trim().toLowerCase();
+        if (cleanKey !== lastProductKeyForOverride) {
+          typeManuallyOverridden = false;
+          lastProductKeyForOverride = cleanKey;
+        }
+
         var found = findCatalogProduct(name);
         if (!found) return;
-        if (found.productType) {
+
+        if (found.productType && (forceTypeUpdate || !typeManuallyOverridden)) {
           populateProductTypeDropdown(found.productType);
         }
         if (found.brand && (overwriteBrand || !entryBrandEl.value.trim())) {
           entryBrandEl.value = found.brand;
         }
       }
+
+      entryTypeEl.addEventListener("change", function () {
+        typeManuallyOverridden = true;
+        renderPriceStats({
+          productName: entryProductEl.value.trim(),
+          productType: entryTypeEl.value.trim(),
+          brand: entryBrandEl.value.trim()
+        });
+      });
 
       productSuggestMenu.addEventListener("mousedown", function (e) {
         var row = e.target.closest(".suggest-item[data-idx]");
@@ -1153,13 +1307,15 @@
         var chosen = productSuggestions[idx];
         if (!chosen) return;
         entryProductEl.value = chosen.productName;
+        typeManuallyOverridden = false;
+        lastProductKeyForOverride = chosen.productName.trim().toLowerCase();
         if (chosen.productType) {
           populateProductTypeDropdown(chosen.productType);
         }
         if (chosen.brand) {
           entryBrandEl.value = chosen.brand;
         } else {
-          applyProductDetailsFromName(chosen.productName, true);
+          applyProductDetailsFromName(chosen.productName, true, false);
         }
         closeProductSuggestions();
         renderPriceStats({
@@ -1175,10 +1331,11 @@
 
       entryProductEl.addEventListener("input", function () {
         renderProductSuggestions(entryProductEl.value, true);
+        applyProductDetailsFromName(entryProductEl.value, false, false);
       });
 
       entryProductEl.addEventListener("change", function () {
-        applyProductDetailsFromName(entryProductEl.value, true);
+        applyProductDetailsFromName(entryProductEl.value, true, false);
       });
 
       entryProductEl.addEventListener("blur", function () {
@@ -1187,7 +1344,7 @@
             closeProductSuggestions();
           }
         }, 120);
-        applyProductDetailsFromName(entryProductEl.value, false);
+        applyProductDetailsFromName(entryProductEl.value, false, false);
       });
 
       entryProductEl.addEventListener("keydown", function (e) {
@@ -1204,9 +1361,11 @@
           var chosen = productSuggestions[activeSuggestionIdx];
           if (chosen) {
             entryProductEl.value = chosen.productName;
+            typeManuallyOverridden = false;
+            lastProductKeyForOverride = chosen.productName.trim().toLowerCase();
             if (chosen.productType) populateProductTypeDropdown(chosen.productType);
             if (chosen.brand) entryBrandEl.value = chosen.brand;
-            else applyProductDetailsFromName(chosen.productName, true);
+            else applyProductDetailsFromName(chosen.productName, true, false);
           }
           closeProductSuggestions();
           return;
@@ -1234,6 +1393,7 @@
           }
         }
         for (var i = 0; i < priceListEntries.length; i++) addB(priceListEntries[i].brand);
+        for (var m = 0; m < productMappings.length; m++) addB(productMappings[m].brand);
         Object.keys(storedCatalog).forEach(function (k) {
           if (storedCatalog[k]) addB(storedCatalog[k].brand);
         });
@@ -1568,6 +1728,8 @@
           entryProductEl.value = target.productName;
           populateProductTypeDropdown(target.productType);
           entryBrandEl.value = target.brand || "";
+          typeManuallyOverridden = true;
+          lastProductKeyForOverride = String(target.productName || "").trim().toLowerCase();
         } else {
           editingIdx = -1;
           clearForm();
@@ -1589,6 +1751,8 @@
         entryProductEl.value = "";
         entryTypeEl.value = "";
         entryBrandEl.value = "";
+        typeManuallyOverridden = false;
+        lastProductKeyForOverride = "";
         closeProductSuggestions();
         closeBrandSuggestions();
       }
@@ -1628,7 +1792,6 @@
           saveItems();
           renderList();
           renderPriceStats(activeStatsItem);
-          renderList();
           clearForm();
           closePanel();
           showStatus("ok", "Eintrag '" + productName + "' aktualisiert.");
