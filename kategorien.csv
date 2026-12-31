@@ -1,9 +1,16 @@
 ﻿Produktart;Warengruppe;Hauptgruppe
 Bier;Bier;Getränke
 Bier (alkoholfrei);Bier;Getränke
+Radler;Biermischgetränk;Getränke
+Radler (alkoholfrei);Biermischgetränk;Getränke
 Fruchtnektar;Kaltgetränke;Getränke
 Limonade;Kaltgetränke;Getränke
-Saft;Kaltgetränke;Getränke
+Saft (Apfel);Kaltgetränke;Getränke
+Saft (Traube);Kaltgetränke;Getränke
+Saft (Mehrfrucht);Kaltgetränke;Getränke
+Saft (Birne);Kaltgetränke;Getränke
+Saft (Orange);Kaltgetränke;Getränke
+Saft (Sonstige);Kaltgetränke;Getränke
 Wasser;Kaltgetränke;Getränke
 Likör;Spirituosen;Getränke
 Rum;Spirituosen;Getränke
