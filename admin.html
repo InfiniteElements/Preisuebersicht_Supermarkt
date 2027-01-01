@@ -5023,7 +5023,7 @@
         };
 
         entries[idx] = updated;
-        updateCatalogFromEntry(updated, { propagateToExisting: false });
+        updateCatalogFromEntry(updated, { propagateToExisting: true });
         editingIndex = null;
         saveAndRender();
         showStatus("ok", "Eintrag aktualisiert.");
@@ -5253,7 +5253,7 @@
 
         entries.unshift(newItem);
         if (editingIndex !== null) editingIndex++;
-        updateCatalogFromEntry(newItem, { propagateToExisting: false });
+        updateCatalogFromEntry(newItem, { propagateToExisting: true });
         saveAndRender();
 
         clearEntryFields();
