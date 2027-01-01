@@ -1380,7 +1380,7 @@
       <h1>Supermarkt Preisübersicht  |  Administration</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 2.73</span>
+        <span class="version-badge">Version 2.75</span>
       </div>
     </header>
 
@@ -5022,11 +5022,40 @@
           imageUrl: newImgUrl
         };
 
+        var oldProduct = String(entries[idx].productName || "").trim();
         entries[idx] = updated;
         updateCatalogFromEntry(updated, { propagateToExisting: true });
+
+        var updatedNameCount = 0;
+        if (isRealEan(newEan) && newProduct && newProduct !== oldProduct) {
+          var targetEanLow = newEan.toLowerCase();
+          var otherIndices = [];
+          for (var j = 0; j < entries.length; j++) {
+            if (j === idx) continue;
+            var otherEan = String(entries[j].ean || "").trim();
+            if (otherEan.toLowerCase() === targetEanLow && String(entries[j].productName || "").trim() !== newProduct) {
+              otherIndices.push(j);
+            }
+          }
+          if (otherIndices.length > 0) {
+            var confirmMsg = 'Den neuen Produktnamen "' + newProduct + '" auch für ' +
+              otherIndices.length + ' weitere(n) Eintrag/Einträge mit EAN/ID "' + newEan + '" übernehmen?';
+            if (confirm(confirmMsg)) {
+              for (var k = 0; k < otherIndices.length; k++) {
+                entries[otherIndices[k]].productName = newProduct;
+                updatedNameCount++;
+              }
+            }
+          }
+        }
+
         editingIndex = null;
         saveAndRender();
-        showStatus("ok", "Eintrag aktualisiert.");
+        if (updatedNameCount > 0) {
+          showStatus("ok", "Eintrag aktualisiert und Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge übertragen.");
+        } else {
+          showStatus("ok", "Eintrag aktualisiert.");
+        }
       }
 
       function refreshEditPreview(tr) {
@@ -5254,10 +5283,37 @@
         entries.unshift(newItem);
         if (editingIndex !== null) editingIndex++;
         updateCatalogFromEntry(newItem, { propagateToExisting: true });
+
+        var updatedNameCount = 0;
+        if (isRealEan(ean) && productName) {
+          var targetEanLow = ean.toLowerCase();
+          var otherIndices = [];
+          for (var j = 1; j < entries.length; j++) {
+            var otherEan = String(entries[j].ean || "").trim();
+            if (otherEan.toLowerCase() === targetEanLow && String(entries[j].productName || "").trim() !== productName) {
+              otherIndices.push(j);
+            }
+          }
+          if (otherIndices.length > 0) {
+            var confirmMsg = 'Den Produktnamen "' + productName + '" auch für ' +
+              otherIndices.length + ' weitere(n) Eintrag/Einträge mit EAN/ID "' + ean + '" übernehmen?';
+            if (confirm(confirmMsg)) {
+              for (var k = 0; k < otherIndices.length; k++) {
+                entries[otherIndices[k]].productName = productName;
+                updatedNameCount++;
+              }
+            }
+          }
+        }
+
         saveAndRender();
 
         clearEntryFields();
-        showStatus("ok", "Eintrag gespeichert.");
+        if (updatedNameCount > 0) {
+          showStatus("ok", "Eintrag gespeichert und Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge übertragen.");
+        } else {
+          showStatus("ok", "Eintrag gespeichert.");
+        }
         eanEl.focus();
       });
 
