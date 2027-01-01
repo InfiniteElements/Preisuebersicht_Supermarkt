@@ -141,12 +141,20 @@
       margin-bottom: 14px;
     }
 
-    h2, .chart-title { font-size: 1.14rem; font-weight: 700; line-height: 1.3; margin: 0; }
+    h2, .chart-title, .card-header .chart-title { font-size: 1.14rem; font-weight: 700; line-height: 1.3; margin: 0; }
     .chart-panel .chart-title { font-size: 0.94rem; color: #0f172a; }
-    .filter-help-toggle-wrap { margin-top: 4px; }
+    .filter-help-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 8px;
+    }
     .filter-help-text {
       display: none;
-      margin: 8px 0 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
       padding: 10px 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -156,6 +164,7 @@
       line-height: 1.55;
     }
     .filter-help-text.open { display: block; }
+    #btn-toggle-filter-help { flex-shrink: 0; }
     .filter-chip-line { display: block; margin-top: 5px; }
     .filter-chip-badge {
       display: inline-flex;
@@ -862,7 +871,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.21</span>
+        <span class="version-badge">Version 1.22</span>
       </div>
     </header>
 
@@ -977,7 +986,6 @@
     <div class="card" id="section-filter-selection">
       <div class="card-header">
         <h2>Filter-Einstellungen</h2>
-        <button type="button" id="btn-toggle-filter-help" class="small-btn" aria-expanded="false" aria-controls="filter-help-text">Filter-Hilfe einblenden</button>
       </div>
       <div class="filter-rows-stack">
         <div class="compare-scope-radio-group" role="radiogroup" aria-label="Vergleichsumfang">
@@ -1002,16 +1010,19 @@
         </div>
       </div>
 
-      <p class="filter-help-text" id="filter-help-text">
-        Steuert, welche Einträge für Preisvergleich, Diagramm und Liste herangezogen werden:
-        <span class="filter-chip-line"><span class="filter-chip-badge">Genaues Produkt</span> grenzt auf den konkreten Artikel ein (EAN/ID bzw. Produktname und ggf. Marke).</span>
-        <span class="filter-chip-line"><span class="filter-chip-badge">Produkt vergleichen</span> bezieht alle Einträge zum selben Produkt über Marken und EANs hinweg ein.</span>
-        <span class="filter-chip-line"><span class="filter-chip-badge">Produktart vergleichen</span> vergleicht alle Artikel derselben Produktkategorie (z. B. alle Toilettenpapiere oder Milchsorten).</span>
-      </p>
-
       <div class="compare-toolbar">
         <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
         <button type="button" id="btn-reset-all-filters" class="small-btn" style="display:none;">Filter zurücksetzen</button>
+      </div>
+
+      <div class="filter-help-footer">
+        <p class="filter-help-text" id="filter-help-text">
+          Steuert, welche Einträge für Preisvergleich, Diagramm und Liste herangezogen werden:
+          <span class="filter-chip-line"><span class="filter-chip-badge">Genaues Produkt</span> grenzt auf den konkreten Artikel ein (EAN/ID bzw. Produktname und ggf. Marke).</span>
+          <span class="filter-chip-line"><span class="filter-chip-badge">Produkt vergleichen</span> bezieht alle Einträge zum selben Produkt über Marken und EANs hinweg ein.</span>
+          <span class="filter-chip-line"><span class="filter-chip-badge">Produktart vergleichen</span> vergleicht alle Artikel derselben Produktkategorie (z. B. alle Toilettenpapiere oder Milchsorten).</span>
+        </p>
+        <button type="button" id="btn-toggle-filter-help" class="small-btn" aria-expanded="false" aria-controls="filter-help-text">Filter-Hilfe einblenden</button>
       </div>
     </div>
 
