@@ -443,9 +443,10 @@
     button.primary:hover { background: var(--primary-hover); }
     button.small-btn { padding: 5px 10px; font-size: 0.82rem; }
 
-    .price-field-wrap { display: flex; flex-direction: column; gap: 5px; font-size: 0.87rem; font-weight: 600; }
-    .price-input-row { display: flex; align-items: center; gap: 6px; width: 100%; }
-    .price-input-row input { flex: 1 1 auto; min-width: 72px; align-self: stretch; }
+    .price-field-wrap { display: flex; flex-direction: column; gap: 0; font-size: 0.87rem; font-weight: 600; }
+    .price-input-and-gauge { display: flex; align-items: flex-start; gap: 10px; width: 100%; }
+    .price-input-row { display: flex; align-items: flex-start; gap: 6px; flex: 1 1 auto; min-width: 120px; }
+    .price-input-row input { flex: 1 1 auto; min-width: 72px; height: 40px; box-sizing: border-box; margin: 0; }
     .vat-btn-stack { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
 
     button.vat-btn {
@@ -463,6 +464,38 @@
 
     button.vat-btn:active { transform: scale(0.97); }
     button.vat-btn:hover { background: #dbeafe; border-color: #60a5fa; }
+
+    .price-gauge-box {
+      flex: 0 0 148px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 6px 5px;
+      margin-top: -27px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .price-gauge-box.gauge-empty { opacity: 0.55; }
+    .price-gauge-box.gauge-best { background: #f0fdf4; border-color: #86efac; }
+    .price-gauge-box.gauge-worst { background: #fef2f2; border-color: #fca5a5; }
+    .price-gauge-svg { width: 100%; height: auto; display: block; max-width: 140px; }
+    .price-gauge-caption {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.2;
+      text-align: center;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .price-gauge-box.gauge-best .price-gauge-caption { color: #15803d; }
+    .price-gauge-box.gauge-worst .price-gauge-caption { color: #b91c1c; }
 
     .label-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; }
 
@@ -635,8 +668,37 @@
 
     .form-row-top {
       display: grid;
-      grid-template-columns: minmax(220px, 1.4fr) minmax(200px, 1.3fr) minmax(190px, 1.1fr);
+      grid-template-columns: minmax(200px, 1.15fr) minmax(190px, 1.15fr) minmax(290px, 1.5fr);
       gap: 12px;
+      align-items: start;
+    }
+    .form-row-top > div {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+    }
+    .form-row-top .label-row-top,
+    .form-row-top > div > label {
+      height: 22px;
+      min-height: 22px;
+      max-height: 22px;
+      line-height: 22px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .form-row-top .ean-field-wrap > input,
+    .form-row-top .price-field-wrap .price-input-row > input {
+      height: 40px;
+      margin: 0;
+      box-sizing: border-box;
     }
 
     .form-row-mid { display: grid; grid-template-columns: minmax(220px, 1fr); gap: 12px; align-items: end; }
@@ -649,7 +711,12 @@
     }
 
     @media (max-width: 960px) {
-      .form-row-top, .form-row-mid, .form-row-extra { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      .form-row-top, .form-row-mid, .form-row-extra { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .price-input-and-gauge { flex-direction: column; align-items: stretch; }
+      .price-gauge-box { flex: none; width: 100%; margin-top: 0; }
     }
 
     label { display: flex; flex-direction: column; gap: 5px; font-size: 0.87rem; font-weight: 600; }
@@ -764,7 +831,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.10</span>
+        <span class="version-badge">Version 1.14</span>
       </div>
     </header>
 
@@ -794,7 +861,7 @@
         <div class="form-rows">
         <div class="form-row-top">
           <div class="ean-field-wrap" id="ean-field-wrap">
-            <div class="label-row-top" style="margin-bottom: 5px;">
+            <div class="label-row-top">
               <span style="font-size: 0.87rem; font-weight: 600;">EAN-Code / ID</span>
               <a id="link-off" class="off-top-link" href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">OpenFoodFacts ↗</a>
             </div>
@@ -803,18 +870,24 @@
           </div>
 
           <div class="ean-field-wrap" id="product-field-wrap">
-            <label for="product-name" style="margin: 0;">Produktname</label>
-            <input type="text" id="product-name" autocomplete="off" placeholder="z. B. Toilettenpapier" style="margin-top: 5px;" />
+            <label for="product-name">Produktname</label>
+            <input type="text" id="product-name" autocomplete="off" placeholder="z. B. Toilettenpapier" />
             <div class="ean-suggest-menu" id="product-suggest-menu" role="listbox" aria-label="Bekannte Produktnamen"></div>
           </div>
 
           <div class="price-field-wrap">
-            <label for="price" style="margin: 0;">Preis (€)</label>
-            <div class="price-input-row">
-              <input type="text" id="price" inputmode="decimal" placeholder="z. B. 1,99" />
-              <div class="vat-btn-stack">
-                <button type="button" class="vat-btn" id="btn-vat-7" title="Preis um 7 % MwSt. erhöhen">+ 7%</button>
-                <button type="button" class="vat-btn" id="btn-vat-19" title="Preis um 19 % MwSt. erhöhen">+ 19%</button>
+            <label for="price">Preis (€)</label>
+            <div class="price-input-and-gauge">
+              <div class="price-input-row">
+                <input type="text" id="price" inputmode="decimal" placeholder="z. B. 1,99" />
+                <div class="vat-btn-stack">
+                  <button type="button" class="vat-btn" id="btn-vat-7" title="Preis um 7 % MwSt. erhöhen">+ 7%</button>
+                  <button type="button" class="vat-btn" id="btn-vat-19" title="Preis um 19 % MwSt. erhöhen">+ 19%</button>
+                </div>
+              </div>
+              <div class="price-gauge-box gauge-empty" id="price-gauge-box" title="Preistacho (Basis: alle gefilterten Einträge)">
+                <svg class="price-gauge-svg" id="price-gauge-svg" viewBox="0 0 140 82" aria-label="Preistachometer"></svg>
+                <div class="price-gauge-caption" id="price-gauge-caption">Preistacho</div>
               </div>
             </div>
           </div>
@@ -1118,6 +1191,9 @@
       var priceEl = document.getElementById("price");
       var btnVat7 = document.getElementById("btn-vat-7");
       var btnVat19 = document.getElementById("btn-vat-19");
+      var priceGaugeBoxEl = document.getElementById("price-gauge-box");
+      var priceGaugeSvgEl = document.getElementById("price-gauge-svg");
+      var priceGaugeCaptionEl = document.getElementById("price-gauge-caption");
       var productFieldWrap = document.getElementById("product-field-wrap");
       var productEl = document.getElementById("product-name");
       var productSuggestMenu = document.getElementById("product-suggest-menu");
@@ -1357,6 +1433,102 @@
         else if (currentVal < stats.avg - eps) boxEl.classList.add("price-cheap");
         else if (currentVal >= stats.max - eps) boxEl.classList.add("price-worst");
         else if (currentVal > stats.avg + eps) boxEl.classList.add("price-expensive");
+      }
+
+      /* --- Preistachometer (Variante A: nutzt immer ALLE gefilterten Einträge unabhängig von hiddenChartStores) --- */
+      function renderPriceGauge(currentVal, stats, modeLabel, unitLabel) {
+        var cx = 70, cy = 62, r = 46;
+        function polar(angleDeg, radius) {
+          var rad = (angleDeg * Math.PI) / 180;
+          return {
+            x: cx - radius * Math.cos(rad),
+            y: cy - radius * Math.sin(rad)
+          };
+        }
+        function arcPath(startDeg, endDeg, radius) {
+          var s = polar(startDeg, radius), e = polar(endDeg, radius);
+          return "M " + s.x.toFixed(1) + " " + s.y.toFixed(1) + " A " + radius + " " + radius + " 0 0 1 " + e.x.toFixed(1) + " " + e.y.toFixed(1);
+        }
+
+        priceGaugeBoxEl.classList.remove("gauge-empty", "gauge-best", "gauge-worst");
+
+        var hasStats = stats && stats.min !== null && stats.max !== null && isFinite(stats.min) && isFinite(stats.max);
+        if (!hasStats) {
+          priceGaugeBoxEl.classList.add("gauge-empty");
+          priceGaugeSvgEl.innerHTML =
+            '<path d="' + arcPath(0, 180, r) + '" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" />' +
+            '<text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">Keine Daten</text>';
+          priceGaugeCaptionEl.textContent = "Preistacho";
+          priceGaugeBoxEl.title = "Preistacho: keine Vergleichsdaten im aktuellen Filter.";
+          return;
+        }
+
+        var minV = stats.min, maxV = stats.max;
+        var span = maxV - minV;
+        var degFromVal = function (val) {
+          if (span <= 1e-9) return 90;
+          var ratio = (val - minV) / span;
+          return Math.max(0, Math.min(180, ratio * 180));
+        };
+
+        // Farbzonen: Grün (0-60), Gelb (60-120), Rot (120-180)
+        var bgArcs =
+          '<path d="' + arcPath(0, 60, r) + '" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="butt" />' +
+          '<path d="' + arcPath(60, 120, r) + '" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="butt" />' +
+          '<path d="' + arcPath(120, 180, r) + '" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="butt" />';
+
+        // Marker für Mittelwert (Teal) und Median (Violett)
+        var markersHtml = "";
+        if (stats.avg !== null && isFinite(stats.avg)) {
+          var aDeg = degFromVal(stats.avg);
+          var aIn = polar(aDeg, r - 9), aOut = polar(aDeg, r + 9);
+          markersHtml += '<line x1="' + aIn.x.toFixed(1) + '" y1="' + aIn.y.toFixed(1) + '" x2="' + aOut.x.toFixed(1) + '" y2="' + aOut.y.toFixed(1) + '" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" />';
+        }
+        if (stats.median !== null && isFinite(stats.median)) {
+          var mDeg = degFromVal(stats.median);
+          var mIn = polar(mDeg, r - 9), mOut = polar(mDeg, r + 9);
+          markersHtml += '<line x1="' + mIn.x.toFixed(1) + '" y1="' + mIn.y.toFixed(1) + '" x2="' + mOut.x.toFixed(1) + '" y2="' + mOut.y.toFixed(1) + '" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2,1.5" />';
+        }
+
+        // Dicke schwarze Nadel für aktuellen Preis
+        var needleHtml = "";
+        var captionText = modeLabel + (unitLabel ? " (€/" + unitLabel + ")" : "");
+        var isBest = false, isWorst = false;
+        if (currentVal !== null && isFinite(currentVal)) {
+          var eps = 1e-6;
+          var nDeg = degFromVal(currentVal);
+          var tip = polar(nDeg, r - 3);
+          needleHtml =
+            '<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) + '" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round" />' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#0f172a" />';
+          if (currentVal < minV - eps) { isBest = true; captionText = "Neues Tief!"; }
+          else if (currentVal <= minV + eps) { isBest = true; captionText = "Bester Preis"; }
+          else if (currentVal > maxV + eps) { isWorst = true; captionText = "Neues Hoch!"; }
+          else if (currentVal >= maxV - eps) { isWorst = true; captionText = "Höchstpreis"; }
+        } else {
+          needleHtml = '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#94a3b8" />';
+        }
+
+        if (isBest) priceGaugeBoxEl.classList.add("gauge-best");
+        if (isWorst) priceGaugeBoxEl.classList.add("gauge-worst");
+
+        var minTxt = minV.toFixed(2).replace(".", ",");
+        var maxTxt = maxV.toFixed(2).replace(".", ",");
+        var labelsHtml =
+          '<text x="12" y="76" text-anchor="start" font-size="8.5" font-weight="600" fill="#15803d">' + esc(minTxt) + '</text>' +
+          '<text x="128" y="76" text-anchor="end" font-size="8.5" font-weight="600" fill="#b91c1c">' + esc(maxTxt) + '</text>';
+
+        priceGaugeSvgEl.innerHTML = bgArcs + markersHtml + needleHtml + labelsHtml;
+        priceGaugeCaptionEl.textContent = captionText;
+
+        var tipParts = [modeLabel + (unitLabel ? " (€/" + unitLabel + ")" : "")];
+        if (currentVal !== null) tipParts.push("Aktuell: " + currentVal.toFixed(2).replace(".", ",") + " €");
+        tipParts.push("Min: " + minTxt + " €");
+        if (stats.avg !== null) tipParts.push("Ø (Teal): " + stats.avg.toFixed(2).replace(".", ",") + " €");
+        if (stats.median !== null) tipParts.push("Median (Violett): " + stats.median.toFixed(2).replace(".", ",") + " €");
+        tipParts.push("Max: " + maxTxt + " €");
+        tipParts.push("Basis: alle gefilterten Einträge");
+        priceGaugeBoxEl.title = tipParts.join(" · ");
       }
 
       /* --- Vorschlagsliste (EAN-Code / ID, Produktname, Marke) --- */
@@ -2165,7 +2337,7 @@
         var validUnit = (up !== null && f.selectedUnit) ? up : null;
         liveUnitPriceEl.textContent = validUnit !== null ? fmtEurPerUnit(validUnit, f.selectedUnit) : "–";
 
-        var unitPrices = [], singlePrices = [], chartPoints = [], matchedItems = [];
+        var unitPrices = [], unitPricesAll = [], singlePrices = [], chartPoints = [], matchedItems = [];
         for (var i = 0; i < entries.length; i++) {
           var it = entries[i];
           if (!matchesGeneralFilter(it, f) || !matchesCompareBio(it)) continue;
@@ -2173,6 +2345,7 @@
           var itemUnit = normUnit(it.unit);
           var itemUp = calcUnitPrice(it.price, it.packCount, it.amount, itemUnit);
           if (itemUp !== null) {
+            unitPricesAll.push(itemUp);
             var storeKey = (String(it.store || "").trim() || "Ohne Anbieter").toLowerCase();
             if (!hiddenChartStores[storeKey]) unitPrices.push(itemUp);
             var normDate = normalizeDateInput(it.date) || String(it.date || "").trim();
@@ -2184,6 +2357,7 @@
         }
 
         var uStats = calcStatsFromArray(unitPrices);
+        var uStatsAll = calcStatsFromArray(unitPricesAll);
         unitMinEl.textContent = fmtEurPerUnit(uStats.min, f.selectedUnit);
         unitAvgEl.textContent = fmtEurPerUnit(uStats.avg, f.selectedUnit);
         unitMaxEl.textContent = fmtEurPerUnit(uStats.max, f.selectedUnit);
@@ -2192,6 +2366,7 @@
         var draftQtySig = getQuantitySignature(countAmountEl.value, amountEl.value, unitEl.value);
         var mixedQty = hasMixedQuantities(matchedItems, draftQtySig);
 
+        var sStats = calcStatsFromArray(singlePrices);
         groupSinglePriceEl.classList.toggle("disabled-group", mixedQty);
         if (mixedQty) {
           liveSinglePriceEl.textContent = "–";
@@ -2203,13 +2378,21 @@
           singlePriceNoteEl.textContent = "Ausgegraut: Einträge haben unterschiedliche Mengen/Einheiten – bitte Grundpreis vergleichen.";
         } else {
           liveSinglePriceEl.textContent = validSingle !== null ? fmtEur(validSingle) : "–";
-          var sStats = calcStatsFromArray(singlePrices);
           singleMinEl.textContent = fmtEur(sStats.min);
           singleAvgEl.textContent = fmtEur(sStats.avg);
           singleMaxEl.textContent = fmtEur(sStats.max);
           applyPriceHighlight(boxLiveSinglePriceEl, validSingle, sStats);
           singlePriceNoteEl.style.display = "none";
           singlePriceNoteEl.textContent = "";
+        }
+
+        // Preistacho aktualisieren (Variante A: Grundpreis über ALLE gefilterten Einträge; Fallback Einzelpreis)
+        if (uStatsAll.min !== null && (validUnit !== null || mixedQty || !singlePrices.length)) {
+          renderPriceGauge(validUnit, uStatsAll, "Grundpreis", f.selectedUnit || "");
+        } else if (!mixedQty && sStats.min !== null) {
+          renderPriceGauge(validSingle, sStats, "Einzelpreis", "");
+        } else {
+          renderPriceGauge(null, null, "Grundpreis", f.selectedUnit || "");
         }
 
         if (sectionChart.classList.contains("open")) {
