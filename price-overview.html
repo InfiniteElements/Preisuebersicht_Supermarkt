@@ -716,7 +716,9 @@
 
     @media (max-width: 640px) {
       .price-input-and-gauge { flex-direction: column; align-items: stretch; }
-      .price-gauge-box { flex: none; width: 100%; margin-top: 0; }
+      .price-gauge-box { flex: none; width: 100%; margin-top: 0; padding: 10px 12px 12px; }
+      .price-gauge-svg { max-width: 260px; }
+      .price-gauge-caption { font-size: 0.85rem; margin-top: 4px; }
     }
 
     label { display: flex; flex-direction: column; gap: 5px; font-size: 0.87rem; font-weight: 600; }
@@ -831,7 +833,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.14</span>
+        <span class="version-badge">Version 1.15</span>
       </div>
     </header>
 
