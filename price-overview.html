@@ -142,7 +142,22 @@
     }
 
     h2, .chart-title { font-size: 1.14rem; font-weight: 700; line-height: 1.3; margin: 0; }
-    .filter-help-text { margin: -6px 0 12px; font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+    .chart-panel .chart-title { font-size: 0.94rem; color: #0f172a; }
+    .filter-help-text { margin: -6px 0 12px; font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+    .filter-chip-line { display: block; margin-top: 5px; }
+    .filter-chip-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      margin-right: 6px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e3a8a;
+      border: 1px solid #cbd5e1;
+      vertical-align: baseline;
+    }
     .filter-rows-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 
     .filter-info {
@@ -835,7 +850,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.19</span>
+        <span class="version-badge">Version 1.20</span>
       </div>
     </header>
 
@@ -952,8 +967,10 @@
         <h2>Filter-Einstellungen</h2>
       </div>
       <p class="filter-help-text">
-        Steuert, welche Einträge für Preisvergleich, Diagramm und Liste herangezogen werden:<br />
-        &lt;Genaues Produkt&gt; grenzt auf den konkreten Artikel ein (EAN/ID bzw. Produktname und ggf. Marke). &lt;Produkt vergleichen&gt; bezieht alle Einträge zum selben Produkt über Marken und EANs hinweg ein. &lt;Produktart vergleichen&gt; vergleicht alle Artikel derselben Produktkategorie (z. B. alle Toilettenpapiere oder Milchsorten).
+        Steuert, welche Einträge für Preisvergleich, Diagramm und Liste herangezogen werden:
+        <span class="filter-chip-line"><span class="filter-chip-badge">Genaues Produkt</span> grenzt auf den konkreten Artikel ein (EAN/ID bzw. Produktname und ggf. Marke).</span>
+        <span class="filter-chip-line"><span class="filter-chip-badge">Produkt vergleichen</span> bezieht alle Einträge zum selben Produkt über Marken und EANs hinweg ein.</span>
+        <span class="filter-chip-line"><span class="filter-chip-badge">Produktart vergleichen</span> vergleicht alle Artikel derselben Produktkategorie (z. B. alle Toilettenpapiere oder Milchsorten).</span>
       </p>
       <div class="filter-rows-stack">
         <div class="compare-scope-radio-group" role="radiogroup" aria-label="Vergleichsumfang">
