@@ -1540,7 +1540,7 @@
         <h1>Supermarkt Preisübersicht  |  Administration</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 3.00</span>
+          <span class="version-badge">Version 3.01</span>
         </div>
       </header>
 
@@ -2359,9 +2359,9 @@
       var compareScope = "exact";
       var compareBioMode = "";
       var hiddenChartStores = {};
-      var eanSuggestionItems = [], eanActiveSuggestionIdx = -1;
-      var productSuggestionItems = [], productActiveSuggestionIdx = -1;
-      var brandSuggestionItems = [], brandActiveSuggestionIdx = -1;
+      var eanSuggestionItems = [];
+      var productSuggestionItems = [];
+      var brandSuggestionItems = [];
       var pendingImportResolver = null;
       var pendingConflictResolver = null;
 
@@ -2598,7 +2598,6 @@
         }
 
         var needleDeg = 180 - ratio * 180;
-        var needleTip = polarToCart(needleDeg);
         var nx = cx + (r - 12) * Math.cos((needleDeg * Math.PI) / 180);
         var ny = cy - (r - 12) * Math.sin((needleDeg * Math.PI) / 180);
 
@@ -2837,12 +2836,8 @@
       }
 
       function parseCategoriesCsv(text) {
-        var cleanText = String(text || "").replace(/^﻿/, "").replace(/
-/g, "
-").replace(//g, "
-");
-        var lines = cleanText.split("
-").filter(function (l) { return l.trim() !== ""; });
+        var cleanText = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var lines = cleanText.split("\n").filter(function (l) { return l.trim() !== ""; });
         if (!lines.length) return [];
         var sep = (lines[0].split(";").length >= lines[0].split(",").length) ? ";" : ",";
         var lowCols = parseCsvLine(lines[0], sep).map(function (c) { return c.trim().toLowerCase(); });
@@ -3131,7 +3126,7 @@
         updatePriceComparison();
       });
 
-      function renderSidebarSeriesLegend(seriesList, stats, currentPoint, unitLabel) {
+      function renderSidebarSeriesLegend(seriesList, stats, currentPoint) {
         var html = [];
         if (currentPoint) {
           html.push('<div class="chart-legend-section-label">Aktueller Eintrag</div><div class="chart-legend-static-item current-entry-item">' +
@@ -3158,7 +3153,7 @@
         chartHoverInfoEl.textContent = "Punkt berühren oder anklicken, um Details anzuzeigen.";
         var hasPoints = points && points.length > 0;
         if (!hasPoints && !currentPoint) {
-          renderSidebarSeriesLegend([], null, null, selectedUnit);
+          renderSidebarSeriesLegend([], null, null);
           chartContainerEl.innerHTML = '<div class="chart-empty">Keine Grundpreis-Daten mit gültigem Datum für die aktuelle Filterauswahl vorhanden.</div>';
           return;
         }
@@ -3179,7 +3174,7 @@
         var visibleValues = visiblePoints.map(function (p) { return p.unitPrice; });
         var stats = calcStatsFromArray(visibleValues);
         var inferredUnit = selectedUnit || (currentPoint ? currentPoint.unit : "");
-        renderSidebarSeriesLegend(seriesList, stats, currentPoint, inferredUnit);
+        renderSidebarSeriesLegend(seriesList, stats, currentPoint);
 
         if (!visiblePoints.length && !currentPoint) {
           chartContainerEl.innerHTML = '<div class="chart-empty">Alle Anbieter-Kurven sind ausgeblendet.</div>';
@@ -3253,7 +3248,7 @@
 
         var svgEl = chartContainerEl.querySelector("svg");
         if (svgEl) {
-          svgEl.addEventListener("mouseover", function (e) {
+          var showPointInfo = function (e) {
             if (e.target.closest("[data-current-pt]") && currentPoint) {
               chartHoverInfoEl.textContent = "Aktueller Eintrag (" + currentPoint.date + ") · Grundpreis: " + fmtEurPerUnit(currentPoint.unitPrice, currentPoint.unit);
               return;
@@ -3263,7 +3258,9 @@
               var p = visiblePoints[Number(target.getAttribute("data-pt-idx"))];
               if (p) chartHoverInfoEl.textContent = "Datum: " + p.date + " · Grundpreis: " + fmtEurPerUnit(p.unitPrice, p.unit) + (p.store ? (" · Anbieter: " + p.store) : "");
             }
-          });
+          };
+          svgEl.addEventListener("mouseover", showPointInfo);
+          svgEl.addEventListener("click", showPointInfo);
         }
       }
 
@@ -3444,9 +3441,9 @@
         el.innerHTML = list.map(function (v) { return '<option value="' + esc(v) + '"></option>'; }).join("");
       }
 
-      function closeEanSuggestions() { eanSuggestMenu.classList.remove("open"); eanActiveSuggestionIdx = -1; }
-      function closeProductSuggestions() { productSuggestMenu.classList.remove("open"); productActiveSuggestionIdx = -1; }
-      function closeBrandSuggestions() { brandSuggestMenu.classList.remove("open"); brandActiveSuggestionIdx = -1; }
+      function closeEanSuggestions() { eanSuggestMenu.classList.remove("open"); }
+      function closeProductSuggestions() { productSuggestMenu.classList.remove("open"); }
+      function closeBrandSuggestions() { brandSuggestMenu.classList.remove("open"); }
 
       function renderEanSuggestions(q, open) {
         var query = String(q || "").trim().toLowerCase(), map = {};
@@ -3774,12 +3771,8 @@
       });
 
       function parsePriceEntriesFromCsvText(text) {
-        var clean = String(text || "").replace(/^﻿/, "").replace(/
-/g, "
-").replace(//g, "
-");
-        var lines = clean.split("
-").filter(function (l) { return l.trim() !== ""; });
+        var clean = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        var lines = clean.split("\n").filter(function (l) { return l.trim() !== ""; });
         if (lines.length < 2) return { items: [], fallbackDateCount: 0, error: "Keine Datenzeilen." };
         var sep = (lines[0].split(";").length >= lines[0].split(",").length) ? ";" : ",";
         var h = parseCsvLine(lines[0], sep).map(function (x) { return x.trim().toLowerCase(); });
@@ -3870,8 +3863,7 @@
             '"' + String(getEntryImageUrl(it) || "").replace(/"/g, '""') + '"'
           ].join(";");
         });
-        var blob = new Blob(["﻿" + [header.join(";")].concat(rows).join("
-")], { type: "text/csv;charset=utf-8;" });
+        var blob = new Blob(["\uFEFF" + [header.join(";")].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
         var url = URL.createObjectURL(blob), a = document.createElement("a");
         a.href = url; a.download = getDefaultExportName(); a.click(); URL.revokeObjectURL(url);
       });
