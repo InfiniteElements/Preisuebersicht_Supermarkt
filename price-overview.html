@@ -51,6 +51,22 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
 
+    @media (min-width: 821px) {
+      body.has-fixed-header {
+        padding-top: var(--fixed-header-offset, 96px);
+      }
+
+      .top-banner {
+        position: fixed;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(1440px, calc(100% - 32px));
+        z-index: 120;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+      }
+    }
+
     .top-banner h1 {
       font-size: 1.5rem;
       margin: 0;
@@ -141,12 +157,83 @@
       margin-bottom: 14px;
     }
 
-    .card-header.is-collapsed {
-      margin-bottom: 0;
-    }
-
     h2, .chart-title, .card-header .chart-title { font-size: 1.14rem; font-weight: 700; line-height: 1.3; margin: 0; }
     .chart-panel .chart-title { font-size: 0.94rem; color: #0f172a; }
+
+    /* Screenshot-style dropdown toggle button */
+    .section-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    button.toggle-dd-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.toggle-dd-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    button.toggle-dd-btn .dd-caret {
+      font-size: 0.65rem;
+      color: #334155;
+      line-height: 1;
+      transform: translateY(0.5px);
+    }
+
+    .toggle-dd-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      min-width: 170px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      padding: 4px;
+      z-index: 80;
+    }
+
+    .section-dropdown.open .toggle-dd-menu {
+      display: block;
+    }
+
+    .toggle-dd-item {
+      width: 100%;
+      justify-content: flex-start;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 6px;
+      text-align: left;
+    }
+
+    .toggle-dd-item:hover {
+      background: #f1f5f9;
+    }
+
+    .toggle-dd-item[aria-current="true"] {
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+
     .filter-help-footer {
       display: flex;
       justify-content: flex-end;
@@ -191,13 +278,6 @@
       font-weight: 600;
     }
 
-    .compare-controls {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
     .compare-toolbar {
       display: flex;
       justify-content: space-between;
@@ -211,97 +291,10 @@
       border-radius: 8px;
     }
 
-    .view-toggle-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
     .collapsible-details-wrap { display: none; }
     .collapsible-details-wrap.open { display: block; }
     .collapsible-section { display: none; }
     .collapsible-section.open { display: block; }
-
-    /* Screenshot-Stil: kompakte Ein-/Ausblenden-Buttons mit Dropdown-Pfeil */
-    .section-toggle-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    button.section-toggle-btn {
-      padding: 6px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      line-height: 1.25;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      gap: 7px;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    button.section-toggle-btn:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
-    }
-
-    button.section-toggle-btn.active,
-    button.section-toggle-btn[aria-expanded="true"] {
-      background: #ffffff;
-      border-color: #94a3b8;
-      color: #0f172a;
-    }
-
-    .section-toggle-caret {
-      font-size: 0.68rem;
-      line-height: 1;
-      color: #334155;
-      transition: transform 0.15s ease;
-    }
-
-    button.section-toggle-btn[aria-expanded="true"] .section-toggle-caret {
-      transform: rotate(180deg);
-    }
-
-    .section-toggle-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 4px);
-      min-width: 170px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-      padding: 4px;
-      z-index: 40;
-    }
-
-    .section-toggle-menu.open {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .section-toggle-item {
-      width: 100%;
-      justify-content: flex-start;
-      border: none;
-      background: transparent;
-      color: #0f172a;
-      padding: 7px 10px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 500;
-    }
-
-    .section-toggle-item:hover {
-      background: #f1f5f9;
-    }
 
     .compare-bio-switch {
       display: inline-flex;
@@ -416,14 +409,6 @@
 
     .chart-panel.collapsible-section { display: none; }
     .chart-panel.collapsible-section.open { display: grid; }
-
-    .chart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
 
     .chart-title { margin: 0; font-size: 0.94rem; font-weight: 700; color: #0f172a; }
 
@@ -944,10 +929,8 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { background: #f9fafb; font-weight: 600; white-space: nowrap; font-size: 0.8rem; }
-    .col-hidden { display: none !important; }
     .empty { color: var(--muted); text-align: center; padding: 18px; }
     .list-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-    .list-header.is-collapsed { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -956,7 +939,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.25</span>
+        <span class="version-badge">Version 1.27</span>
       </div>
     </header>
 
@@ -1112,15 +1095,16 @@
     </div>
 
     <div class="card" id="card-price-comparison">
-      <div class="card-header is-collapsed">
+      <div class="card-header">
         <h2>Preisvergleich</h2>
-        <div class="section-toggle-wrap" data-section-toggle="compare">
-          <button type="button" id="btn-toggle-compare" class="section-toggle-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="section-compare-body">
-            <span class="section-toggle-label">Einblenden</span>
-            <span class="section-toggle-caret" aria-hidden="true">▾</span>
+        <div class="section-dropdown" id="dd-compare">
+          <button type="button" class="toggle-dd-btn" id="btn-toggle-compare" aria-expanded="false" aria-haspopup="menu" aria-controls="section-compare-body">
+            <span class="dd-label">Einblenden</span>
+            <span class="dd-caret" aria-hidden="true">▾</span>
           </button>
-          <div class="section-toggle-menu" role="menu">
-            <button type="button" class="section-toggle-item" role="menuitem" data-section-action="toggle">Einblenden</button>
+          <div class="toggle-dd-menu" role="menu">
+            <button type="button" class="toggle-dd-item" data-dd-action="show" data-dd-target="compare">Einblenden</button>
+            <button type="button" class="toggle-dd-item" data-dd-action="hide" data-dd-target="compare">Ausblenden</button>
           </div>
         </div>
       </div>
@@ -1182,15 +1166,16 @@
     </div>
 
     <div class="card" id="card-chart">
-      <div class="card-header is-collapsed">
+      <div class="card-header">
         <h2 class="chart-title">Preisverlauf</h2>
-        <div class="section-toggle-wrap" data-section-toggle="chart">
-          <button type="button" id="btn-toggle-chart" class="section-toggle-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="section-chart">
-            <span class="section-toggle-label">Einblenden</span>
-            <span class="section-toggle-caret" aria-hidden="true">▾</span>
+        <div class="section-dropdown" id="dd-chart">
+          <button type="button" class="toggle-dd-btn" id="btn-toggle-chart" aria-expanded="false" aria-haspopup="menu" aria-controls="section-chart">
+            <span class="dd-label">Einblenden</span>
+            <span class="dd-caret" aria-hidden="true">▾</span>
           </button>
-          <div class="section-toggle-menu" role="menu">
-            <button type="button" class="section-toggle-item" role="menuitem" data-section-action="toggle">Einblenden</button>
+          <div class="toggle-dd-menu" role="menu">
+            <button type="button" class="toggle-dd-item" data-dd-action="show" data-dd-target="chart">Einblenden</button>
+            <button type="button" class="toggle-dd-item" data-dd-action="hide" data-dd-target="chart">Ausblenden</button>
           </div>
         </div>
       </div>
@@ -1207,19 +1192,20 @@
     </div>
 
     <div class="card" id="card-list">
-      <div class="list-header is-collapsed">
+      <div class="list-header">
         <div>
           <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
           <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-          <div class="section-toggle-wrap" data-section-toggle="list">
-            <button type="button" id="btn-toggle-list" class="section-toggle-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="section-list">
-              <span class="section-toggle-label">Einblenden</span>
-              <span class="section-toggle-caret" aria-hidden="true">▾</span>
+          <div class="section-dropdown" id="dd-list">
+            <button type="button" class="toggle-dd-btn" id="btn-toggle-list" aria-expanded="false" aria-haspopup="menu" aria-controls="section-list">
+              <span class="dd-label">Einblenden</span>
+              <span class="dd-caret" aria-hidden="true">▾</span>
             </button>
-            <div class="section-toggle-menu" role="menu">
-              <button type="button" class="section-toggle-item" role="menuitem" data-section-action="toggle">Einblenden</button>
+            <div class="toggle-dd-menu" role="menu">
+              <button type="button" class="toggle-dd-item" data-dd-action="show" data-dd-target="list">Einblenden</button>
+              <button type="button" class="toggle-dd-item" data-dd-action="hide" data-dd-target="list">Ausblenden</button>
             </div>
           </div>
           <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
@@ -1229,31 +1215,30 @@
       </div>
 
       <div class="collapsible-section" id="section-list">
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>EAN/ID</th>
-              <th>BIO</th>
-              <th>Produkt</th>
-              <th>Marke</th>
-              <th>Produktart</th>
-              <th>Anbieter</th>
-              <th>Anzahl</th>
-              <th>Menge</th>
-              <th>Einheit</th>
-              <th>Datum</th>
-              <th>Preis</th>
-              <th>Grundpreis</th>
-              <th>Aktion</th>
-            </tr>
-          </thead>
-          <tbody id="entries-body">
-            <tr><td colspan="13" class="empty">Noch keine Einträge vorhanden.</td></tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EAN/ID</th>
+                <th>BIO</th>
+                <th>Produkt</th>
+                <th>Marke</th>
+                <th>Produktart</th>
+                <th>Anbieter</th>
+                <th>Anzahl</th>
+                <th>Menge</th>
+                <th>Einheit</th>
+                <th>Datum</th>
+                <th>Preis</th>
+                <th>Grundpreis</th>
+                <th>Aktion</th>
+              </tr>
+            </thead>
+            <tbody id="entries-body">
+              <tr><td colspan="13" class="empty">Noch keine Einträge vorhanden.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -1395,12 +1380,27 @@
       var filterHelpTextEl = document.getElementById("filter-help-text");
       var btnToggleExtraFields = document.getElementById("btn-toggle-extra-fields");
       var extraEntryFields = document.getElementById("extra-entry-fields");
-      var btnToggleCompare = document.getElementById("btn-toggle-compare");
-      var sectionCompareBody = document.getElementById("section-compare-body");
-      var btnToggleChart = document.getElementById("btn-toggle-chart");
-      var sectionChart = document.getElementById("section-chart");
-      var btnToggleList = document.getElementById("btn-toggle-list");
-      var sectionList = document.getElementById("section-list");
+
+      var sectionConfigs = {
+        compare: {
+          dd: document.getElementById("dd-compare"),
+          btn: document.getElementById("btn-toggle-compare"),
+          section: document.getElementById("section-compare-body"),
+          onOpen: function () { updatePriceComparison(); }
+        },
+        chart: {
+          dd: document.getElementById("dd-chart"),
+          btn: document.getElementById("btn-toggle-chart"),
+          section: document.getElementById("section-chart"),
+          onOpen: function () { updatePriceComparison(); }
+        },
+        list: {
+          dd: document.getElementById("dd-list"),
+          btn: document.getElementById("btn-toggle-list"),
+          section: document.getElementById("section-list"),
+          onOpen: function () { renderTableOnly(); }
+        }
+      };
 
       var activeFilterInfoEl = document.getElementById("active-filter-info");
       var boxLiveUnitPriceEl = document.getElementById("box-live-unit-price");
@@ -1434,12 +1434,62 @@
       var filterDebounceTimer = null;
       var FILTER_DEBOUNCE_MS = 140;
 
+      function closeAllSectionDropdowns(exceptKey) {
+        Object.keys(sectionConfigs).forEach(function (k) {
+          if (k !== exceptKey && sectionConfigs[k].dd) {
+            sectionConfigs[k].dd.classList.remove("open");
+          }
+        });
+      }
+
+      function setSectionOpen(key, isOpen) {
+        var cfg = sectionConfigs[key];
+        if (!cfg || !cfg.section || !cfg.btn) return;
+        cfg.section.classList.toggle("open", isOpen);
+        cfg.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        var lblEl = cfg.btn.querySelector(".dd-label");
+        if (lblEl) lblEl.textContent = isOpen ? "Ausblenden" : "Einblenden";
+        if (cfg.dd) {
+          var showItem = cfg.dd.querySelector('[data-dd-action="show"]');
+          var hideItem = cfg.dd.querySelector('[data-dd-action="hide"]');
+          if (showItem) showItem.setAttribute("aria-current", isOpen ? "false" : "true");
+          if (hideItem) hideItem.setAttribute("aria-current", isOpen ? "true" : "false");
+        }
+        if (isOpen && typeof cfg.onOpen === "function") cfg.onOpen();
+      }
+
+      Object.keys(sectionConfigs).forEach(function (key) {
+        var cfg = sectionConfigs[key];
+        if (!cfg.btn || !cfg.dd) return;
+        setSectionOpen(key, false);
+        cfg.btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var wasOpen = cfg.dd.classList.contains("open");
+          closeAllSectionDropdowns(key);
+          cfg.dd.classList.toggle("open", !wasOpen);
+        });
+        cfg.dd.addEventListener("click", function (e) {
+          var item = e.target.closest("[data-dd-action]");
+          if (!item) return;
+          var action = item.getAttribute("data-dd-action");
+          setSectionOpen(key, action === "show");
+          cfg.dd.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".section-dropdown")) closeAllSectionDropdowns("");
+        if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
+        if (!productFieldWrap.contains(e.target)) closeProductSuggestions();
+        if (!brandFieldWrap.contains(e.target)) closeBrandSuggestions();
+      });
+
       function scheduleFilterUpdate() {
         if (filterDebounceTimer) clearTimeout(filterDebounceTimer);
         filterDebounceTimer = setTimeout(function () {
           filterDebounceTimer = null;
           updatePriceComparison();
-          if (sectionList.classList.contains("open")) renderTableOnly();
+          if (sectionConfigs.list.section.classList.contains("open")) renderTableOnly();
         }, FILTER_DEBOUNCE_MS);
       }
 
@@ -1449,7 +1499,7 @@
           filterDebounceTimer = null;
         }
         updatePriceComparison();
-        if (sectionList.classList.contains("open")) renderTableOnly();
+        if (sectionConfigs.list.section.classList.contains("open")) renderTableOnly();
       }
 
       function showStatus(type, msg) {
@@ -1622,15 +1672,11 @@
         else if (currentVal > stats.avg + eps) boxEl.classList.add("price-expensive");
       }
 
-      /* --- Preistachometer (Variante A: nutzt immer ALLE gefilterten Einträge unabhängig von hiddenChartStores) --- */
       function renderPriceGauge(currentVal, stats, modeLabel, unitLabel) {
         var cx = 70, cy = 62, r = 46;
         function polar(angleDeg, radius) {
           var rad = (angleDeg * Math.PI) / 180;
-          return {
-            x: cx - radius * Math.cos(rad),
-            y: cy - radius * Math.sin(rad)
-          };
+          return { x: cx - radius * Math.cos(rad), y: cy - radius * Math.sin(rad) };
         }
         function arcPath(startDeg, endDeg, radius) {
           var s = polar(startDeg, radius), e = polar(endDeg, radius);
@@ -1654,8 +1700,7 @@
         var span = maxV - minV;
         var degFromVal = function (val) {
           if (span <= 1e-9) return 90;
-          var ratio = (val - minV) / span;
-          return Math.max(0, Math.min(180, ratio * 180));
+          return Math.max(0, Math.min(180, ((val - minV) / span) * 180));
         };
 
         var bgArcs =
@@ -1704,18 +1749,8 @@
 
         priceGaugeSvgEl.innerHTML = bgArcs + markersHtml + needleHtml + labelsHtml;
         priceGaugeCaptionEl.textContent = captionText;
-
-        var tipParts = [modeLabel + (unitLabel ? " (€/" + unitLabel + ")" : "")];
-        if (currentVal !== null) tipParts.push("Aktuell: " + currentVal.toFixed(2).replace(".", ",") + " €");
-        tipParts.push("Min: " + minTxt + " €");
-        if (stats.avg !== null) tipParts.push("Ø (Teal): " + stats.avg.toFixed(2).replace(".", ",") + " €");
-        if (stats.median !== null) tipParts.push("Median (Violett): " + stats.median.toFixed(2).replace(".", ",") + " €");
-        tipParts.push("Max: " + maxTxt + " €");
-        tipParts.push("Basis: alle gefilterten Einträge");
-        priceGaugeBoxEl.title = tipParts.join(" · ");
       }
 
-      /* --- Vorschlagsliste (EAN-Code / ID, Produktname, Marke) --- */
       function getAllKnownEanCandidates() {
         var map = {};
         function ensureRecord(code) {
@@ -1781,16 +1816,9 @@
       }
 
       function clearProductFieldsKeepCat() {
-        eanEl.value = "";
-        productEl.value = "";
-        brandEl.value = "";
-        priceEl.value = "";
-        countAmountEl.value = "1";
-        amountEl.value = "";
-        unitEl.value = "";
-        closeEanSuggestions();
-        closeProductSuggestions();
-        closeBrandSuggestions();
+        eanEl.value = ""; productEl.value = ""; brandEl.value = ""; priceEl.value = "";
+        countAmountEl.value = "1"; amountEl.value = ""; unitEl.value = "";
+        closeEanSuggestions(); closeProductSuggestions(); closeBrandSuggestions();
         syncEntryImagePreview("");
         linkOff.href = "https://world.openfoodfacts.org/";
       }
@@ -1808,12 +1836,7 @@
             "Der ausgewählte EAN-Code / die ID passt nicht zur gewählten Produktart (\"" + currentCat + "\").\n\n" +
             "Möchten Sie zur Produktart \"" + targetCat + "\" wechseln? Die bisherigen Einträge werden dabei entsprechend aktualisiert/geleert."
           );
-          if (!ok) {
-            eanEl.value = "";
-            linkOff.href = "https://world.openfoodfacts.org/";
-            flushFilterUpdateNow();
-            return;
-          }
+          if (!ok) { eanEl.value = ""; linkOff.href = "https://world.openfoodfacts.org/"; flushFilterUpdateNow(); return; }
           clearProductFieldsKeepCat();
           eanEl.value = clean;
           linkOff.href = isNumericEan ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(clean) : "https://world.openfoodfacts.org/";
@@ -1823,10 +1846,7 @@
         if (c.packCount !== undefined && c.packCount !== null) countAmountEl.value = String(Number(parsePackCount(c.packCount))).replace(".", ",");
         if (!amountEl.value && c.amount !== null && c.amount !== undefined) amountEl.value = String(c.amount).replace(".", ",");
         if (!unitEl.value && c.unit) unitEl.value = normUnit(c.unit);
-        if (targetCat) {
-          catDetailEl.value = targetCat;
-          lastCatDetailValue = targetCat;
-        }
+        if (targetCat) { catDetailEl.value = targetCat; lastCatDetailValue = targetCat; }
         syncEntryImagePreview(c.imageUrl || "");
       }
 
@@ -1846,25 +1866,8 @@
       });
 
       eanEl.addEventListener("focus", function () { renderEanSuggestions(eanEl.value, true); });
-      eanEl.addEventListener("input", function () {
-        renderEanSuggestions(eanEl.value, true);
-        applyCatalogForCode(eanEl.value);
-        scheduleFilterUpdate();
-      });
-      eanEl.addEventListener("blur", function () {
-        setTimeout(function () { if (!eanFieldWrap.contains(document.activeElement)) closeEanSuggestions(); }, 120);
-      });
-      eanEl.addEventListener("keydown", function (e) {
-        if (!eanSuggestMenu.classList.contains("open") || !eanSuggestionItems.length) return;
-        var items = eanSuggestMenu.querySelectorAll(".ean-suggest-item");
-        if (!items.length) return;
-        if (e.key === "ArrowDown") { e.preventDefault(); eanActiveSuggestionIdx = (eanActiveSuggestionIdx + 1) % items.length; }
-        else if (e.key === "ArrowUp") { e.preventDefault(); eanActiveSuggestionIdx = (eanActiveSuggestionIdx - 1 + items.length) % items.length; }
-        else if (e.key === "Enter" && eanActiveSuggestionIdx >= 0) { e.preventDefault(); selectEanSuggestion(eanSuggestionItems[eanActiveSuggestionIdx].ean); return; }
-        else return;
-        for (var i = 0; i < items.length; i++) items[i].classList.toggle("active", i === eanActiveSuggestionIdx);
-        if (items[eanActiveSuggestionIdx]) items[eanActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
-      });
+      eanEl.addEventListener("input", function () { renderEanSuggestions(eanEl.value, true); applyCatalogForCode(eanEl.value); scheduleFilterUpdate(); });
+      eanEl.addEventListener("blur", function () { setTimeout(function () { if (!eanFieldWrap.contains(document.activeElement)) closeEanSuggestions(); }, 120); });
 
       function getAllKnownProductCandidates() {
         var map = {};
@@ -1989,52 +1992,10 @@
       });
 
       productEl.addEventListener("focus", function () { renderProductSuggestions(productEl.value, true); });
-      productEl.addEventListener("blur", function () {
-        setTimeout(function () { if (!productFieldWrap.contains(document.activeElement)) closeProductSuggestions(); }, 120);
-      });
-      productEl.addEventListener("keydown", function (e) {
-        if (!productSuggestMenu.classList.contains("open") || !productSuggestionItems.length) return;
-        var items = productSuggestMenu.querySelectorAll(".ean-suggest-item");
-        if (!items.length) return;
-        if (e.key === "ArrowDown") { e.preventDefault(); productActiveSuggestionIdx = (productActiveSuggestionIdx + 1) % items.length; }
-        else if (e.key === "ArrowUp") { e.preventDefault(); productActiveSuggestionIdx = (productActiveSuggestionIdx - 1 + items.length) % items.length; }
-        else if (e.key === "Enter" && productActiveSuggestionIdx >= 0) { e.preventDefault(); selectProductSuggestion(productSuggestionItems[productActiveSuggestionIdx].productName); return; }
-        else if (e.key === "Escape") { closeProductSuggestions(); return; }
-        else return;
-        for (var i = 0; i < items.length; i++) items[i].classList.toggle("active", i === productActiveSuggestionIdx);
-        if (items[productActiveSuggestionIdx]) items[productActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
-      });
-
+      productEl.addEventListener("blur", function () { setTimeout(function () { if (!productFieldWrap.contains(document.activeElement)) closeProductSuggestions(); }, 120); });
       brandEl.addEventListener("focus", function () { renderBrandSuggestions(brandEl.value, true); });
       brandEl.addEventListener("input", function () { renderBrandSuggestions(brandEl.value, true); });
-      brandEl.addEventListener("blur", function () {
-        setTimeout(function () { if (!brandFieldWrap.contains(document.activeElement)) closeBrandSuggestions(); }, 120);
-      });
-      brandEl.addEventListener("keydown", function (e) {
-        if (!brandSuggestMenu.classList.contains("open") || !brandSuggestionItems.length) return;
-        var items = brandSuggestMenu.querySelectorAll(".ean-suggest-item");
-        if (!items.length) return;
-        if (e.key === "ArrowDown") { e.preventDefault(); brandActiveSuggestionIdx = (brandActiveSuggestionIdx + 1) % items.length; }
-        else if (e.key === "ArrowUp") { e.preventDefault(); brandActiveSuggestionIdx = (brandActiveSuggestionIdx - 1 + items.length) % items.length; }
-        else if (e.key === "Enter" && brandActiveSuggestionIdx >= 0) { e.preventDefault(); selectBrandSuggestion(brandSuggestionItems[brandActiveSuggestionIdx]); return; }
-        else if (e.key === "Escape") { closeBrandSuggestions(); return; }
-        else return;
-        for (var i = 0; i < items.length; i++) items[i].classList.toggle("active", i === brandActiveSuggestionIdx);
-        if (items[brandActiveSuggestionIdx]) items[brandActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
-      });
-
-      function closeAllSectionMenus() {
-        document.querySelectorAll(".section-toggle-menu.open").forEach(function (m) {
-          m.classList.remove("open");
-        });
-      }
-
-      document.addEventListener("click", function (e) {
-        if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
-        if (!productFieldWrap.contains(e.target)) closeProductSuggestions();
-        if (!brandFieldWrap.contains(e.target)) closeBrandSuggestions();
-        if (!e.target.closest(".section-toggle-wrap")) closeAllSectionMenus();
-      });
+      brandEl.addEventListener("blur", function () { setTimeout(function () { if (!brandFieldWrap.contains(document.activeElement)) closeBrandSuggestions(); }, 120); });
 
       function refreshSuggestions() {
         if (document.activeElement === eanEl) renderEanSuggestions(eanEl.value, true);
@@ -2075,11 +2036,7 @@
             "Das ausgewählte Produkt \"" + rawName + "\" passt nicht zur gewählten Produktart (\"" + currentCat + "\").\n\n" +
             "Möchten Sie zur Produktart \"" + targetCat + "\" wechseln? Die bisherigen Einträge werden dabei entsprechend aktualisiert/geleert."
           );
-          if (!ok) {
-            productEl.value = "";
-            flushFilterUpdateNow();
-            return;
-          }
+          if (!ok) { productEl.value = ""; flushFilterUpdateNow(); return; }
           clearProductFieldsKeepCat();
           productEl.value = rawName;
           catDetailEl.value = targetCat;
@@ -2090,10 +2047,7 @@
         if (matchEntry.packCount !== undefined && matchEntry.packCount !== null) countAmountEl.value = String(Number(parsePackCount(matchEntry.packCount))).replace(".", ",");
         if (!amountEl.value && matchEntry.amount !== null && matchEntry.amount !== undefined) amountEl.value = String(matchEntry.amount).replace(".", ",");
         if (!unitEl.value && matchEntry.unit) unitEl.value = normUnit(matchEntry.unit);
-        if (!catDetailEl.value && targetCat) {
-          catDetailEl.value = targetCat;
-          lastCatDetailValue = targetCat;
-        }
+        if (!catDetailEl.value && targetCat) { catDetailEl.value = targetCat; lastCatDetailValue = targetCat; }
         syncEntryImagePreview(getEntryImageUrl(matchEntry));
       }
 
@@ -2111,80 +2065,6 @@
         btnToggleExtraFields.setAttribute("aria-expanded", isOpen ? "true" : "false");
         btnToggleExtraFields.classList.toggle("active", isOpen);
         btnToggleExtraFields.textContent = isOpen ? "Reduzierte Ansicht" : "Erweiterte Ansicht";
-      });
-
-      var sectionConfigs = {
-        compare: {
-          btn: btnToggleCompare,
-          section: sectionCompareBody,
-          onOpen: function () { updatePriceComparison(); }
-        },
-        chart: {
-          btn: btnToggleChart,
-          section: sectionChart,
-          onOpen: function () { updatePriceComparison(); }
-        },
-        list: {
-          btn: btnToggleList,
-          section: sectionList,
-          onOpen: function () { renderTableOnly(); }
-        }
-      };
-
-      function syncSectionToggleUi(key, isOpen) {
-        var cfg = sectionConfigs[key];
-        if (!cfg) return;
-        cfg.section.classList.toggle("open", isOpen);
-        cfg.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        cfg.btn.classList.toggle("active", isOpen);
-        var labelEl = cfg.btn.querySelector(".section-toggle-label");
-        var nextText = isOpen ? "Ausblenden" : "Einblenden";
-        if (labelEl) labelEl.textContent = nextText;
-        var wrap = cfg.btn.closest(".section-toggle-wrap");
-        if (wrap) {
-          var menuItem = wrap.querySelector(".section-toggle-item");
-          if (menuItem) menuItem.textContent = nextText;
-        }
-        var header = cfg.btn.closest(".card-header, .list-header");
-        if (header) header.classList.toggle("is-collapsed", !isOpen);
-      }
-
-      function toggleSection(key) {
-        var cfg = sectionConfigs[key];
-        if (!cfg) return;
-        var isOpen = !cfg.section.classList.contains("open");
-        syncSectionToggleUi(key, isOpen);
-        if (isOpen && cfg.onOpen) cfg.onOpen();
-      }
-
-      document.querySelectorAll(".section-toggle-wrap[data-section-toggle]").forEach(function (wrap) {
-        var key = wrap.getAttribute("data-section-toggle");
-        var mainBtn = wrap.querySelector(".section-toggle-btn");
-        var menu = wrap.querySelector(".section-toggle-menu");
-        var menuItem = wrap.querySelector(".section-toggle-item");
-
-        if (mainBtn) {
-          mainBtn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            var caret = e.target.closest(".section-toggle-caret");
-            if (caret && menu) {
-              var wasOpen = menu.classList.contains("open");
-              closeAllSectionMenus();
-              menu.classList.toggle("open", !wasOpen);
-              return;
-            }
-            closeAllSectionMenus();
-            toggleSection(key);
-          });
-        }
-
-        if (menuItem) {
-          menuItem.addEventListener("click", function (e) {
-            e.stopPropagation();
-            closeAllSectionMenus();
-            toggleSection(key);
-          });
-        }
       });
 
       function applyVatMarkup(vatPercent) {
@@ -2310,7 +2190,6 @@
           if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
         } else if (scope === "product") {
           if (f.brandFilter && String(item.brand || "").trim().toLowerCase() !== f.brandFilter) return false;
-        } else if (scope === "category") {
         }
         if (f.selectedUnit && normUnit(item.unit) !== f.selectedUnit) return false;
         if (f.catDetailFilter && String(item.catDetail || "").trim().toLowerCase() !== f.catDetailFilter) return false;
@@ -2324,12 +2203,9 @@
       }
 
       function getQuantitySignature(packCount, amount, unit) {
-        var c = parsePackCount(packCount);
-        var a = parseNum(amount);
-        var u = normUnit(unit);
+        var c = parsePackCount(packCount), a = parseNum(amount), u = normUnit(unit);
         if (a === null || a <= 0 || !u) return "";
-        var total = Math.round(c * a * 1000000) / 1000000;
-        return total + "|" + u;
+        return (Math.round(c * a * 1000000) / 1000000) + "|" + u;
       }
 
       function hasMixedQuantities(matchedItems, draftQtySig) {
@@ -2346,8 +2222,7 @@
         var unitClean = normUnit(selectedUnit || unitEl.value);
         var up = calcUnitPrice(priceEl.value, countAmountEl.value, amountEl.value, unitClean);
         if (up === null || !unitClean) return null;
-        var normDate = getToday();
-        var ts = parseDateToTs(normDate);
+        var normDate = getToday(), ts = parseDateToTs(normDate);
         if (ts === null) return null;
         return { date: normDate, ts: ts, unitPrice: up, unit: unitClean, store: "Aktueller Eintrag", productName: productEl.value.trim() || "" };
       }
@@ -2461,15 +2336,11 @@
         var margin = { top: 20, right: 24, bottom: 38, left: 82 };
         var plotW = svgW - margin.left - margin.right;
         var plotH = svgH - margin.top - margin.bottom;
-        var dCount = uniqueDates.length;
-        var minTs = dCount ? uniqueDates[0].ts : 0;
-        var maxTs = dCount ? uniqueDates[dCount - 1].ts : 0;
-        var tsSpan = maxTs - minTs;
+        var dCount = uniqueDates.length, minTs = dCount ? uniqueDates[0].ts : 0, maxTs = dCount ? uniqueDates[dCount - 1].ts : 0, tsSpan = maxTs - minTs;
 
         function xAtTs(ts) {
           if (dCount <= 1 || tsSpan <= 0) return margin.left + plotW / 2;
-          var ratio = (ts - minTs) / tsSpan;
-          return margin.left + Math.max(0, Math.min(1, ratio)) * plotW;
+          return margin.left + Math.max(0, Math.min(1, (ts - minTs) / tsSpan)) * plotW;
         }
         function yAt(priceVal) { return margin.top + (1 - (priceVal - yMinDomain) / (yMaxDomain - yMinDomain)) * plotH; }
 
@@ -2481,68 +2352,32 @@
 
         var gridHtml = "";
         for (var g = 0; g <= 4; g++) {
-          var frac = g / 4;
-          var tickVal = yMinDomain + frac * (yMaxDomain - yMinDomain);
-          var gy = margin.top + (1 - frac) * plotH;
+          var frac = g / 4, tickVal = yMinDomain + frac * (yMaxDomain - yMinDomain), gy = margin.top + (1 - frac) * plotH;
           gridHtml += '<line x1="' + margin.left + '" y1="' + gy.toFixed(1) + '" x2="' + (margin.left + plotW) + '" y2="' + gy.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" />';
           gridHtml += '<text x="' + (margin.left - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#475569">' + esc(tickVal.toFixed(2).replace(".", ",")) + '</text>';
         }
 
         var yAxisTitleHtml = '<text x="14" y="' + (margin.top + plotH / 2).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 14 ' + (margin.top + plotH / 2).toFixed(1) + ')">' + esc(yAxisUnitLabel) + '</text>';
 
-        var xTicksHtml = "";
-        var candidateTicks = [];
-        if (dCount === 1 || tsSpan <= 0) {
-          candidateTicks.push({ ts: minTs, date: uniqueDates[0].date });
-        } else {
-          var seenTs = {};
-          var xTickCount = Math.min(dCount, 7);
+        var xTicksHtml = "", candidateTicks = [];
+        if (dCount === 1 || tsSpan <= 0) candidateTicks.push({ ts: minTs, date: uniqueDates[0].date });
+        else {
+          var seenTs = {}, xTickCount = Math.min(dCount, 7);
           for (var t = 0; t < xTickCount; t++) {
-            var targetTs = minTs + (t / (xTickCount - 1)) * tsSpan;
-            var best = uniqueDates[0];
-            var bestDiff = Math.abs(best.ts - targetTs);
-            for (var u = 1; u < uniqueDates.length; u++) {
-              var diff = Math.abs(uniqueDates[u].ts - targetTs);
-              if (diff < bestDiff) {
-                best = uniqueDates[u];
-                bestDiff = diff;
-              }
-            }
-            if (!seenTs[best.ts]) {
-              seenTs[best.ts] = true;
-              candidateTicks.push(best);
-            }
+            var targetTs = minTs + (t / (xTickCount - 1)) * tsSpan, best = uniqueDates[0], bestDiff = Math.abs(best.ts - targetTs);
+            for (var u = 1; u < uniqueDates.length; u++) { var diff = Math.abs(uniqueDates[u].ts - targetTs); if (diff < bestDiff) { best = uniqueDates[u]; bestDiff = diff; } }
+            if (!seenTs[best.ts]) { seenTs[best.ts] = true; candidateTicks.push(best); }
           }
           candidateTicks.sort(function (a, b) { return a.ts - b.ts; });
         }
 
-        var minLabelGapPx = 66;
         var acceptedTicks = [];
         for (var k = 0; k < candidateTicks.length; k++) {
-          var cand = candidateTicks[k];
-          var cxTick = xAtTs(cand.ts);
-          if (!acceptedTicks.length) {
-            acceptedTicks.push({ ts: cand.ts, date: cand.date, x: cxTick });
-            continue;
-          }
-          var prevTick = acceptedTicks[acceptedTicks.length - 1];
-          if ((cxTick - prevTick.x) >= minLabelGapPx) {
-            acceptedTicks.push({ ts: cand.ts, date: cand.date, x: cxTick });
-          }
+          var cand = candidateTicks[k], cxTick = xAtTs(cand.ts);
+          if (!acceptedTicks.length || (cxTick - acceptedTicks[acceptedTicks.length - 1].x) >= 66) acceptedTicks.push({ ts: cand.ts, date: cand.date, x: cxTick });
         }
-        if (candidateTicks.length > 1 && acceptedTicks.length >= 2) {
-          var lastCand = candidateTicks[candidateTicks.length - 1];
-          var lastCandX = xAtTs(lastCand.ts);
-          var lastAcc = acceptedTicks[acceptedTicks.length - 1];
-          if (lastAcc.ts !== lastCand.ts && (lastCandX - lastAcc.x) < minLabelGapPx) {
-            acceptedTicks[acceptedTicks.length - 1] = { ts: lastCand.ts, date: lastCand.date, x: lastCandX };
-          }
-        }
-
         for (var aIdx = 0; aIdx < acceptedTicks.length; aIdx++) {
-          var te = acceptedTicks[aIdx];
-          var tx = te.x;
-          var anchor = "middle";
+          var te = acceptedTicks[aIdx], tx = te.x, anchor = "middle";
           if (acceptedTicks.length > 1) {
             if (aIdx === 0 && tx <= margin.left + 26) anchor = "start";
             else if (aIdx === acceptedTicks.length - 1 && tx >= margin.left + plotW - 26) anchor = "end";
@@ -2626,15 +2461,13 @@
           if (f.brandFilter) parts.push("Marke: " + f.brandRaw);
         } else if (f.scope === "product") {
           if (f.brandFilter) parts.push("Marke: " + f.brandRaw);
-        } else if (f.scope === "category") {
         }
 
         if (f.catDetailFilter) parts.push("Produktart: " + f.catDetailRaw);
         if (f.selectedUnit) parts.push("Einheit: " + f.selectedUnit);
         parts.push("Bio: " + (compareBioMode === "bio" ? "Bio" : (compareBioMode === "nonbio" ? "Kein Bio" : "Alle")));
 
-        var filterSummary = "Filter: " + parts.join(" · ");
-        activeFilterInfoEl.textContent = filterSummary;
+        activeFilterInfoEl.textContent = "Filter: " + parts.join(" · ");
         tableFilterInfoEl.textContent = "Anzeige: " + parts.join(" · ");
 
         var hasActiveFilter = Boolean(
@@ -2683,40 +2516,29 @@
         var sStats = calcStatsFromArray(singlePrices);
         groupSinglePriceEl.classList.toggle("disabled-group", mixedQty);
         if (mixedQty) {
-          liveSinglePriceEl.textContent = "–";
-          singleMinEl.textContent = "–";
-          singleAvgEl.textContent = "–";
-          singleMaxEl.textContent = "–";
+          liveSinglePriceEl.textContent = "–"; singleMinEl.textContent = "–"; singleAvgEl.textContent = "–"; singleMaxEl.textContent = "–";
           boxLiveSinglePriceEl.classList.remove("price-cheap", "price-best", "price-expensive", "price-worst");
           singlePriceNoteEl.style.display = "block";
           singlePriceNoteEl.textContent = "Ausgegraut: Einträge haben unterschiedliche Mengen/Einheiten – bitte Grundpreis vergleichen.";
         } else {
           liveSinglePriceEl.textContent = validSingle !== null ? fmtEur(validSingle) : "–";
-          singleMinEl.textContent = fmtEur(sStats.min);
-          singleAvgEl.textContent = fmtEur(sStats.avg);
-          singleMaxEl.textContent = fmtEur(sStats.max);
+          singleMinEl.textContent = fmtEur(sStats.min); singleAvgEl.textContent = fmtEur(sStats.avg); singleMaxEl.textContent = fmtEur(sStats.max);
           applyPriceHighlight(boxLiveSinglePriceEl, validSingle, sStats);
-          singlePriceNoteEl.style.display = "none";
-          singlePriceNoteEl.textContent = "";
+          singlePriceNoteEl.style.display = "none"; singlePriceNoteEl.textContent = "";
         }
 
-        if (uStatsAll.min !== null && (validUnit !== null || mixedQty || !singlePrices.length)) {
-          renderPriceGauge(validUnit, uStatsAll, "Grundpreis", f.selectedUnit || "");
-        } else if (!mixedQty && sStats.min !== null) {
-          renderPriceGauge(validSingle, sStats, "Einzelpreis", "");
-        } else {
-          renderPriceGauge(null, null, "Grundpreis", f.selectedUnit || "");
-        }
+        if (uStatsAll.min !== null && (validUnit !== null || mixedQty || !singlePrices.length)) renderPriceGauge(validUnit, uStatsAll, "Grundpreis", f.selectedUnit || "");
+        else if (!mixedQty && sStats.min !== null) renderPriceGauge(validSingle, sStats, "Einzelpreis", "");
+        else renderPriceGauge(null, null, "Grundpreis", f.selectedUnit || "");
 
-        if (sectionChart.classList.contains("open")) {
+        if (sectionConfigs.chart.section.classList.contains("open")) {
           renderUnitPriceChart(chartPoints, f.selectedUnit, getCurrentDraftChartPoint(f.selectedUnit));
         }
       }
 
       function renderTableOnly() {
         totalCountEl.textContent = entries.length;
-        var f = getCurrentGeneralFilters();
-        var filtered = [];
+        var f = getCurrentGeneralFilters(), filtered = [];
         for (var i = 0; i < entries.length; i++) {
           if (matchesGeneralFilter(entries[i], f) && matchesCompareBio(entries[i])) filtered.push({ item: entries[i], idx: i });
         }
@@ -2750,16 +2572,11 @@
         if (!btn) return;
         var it = entries[Number(btn.getAttribute("data-select"))];
         if (!it) return;
-        eanEl.value = it.ean || "";
-        productEl.value = it.productName || "";
-        brandEl.value = it.brand || "";
+        eanEl.value = it.ean || ""; productEl.value = it.productName || ""; brandEl.value = it.brand || "";
         countAmountEl.value = String(parsePackCount(it.packCount));
         amountEl.value = it.amount != null ? String(it.amount).replace(".", ",") : "";
         unitEl.value = normUnit(it.unit);
-        if (it.catDetail) {
-          catDetailEl.value = it.catDetail;
-          lastCatDetailValue = it.catDetail;
-        }
+        if (it.catDetail) { catDetailEl.value = it.catDetail; lastCatDetailValue = it.catDetail; }
         syncEntryImagePreview(getEntryImageUrl(it));
         flushFilterUpdateNow();
         showStatus("ok", "Artikel '" + (it.productName || it.ean) + "' übernommen.");
@@ -2768,17 +2585,11 @@
       function clearEntryFields() {
         eanEl.value = ""; priceEl.value = ""; productEl.value = ""; brandEl.value = "";
         countAmountEl.value = "1"; amountEl.value = ""; unitEl.value = ""; catDetailEl.value = "";
-        lastCatDetailValue = "";
-        closeEanSuggestions();
-        syncEntryImagePreview("");
-        linkOff.href = "https://world.openfoodfacts.org/";
-        flushFilterUpdateNow();
+        lastCatDetailValue = ""; closeEanSuggestions(); syncEntryImagePreview("");
+        linkOff.href = "https://world.openfoodfacts.org/"; flushFilterUpdateNow();
       }
 
-      document.getElementById("btn-reset-entry").addEventListener("click", function () {
-        clearEntryFields();
-        showStatus("ok", "Felder geleert.");
-      });
+      document.getElementById("btn-reset-entry").addEventListener("click", function () { clearEntryFields(); showStatus("ok", "Felder geleert."); });
 
       btnResetAllFilters.addEventListener("click", function () {
         clearEntryFields();
@@ -2791,43 +2602,6 @@
         flushFilterUpdateNow();
       });
 
-      var lastAmountConflictKey = "";
-
-      function checkExistingAmountConflict() {
-        var amt = parseNum(amountEl.value);
-        if (amt === null || amt <= 0) return;
-        var code = eanEl.value.trim().toLowerCase();
-        var prod = productEl.value.trim().toLowerCase();
-        if (!code && !prod) return;
-
-        var matches = entries.filter(function (e) {
-          var sameKey = code ? (String(e.ean || "").trim().toLowerCase() === code) : (String(e.productName || "").trim().toLowerCase() === prod);
-          if (!sameKey) return false;
-          var eAmt = parseNum(e.amount);
-          return eAmt !== null && eAmt > 0 && Math.abs(eAmt - amt) > 1e-9;
-        });
-        if (!matches.length) return;
-
-        var sampleAmt = parseNum(matches[0].amount);
-        var sampleUnit = normUnit(matches[0].unit) || normUnit(unitEl.value);
-        var key = (code || prod) + "|" + amt + "|" + sampleAmt;
-        if (key === lastAmountConflictKey) return;
-        lastAmountConflictKey = key;
-
-        var label = productEl.value.trim() || eanEl.value.trim();
-        var existingTxt = String(sampleAmt).replace(".", ",") + (sampleUnit ? " " + sampleUnit : "");
-        var newTxt = String(amt).replace(".", ",") + (normUnit(unitEl.value) ? " " + normUnit(unitEl.value) : "");
-        var ok = window.confirm(
-          'Für "' + label + '" existieren bereits Einträge mit der Menge ' + existingTxt + '.\n\n' +
-          'Möchten Sie die abweichende Menge ' + newTxt + ' beibehalten? (Abbrechen stellt die bestehende Menge ' + existingTxt + ' wieder her.)'
-        );
-        if (!ok) {
-          amountEl.value = String(sampleAmt).replace(".", ",");
-          if (normUnit(matches[0].unit)) unitEl.value = normUnit(matches[0].unit);
-          flushFilterUpdateNow();
-        }
-      }
-
       [brandEl, priceEl, countAmountEl].forEach(function (el) {
         el.addEventListener("input", function () {
           var code = eanEl.value.trim();
@@ -2836,46 +2610,20 @@
         });
       });
 
-      amountEl.addEventListener("input", function () {
-        scheduleFilterUpdate();
-      });
+      amountEl.addEventListener("input", function () { scheduleFilterUpdate(); });
+      amountEl.addEventListener("change", function () { flushFilterUpdateNow(); });
 
-      amountEl.addEventListener("change", function () {
-        checkExistingAmountConflict();
-        flushFilterUpdateNow();
-      });
-
-      productEl.addEventListener("input", function () {
-        renderProductSuggestions(productEl.value, true);
-        applyExistingProductByNameIfExact();
-        scheduleFilterUpdate();
-      });
-      productEl.addEventListener("change", function () {
-        applyExistingProductByNameIfExact();
-        flushFilterUpdateNow();
-      });
-
-      unitEl.addEventListener("change", function () {
-        flushFilterUpdateNow();
-      });
+      productEl.addEventListener("input", function () { renderProductSuggestions(productEl.value, true); applyExistingProductByNameIfExact(); scheduleFilterUpdate(); });
+      productEl.addEventListener("change", function () { applyExistingProductByNameIfExact(); flushFilterUpdateNow(); });
+      unitEl.addEventListener("change", function () { flushFilterUpdateNow(); });
 
       catDetailEl.addEventListener("change", function () {
         var newCat = catDetailEl.value.trim();
-        var hasProductData = Boolean(
-          eanEl.value.trim() ||
-          productEl.value.trim() ||
-          brandEl.value.trim()
-        );
+        var hasProductData = Boolean(eanEl.value.trim() || productEl.value.trim() || brandEl.value.trim());
         if (hasProductData && newCat.toLowerCase() !== String(lastCatDetailValue || "").trim().toLowerCase()) {
           var labelText = newCat ? ("\"" + newCat + "\"") : "keine Produktart";
-          var ok = window.confirm(
-            "Es ist bereits ein konkretes Produkt eingetragen.\n\n" +
-            "Möchten Sie die Produktart wirklich auf " + labelText + " ändern? Dabei werden die anderen Eingabefelder gelöscht."
-          );
-          if (!ok) {
-            catDetailEl.value = lastCatDetailValue || "";
-            return;
-          }
+          var ok = window.confirm("Es ist bereits ein konkretes Produkt eingetragen.\n\nMöchten Sie die Produktart wirklich auf " + labelText + " ändern? Dabei werden die anderen Eingabefelder gelöscht.");
+          if (!ok) { catDetailEl.value = lastCatDetailValue || ""; return; }
           clearProductFieldsKeepCat();
         }
         lastCatDetailValue = newCat;
@@ -2901,8 +2649,7 @@
             eanEl.value = decoded.trim();
             try { await html5QrCode.stop(); await html5QrCode.clear(); } catch (_) {} isScanning = false;
             btnManual.classList.add("active"); btnScan.classList.remove("active"); scannerBox.style.display = "none";
-            applyCatalogForCode(eanEl.value);
-            flushFilterUpdateNow();
+            applyCatalogForCode(eanEl.value); flushFilterUpdateNow();
           }, function () {});
         } catch (_) { isScanning = false; scanStatus.textContent = "Kamera konnte nicht gestartet werden."; }
       });
@@ -2914,10 +2661,7 @@
         var headers = parseCsvLine(lines[0], sep).map(function (h) { return String(h || "").trim().toLowerCase(); });
         var idxImgUrl = -1;
         ["bild_url", "bildurl", "bild-url", "bild link", "bildlink", "image_url", "imageurl", "bild"].forEach(function (name) {
-          if (idxImgUrl === -1) {
-            var pos = headers.indexOf(name);
-            if (pos !== -1) idxImgUrl = pos;
-          }
+          if (idxImgUrl === -1) { var pos = headers.indexOf(name); if (pos !== -1) idxImgUrl = pos; }
         });
         if (idxImgUrl === -1) idxImgUrl = 15;
         var parsed = [];
@@ -2942,10 +2686,7 @@
         var reader = new FileReader();
         reader.onload = function (ev) {
           entries = parsePriceCsvRows(ev.target.result);
-          rebuildCatalogFromEntries();
-          populateProductTypeSelect();
-          refreshSuggestions();
-          flushFilterUpdateNow();
+          rebuildCatalogFromEntries(); populateProductTypeSelect(); refreshSuggestions(); flushFilterUpdateNow();
           showStatus("ok", entries.length + " Einträge importiert.");
         };
         reader.readAsText(file, "UTF-8");
@@ -2960,9 +2701,7 @@
         });
         var blob = new Blob(["\uFEFF" + [header].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
         var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "preisliste_export.csv";
-        a.click();
+        a.href = URL.createObjectURL(blob); a.download = "preisliste_export.csv"; a.click();
       });
 
       try {
@@ -2972,9 +2711,30 @@
         if (Array.isArray(raw)) entries = raw;
       } catch (_) {}
 
-      initCategories();
-      refreshSuggestions();
-      updatePriceComparison();
+      function syncFixedHeaderOffset() {
+        var banner = document.querySelector(".top-banner");
+        if (!banner) return;
+        if (window.innerWidth >= 821) {
+          var h = Math.ceil(banner.getBoundingClientRect().height);
+          document.documentElement.style.setProperty("--fixed-header-offset", (h + 26) + "px");
+          document.body.classList.add("has-fixed-header");
+        } else {
+          document.body.classList.remove("has-fixed-header");
+          document.documentElement.style.removeProperty("--fixed-header-offset");
+        }
+      }
+
+      syncFixedHeaderOffset();
+      window.addEventListener("resize", syncFixedHeaderOffset);
+      if (typeof ResizeObserver !== "undefined") {
+        var bannerEl = document.querySelector(".top-banner");
+        if (bannerEl) {
+          var ro = new ResizeObserver(syncFixedHeaderOffset);
+          ro.observe(bannerEl);
+        }
+      }
+
+      initCategories(); refreshSuggestions(); updatePriceComparison();
 
       fetch(PRICE_LIST_URL + "?_ts=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.text() : null; })
@@ -2982,11 +2742,7 @@
           if (!txt) return;
           var loaded = parsePriceCsvRows(txt);
           if (loaded.length) {
-            entries = loaded;
-            rebuildCatalogFromEntries();
-            populateProductTypeSelect();
-            refreshSuggestions();
-            flushFilterUpdateNow();
+            entries = loaded; rebuildCatalogFromEntries(); populateProductTypeSelect(); refreshSuggestions(); flushFilterUpdateNow();
           }
         })
         .catch(function () {});
