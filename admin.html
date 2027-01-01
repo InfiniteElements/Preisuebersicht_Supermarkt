@@ -141,7 +141,36 @@
       margin-bottom: 14px;
     }
 
-    h2 { font-size: 1.12rem; margin: 0; }
+    h2, .card-header h2, .chart-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .section-toggle-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 7px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .section-toggle-btn:hover {
+      background: #eef2f6;
+      border-color: #94a3b8;
+    }
+
+    .card-header.is-collapsed {
+      margin-bottom: 0;
+    }
+
+    .collapsible-body.is-collapsed {
+      display: none !important;
+    }
 
     .filter-info {
       font-size: 0.84rem;
@@ -151,6 +180,27 @@
 
     .compare-controls {
       display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-settings-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .filter-settings-summary {
+      width: 100%;
+      margin-top: 2px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
@@ -244,7 +294,8 @@
     .compare-bio-btn.active {
       background: #ffffff;
       color: var(--secondary);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+      border-color: var(--primary);
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
     }
 
     .compare-bio-btn[data-compare-bio="bio"] {
@@ -266,7 +317,7 @@
     }
 
     .chart-panel {
-      margin-top: 14px;
+      margin-top: 0;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -796,9 +847,17 @@
       margin-bottom: 14px;
     }
 
+    .entry-left-sidebar {
+      flex: 0 0 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .entry-image-preview {
       display: none;
-      flex: 0 0 190px;
+      width: 100%;
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -810,6 +869,38 @@
     .entry-image-preview.visible {
       display: block;
     }
+
+    .price-gauge-box {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .price-gauge-box.gauge-empty { opacity: 0.65; }
+    .price-gauge-box.gauge-best { background: #f0fdf4; border-color: #86efac; }
+    .price-gauge-box.gauge-worst { background: #fef2f2; border-color: #fca5a5; }
+    .price-gauge-svg { width: 100%; height: auto; display: block; max-width: 168px; }
+    .price-gauge-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.25;
+      text-align: center;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .price-gauge-box.gauge-best .price-gauge-caption { color: #15803d; }
+    .price-gauge-box.gauge-worst .price-gauge-caption { color: #b91c1c; }
 
     .entry-image-preview a {
       display: block;
@@ -842,7 +933,7 @@
       .entry-content-layout {
         flex-direction: column;
       }
-      .entry-image-preview {
+      .entry-left-sidebar {
         flex: none;
         width: 100%;
         max-width: 240px;
@@ -1372,6 +1463,42 @@
     button.choice-replace:hover {
       background: #fee2e2;
     }
+
+    .conflict-changes-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #1e293b;
+    }
+    .conflict-changes-list li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 9px;
+      list-style: disc;
+    }
+    .conflict-field-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .conflict-old {
+      color: #991b1b;
+      text-decoration: line-through;
+    }
+    .conflict-new {
+      color: #166534;
+      font-weight: 600;
+    }
+    .conflict-scope-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      color: #78350f;
+    }
   </style>
 </head>
 <body>
@@ -1380,7 +1507,7 @@
       <h1>Supermarkt Preisübersicht  |  Administration</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 2.76</span>
+        <span class="version-badge">Version 2.82</span>
       </div>
     </header>
 
@@ -1403,11 +1530,17 @@
       </div>
 
       <div class="entry-content-layout">
-        <div class="entry-image-preview" id="entry-image-preview">
-          <a id="entry-image-preview-link" href="#" target="_blank" rel="noopener noreferrer" title="Produktbild in neuem Tab öffnen">
-            <img id="entry-image-preview-img" src="" alt="Produktbild Vorschau" />
-            <div class="entry-image-caption">Produktbild ↗</div>
-          </a>
+        <div class="entry-left-sidebar">
+          <div class="entry-image-preview" id="entry-image-preview">
+            <a id="entry-image-preview-link" href="#" target="_blank" rel="noopener noreferrer" title="Produktbild in neuem Tab öffnen">
+              <img id="entry-image-preview-img" src="" alt="Produktbild Vorschau" />
+              <div class="entry-image-caption">Produktbild ↗</div>
+            </a>
+          </div>
+          <div class="price-gauge-box gauge-empty" id="price-gauge-box" title="Preistacho (Basis: alle gefilterten Einträge)">
+            <svg class="price-gauge-svg" id="price-gauge-svg" viewBox="0 0 140 82" aria-label="Preistachometer"></svg>
+            <div class="price-gauge-caption" id="price-gauge-caption">Preistacho</div>
+          </div>
         </div>
         <div class="form-rows">
         <div class="form-row-top">
@@ -1544,37 +1677,46 @@
     </div>
 
     <div class="card">
-      <div class="card-header">
-        <h2>Preisvergleich</h2>
-        <div class="compare-controls">
-          <div class="compare-scope-radio-group" role="radiogroup" aria-label="Vergleichsumfang">
-            <label class="compare-scope-option active" data-scope-label="exact">
-              <input type="radio" name="compare-scope" value="exact" checked />
-              <span>Genaues Produkt</span>
-            </label>
-            <label class="compare-scope-option" data-scope-label="product">
-              <input type="radio" name="compare-scope" value="product" />
-              <span>Produkt vergleichen</span>
-            </label>
-            <label class="compare-scope-option" data-scope-label="category">
-              <input type="radio" name="compare-scope" value="category" />
-              <span>Produktart vergleichen</span>
-            </label>
-          </div>
+      <div class="card-header" style="margin-bottom: 12px;">
+        <h2>Filter-Einstellungen</h2>
+      </div>
 
-          <div class="compare-bio-switch" role="group" aria-label="Bio-Filter nur für Preisvergleich">
-            <button type="button" class="compare-bio-btn active" data-compare-bio="" aria-pressed="true">Alle</button>
-            <button type="button" class="compare-bio-btn" data-compare-bio="bio" aria-pressed="false">Bio</button>
-            <button type="button" class="compare-bio-btn" data-compare-bio="nonbio" aria-pressed="false">Kein Bio</button>
-          </div>
+      <div class="filter-settings-stack">
+        <div class="compare-scope-radio-group" role="radiogroup" aria-label="Vergleichsumfang">
+          <label class="compare-scope-option active" data-scope-label="exact">
+            <input type="radio" name="compare-scope" value="exact" checked />
+            <span>Genaues Produkt</span>
+          </label>
+          <label class="compare-scope-option" data-scope-label="product">
+            <input type="radio" name="compare-scope" value="product" />
+            <span>Produkt vergleichen</span>
+          </label>
+          <label class="compare-scope-option" data-scope-label="category">
+            <input type="radio" name="compare-scope" value="category" />
+            <span>Produktart vergleichen</span>
+          </label>
+        </div>
+
+        <div class="compare-bio-switch" role="group" aria-label="Bio-Filter">
+          <button type="button" class="compare-bio-btn active" data-compare-bio="" aria-pressed="true">Alle</button>
+          <button type="button" class="compare-bio-btn" data-compare-bio="bio" aria-pressed="false">Bio</button>
+          <button type="button" class="compare-bio-btn" data-compare-bio="nonbio" aria-pressed="false">Kein Bio</button>
+        </div>
+
+        <div class="filter-settings-summary">
+          <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
+          <button type="button" id="btn-reset-all-filters" class="small-btn" style="display:none;">Filter zurücksetzen</button>
         </div>
       </div>
+    </div>
 
-      <div class="compare-toolbar">
-        <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
-        <button type="button" id="btn-reset-all-filters" class="small-btn" style="display:none;">Filter zurücksetzen</button>
+    <div class="card" id="card-compare">
+      <div class="card-header is-collapsed" id="header-compare">
+        <h2>Preisvergleich</h2>
+        <button type="button" class="section-toggle-btn" data-toggle-section="body-compare" data-toggle-header="header-compare" aria-expanded="false">Einblenden ▾</button>
       </div>
 
+      <div class="collapsible-body is-collapsed" id="body-compare">
       <div class="compare-groups">
         <section class="compare-group" aria-label="Grundpreis">
           <div class="compare-group-head">
@@ -1627,24 +1769,37 @@
         </section>
       </div>
 
-      <section class="chart-panel" aria-label="Preisverlauf">
-        <div class="chart-head">
-          <h3 class="chart-title">Preisverlauf</h3>
-        </div>
-        <div class="chart-tooltip-bar" id="chart-hover-info">Punkt berühren oder anklicken, um Details anzuzeigen.</div>
-        <div class="chart-body-layout">
-          <div id="unit-price-chart-container"></div>
-          <aside class="chart-sidebar-legend" aria-label="Anbieter-Kurven">
-            <div class="chart-series-list" id="chart-series-legend"></div>
-          </aside>
-        </div>
-      </section>
+      </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="card-chart">
+      <div class="card-header is-collapsed" id="header-chart">
+        <h2>Preisverlauf</h2>
+        <button type="button" class="section-toggle-btn" data-toggle-section="body-chart" data-toggle-header="header-chart" aria-expanded="false">Einblenden ▾</button>
+      </div>
+
+      <div class="collapsible-body is-collapsed" id="body-chart">
+        <section class="chart-panel" aria-label="Preisverlauf">
+          <div class="chart-tooltip-bar" id="chart-hover-info">Punkt berühren oder anklicken, um Details anzuzeigen.</div>
+          <div class="chart-body-layout">
+            <div id="unit-price-chart-container"></div>
+            <aside class="chart-sidebar-legend" aria-label="Anbieter-Kurven">
+              <div class="chart-series-list" id="chart-series-legend"></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="card" id="card-list">
+      <div class="card-header is-collapsed" id="header-list">
+        <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
+        <button type="button" class="section-toggle-btn" data-toggle-section="body-list" data-toggle-header="header-list" aria-expanded="false">Einblenden ▾</button>
+      </div>
+
+      <div class="collapsible-body is-collapsed" id="body-list">
       <div class="list-header">
         <div>
-          <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
           <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
@@ -1782,6 +1937,7 @@
           </tbody>
         </table>
       </div>
+      </div>
     </div>
   </div>
 
@@ -1793,6 +1949,21 @@
         <button type="button" id="btn-import-cancel">Abbrechen</button>
         <button type="button" class="choice-replace" id="btn-import-replace">Liste ersetzen</button>
         <button type="button" class="choice-merge" id="btn-import-merge">Liste ergänzen</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal-backdrop" id="conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflict-modal-title">
+    <div class="modal-card" style="max-width: 540px;">
+      <h3 class="modal-title" id="conflict-modal-title">Konflikt bei Stammdaten erkannt</h3>
+      <p class="modal-desc" id="conflict-modal-desc"></p>
+      <ul class="conflict-changes-list" id="conflict-changes-list"></ul>
+      <div class="conflict-scope-box" id="conflict-scope-box"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-conflict-cancel">Abbrechen</button>
+        <button type="button" class="choice-replace" id="btn-conflict-entry-only">Nur diesen Eintrag ändern</button>
+        <button type="button" class="choice-merge" id="btn-conflict-propagate">Für alle passenden Einträge übernehmen</button>
       </div>
     </div>
   </div>
@@ -2265,6 +2436,9 @@
       var entryImagePreviewEl = document.getElementById("entry-image-preview");
       var entryImagePreviewLinkEl = document.getElementById("entry-image-preview-link");
       var entryImagePreviewImgEl = document.getElementById("entry-image-preview-img");
+      var priceGaugeBoxEl = document.getElementById("price-gauge-box");
+      var priceGaugeSvgEl = document.getElementById("price-gauge-svg");
+      var priceGaugeCaptionEl = document.getElementById("price-gauge-caption");
       var linkOff = document.getElementById("link-off");
       var tbody = document.getElementById("entries-body");
       var shownCountEl = document.getElementById("shown-count");
@@ -2331,6 +2505,103 @@
       var brandSuggestionItems = [];
       var brandActiveSuggestionIdx = -1;
       var pendingImportResolver = null;
+
+      var conflictModal = document.getElementById("conflict-modal");
+      var conflictModalTitle = document.getElementById("conflict-modal-title");
+      var conflictModalDesc = document.getElementById("conflict-modal-desc");
+      var conflictChangesList = document.getElementById("conflict-changes-list");
+      var conflictScopeBox = document.getElementById("conflict-scope-box");
+      var btnConflictCancel = document.getElementById("btn-conflict-cancel");
+      var btnConflictEntryOnly = document.getElementById("btn-conflict-entry-only");
+      var btnConflictPropagate = document.getElementById("btn-conflict-propagate");
+      var pendingConflictResolver = null;
+
+      function resolveConflictChoice(choice) {
+        conflictModal.classList.remove("open");
+        var resolver = pendingConflictResolver;
+        pendingConflictResolver = null;
+        if (resolver) resolver(choice);
+      }
+
+      btnConflictCancel.addEventListener("click", function () {
+        resolveConflictChoice("cancel");
+      });
+      btnConflictEntryOnly.addEventListener("click", function () {
+        resolveConflictChoice("entry");
+      });
+      btnConflictPropagate.addEventListener("click", function () {
+        resolveConflictChoice("propagate");
+      });
+      conflictModal.addEventListener("click", function (e) {
+        if (e.target === conflictModal) {
+          resolveConflictChoice("cancel");
+        }
+      });
+
+      function askConflictResolution(opts) {
+        return new Promise(function (resolve) {
+          pendingConflictResolver = resolve;
+          conflictModalTitle.textContent = opts.title || "Konflikt bei Stammdaten erkannt";
+          conflictModalDesc.textContent = opts.description || "";
+          var changes = opts.changes || [];
+          conflictChangesList.innerHTML = changes.map(function (ch) {
+            return '<li><span class="conflict-field-name">' + esc(ch.label) + ':</span> ' +
+              '<span class="conflict-old">' + esc(ch.oldVal || "–") + '</span> → ' +
+              '<span class="conflict-new">' + esc(ch.newVal || "–") + '</span></li>';
+          }).join("");
+          conflictScopeBox.textContent = opts.scopeText || "";
+          conflictModal.classList.add("open");
+          btnConflictPropagate.focus();
+        });
+      }
+
+      function collectMasterDataConflicts(oldItem, newItem, excludeIdx) {
+        var changes = [];
+        var fields = [
+          { key: "ean", label: "EAN/ID", norm: function (v) { return String(v || "").trim(); } },
+          { key: "productName", label: "Produktname", norm: function (v) { return String(v || "").trim(); } },
+          { key: "brand", label: "Marke", norm: function (v) { return String(v || "").trim(); } },
+          { key: "packCount", label: "Anzahl", norm: function (v) { return String(parsePackCount(v)); } },
+          { key: "amount", label: "Menge", norm: function (v) { var n = parseNum(v); return n === null ? "" : String(Number(n)); } },
+          { key: "unit", label: "Einheit", norm: function (v) { return normUnit(v); } },
+          { key: "bio", label: "Bio", norm: function (v) { return v ? "Ja" : "Nein"; } },
+          { key: "catDetail", label: "Produktart", norm: function (v) { return String(v || "").trim(); } },
+          { key: "catGroup", label: "Warengruppe", norm: function (v) { return String(v || "").trim(); } },
+          { key: "catMain", label: "Hauptgruppe", norm: function (v) { return String(v || "").trim(); } },
+          { key: "imageUrl", label: "Bild-Link", norm: function (v) { return sanitizeUrl(v); } }
+        ];
+
+        for (var i = 0; i < fields.length; i++) {
+          var f = fields[i];
+          var ov = f.norm(oldItem[f.key]);
+          var nv = f.norm(newItem[f.key]);
+          if (ov !== nv) {
+            changes.push({
+              key: f.key,
+              label: f.label,
+              oldVal: f.key === "bio" ? (oldItem.bio ? "Ja" : "Nein") : String(oldItem[f.key] || "–"),
+              newVal: f.key === "bio" ? (newItem.bio ? "Ja" : "Nein") : String(newItem[f.key] || "–")
+            });
+          }
+        }
+
+        var oldEan = String(oldItem.ean || "").trim().toLowerCase();
+        var oldProd = String(oldItem.productName || "").trim().toLowerCase();
+        var matchingIndices = [];
+        for (var j = 0; j < entries.length; j++) {
+          if (j === excludeIdx) continue;
+          var e = entries[j];
+          if (!e) continue;
+          var eEan = String(e.ean || "").trim().toLowerCase();
+          var eProd = String(e.productName || "").trim().toLowerCase();
+          var match = (isRealEan(oldItem.ean) && eEan === oldEan) ||
+            (!isRealEan(oldItem.ean) && oldProd && eProd === oldProd);
+          if (match) matchingIndices.push(j);
+        }
+
+        return { changes: changes, matchingIndices: matchingIndices };
+      }
+
 
       function askImportMode(importedCount, localCount) {
         return new Promise(function (resolve) {
@@ -2651,6 +2922,10 @@
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
+          if (conflictModal.classList.contains("open")) {
+            resolveConflictChoice("cancel");
+            return;
+          }
           if (importChoiceModal.classList.contains("open")) {
             resolveImportChoice("cancel");
             return;
@@ -2878,6 +3153,98 @@
         var mid = Math.floor(sorted.length / 2);
         var medianV = sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
         return { min: minV, avg: sum / values.length, max: maxV, median: medianV };
+      }
+
+      function renderPriceGauge(currentVal, stats, modeLabel, unitLabel) {
+        var cx = 70, cy = 62, r = 46;
+        function polar(angleDeg, radius) {
+          var rad = (angleDeg * Math.PI) / 180;
+          return {
+            x: cx - radius * Math.cos(rad),
+            y: cy - radius * Math.sin(rad)
+          };
+        }
+        function arcPath(startDeg, endDeg, radius) {
+          var s = polar(startDeg, radius), e = polar(endDeg, radius);
+          return "M " + s.x.toFixed(1) + " " + s.y.toFixed(1) + " A " + radius + " " + radius + " 0 0 1 " + e.x.toFixed(1) + " " + e.y.toFixed(1);
+        }
+
+        priceGaugeBoxEl.classList.remove("gauge-empty", "gauge-best", "gauge-worst");
+
+        var hasStats = stats && stats.min !== null && stats.max !== null && isFinite(stats.min) && isFinite(stats.max);
+        if (!hasStats) {
+          priceGaugeBoxEl.classList.add("gauge-empty");
+          priceGaugeSvgEl.innerHTML =
+            '<path d="' + arcPath(0, 180, r) + '" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round" />' +
+            '<text x="' + cx + '" y="' + (cy - 10) + '" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b">Keine Daten</text>';
+          priceGaugeCaptionEl.textContent = "Preistacho";
+          priceGaugeBoxEl.title = "Preistacho: keine Vergleichsdaten im aktuellen Filter.";
+          return;
+        }
+
+        var minV = stats.min, maxV = stats.max;
+        var span = maxV - minV;
+        var degFromVal = function (val) {
+          if (span <= 1e-9) return 90;
+          var ratio = (val - minV) / span;
+          return Math.max(0, Math.min(180, ratio * 180));
+        };
+
+        var bgArcs =
+          '<path d="' + arcPath(0, 60, r) + '" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="butt" />' +
+          '<path d="' + arcPath(60, 120, r) + '" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="butt" />' +
+          '<path d="' + arcPath(120, 180, r) + '" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="butt" />';
+
+        var markersHtml = "";
+        if (stats.avg !== null && isFinite(stats.avg)) {
+          var aDeg = degFromVal(stats.avg);
+          var aIn = polar(aDeg, r - 9), aOut = polar(aDeg, r + 9);
+          markersHtml += '<line x1="' + aIn.x.toFixed(1) + '" y1="' + aIn.y.toFixed(1) + '" x2="' + aOut.x.toFixed(1) + '" y2="' + aOut.y.toFixed(1) + '" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round" />';
+        }
+        if (stats.median !== null && isFinite(stats.median)) {
+          var mDeg = degFromVal(stats.median);
+          var mIn = polar(mDeg, r - 9), mOut = polar(mDeg, r + 9);
+          markersHtml += '<line x1="' + mIn.x.toFixed(1) + '" y1="' + mIn.y.toFixed(1) + '" x2="' + mOut.x.toFixed(1) + '" y2="' + mOut.y.toFixed(1) + '" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2,1.5" />';
+        }
+
+        var needleHtml = "";
+        var captionText = modeLabel + (unitLabel ? " (€/" + unitLabel + ")" : "");
+        var isBest = false, isWorst = false;
+        if (currentVal !== null && isFinite(currentVal)) {
+          var eps = 1e-6;
+          var nDeg = degFromVal(currentVal);
+          var tip = polar(nDeg, r - 3);
+          needleHtml =
+            '<line x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) + '" stroke="#0f172a" stroke-width="3.6" stroke-linecap="round" />' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#0f172a" />';
+          if (currentVal < minV - eps) { isBest = true; captionText = "Neues Tief!"; }
+          else if (currentVal <= minV + eps) { isBest = true; captionText = "Bester Preis"; }
+          else if (currentVal > maxV + eps) { isWorst = true; captionText = "Neues Hoch!"; }
+          else if (currentVal >= maxV - eps) { isWorst = true; captionText = "Höchstpreis"; }
+        } else {
+          needleHtml = '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="#94a3b8" />';
+        }
+
+        if (isBest) priceGaugeBoxEl.classList.add("gauge-best");
+        if (isWorst) priceGaugeBoxEl.classList.add("gauge-worst");
+
+        var minTxt = minV.toFixed(2).replace(".", ",");
+        var maxTxt = maxV.toFixed(2).replace(".", ",");
+        var labelsHtml =
+          '<text x="12" y="76" text-anchor="start" font-size="8.5" font-weight="600" fill="#15803d">' + esc(minTxt) + '</text>' +
+          '<text x="128" y="76" text-anchor="end" font-size="8.5" font-weight="600" fill="#b91c1c">' + esc(maxTxt) + '</text>';
+
+        priceGaugeSvgEl.innerHTML = bgArcs + markersHtml + needleHtml + labelsHtml;
+        priceGaugeCaptionEl.textContent = captionText;
+
+        var tipParts = [modeLabel + (unitLabel ? " (€/" + unitLabel + ")" : "")];
+        if (currentVal !== null) tipParts.push("Aktuell: " + currentVal.toFixed(2).replace(".", ",") + " €");
+        tipParts.push("Min: " + minTxt + " €");
+        if (stats.avg !== null) tipParts.push("Ø (Teal): " + stats.avg.toFixed(2).replace(".", ",") + " €");
+        if (stats.median !== null) tipParts.push("Median (Violett): " + stats.median.toFixed(2).replace(".", ",") + " €");
+        tipParts.push("Max: " + maxTxt + " €");
+        tipParts.push("Basis: alle gefilterten Einträge");
+        priceGaugeBoxEl.title = tipParts.join(" · ");
       }
 
       function applyPriceHighlight(boxEl, currentVal, stats) {
@@ -4037,6 +4404,7 @@
         liveUnitPriceEl.textContent = validUnit !== null ? fmtEurPerUnit(validUnit, selectedUnit) : "–";
 
         var unitPrices = [];
+        var unitPricesAll = [];
         var singlePrices = [];
         var chartPoints = [];
 
@@ -4050,6 +4418,7 @@
 
           var itemUp = calcUnitPrice(it.price, it.packCount, it.amount, itemUnit);
           if (itemUp !== null) {
+            unitPricesAll.push(itemUp);
             var ts = parseDateToTs(normDate);
             if (ts !== null) {
               chartPoints.push({
@@ -4084,6 +4453,7 @@
         }
 
         var uStats = calcStatsFromArray(unitPrices);
+        var uStatsAll = calcStatsFromArray(unitPricesAll);
         unitMinEl.textContent = fmtEurPerUnit(uStats.min, selectedUnit);
         unitAvgEl.textContent = fmtEurPerUnit(uStats.avg, selectedUnit);
         unitMaxEl.textContent = fmtEurPerUnit(uStats.max, selectedUnit);
@@ -4095,6 +4465,14 @@
 
         applyPriceHighlight(boxLiveUnitPriceEl, validUnit, uStats);
         applyPriceHighlight(boxLiveSinglePriceEl, validSingle, sStats);
+
+        if (uStatsAll.min !== null && (validUnit !== null || !singlePrices.length)) {
+          renderPriceGauge(validUnit, uStatsAll, "Grundpreis", selectedUnit || "");
+        } else if (sStats.min !== null) {
+          renderPriceGauge(validSingle, sStats, "Einzelpreis", "");
+        } else {
+          renderPriceGauge(null, null, "Grundpreis", selectedUnit || "");
+        }
         var currentDraftPoint = getCurrentDraftChartPoint(selectedUnit);
         renderUnitPriceChart(chartPoints, selectedUnit, currentDraftPoint);
         updateFilterToggleUi();
@@ -4996,10 +5374,11 @@
         priceEl.focus();
       }
 
-      function commitRowEdit(idx) {
+      async function commitRowEdit(idx) {
         var tr = tbody.querySelector('tr[data-edit-row="' + idx + '"]');
         if (!tr || !entries[idx]) return;
 
+        var oldItem = Object.assign({}, entries[idx]);
         var newDate = normalizeDateInput(tr.querySelector('[data-edit-field="date"]').value) || getToday();
         var newEan = tr.querySelector('[data-edit-field="ean"]').value.trim();
         var newProduct = tr.querySelector('[data-edit-field="productName"]').value.trim();
@@ -5041,61 +5420,47 @@
           imageUrl: newImgUrl
         };
 
-        var oldProduct = String(entries[idx].productName || "").trim();
-        var oldImgUrl = sanitizeUrl(entries[idx].imageUrl);
-        entries[idx] = updated;
-        updateCatalogFromEntry(updated, { propagateToExisting: true });
+        var conflictInfo = collectMasterDataConflicts(oldItem, updated, idx);
+        var propagate = false;
 
-        var updatedImgCount = 0;
-        if (newImgUrl && newImgUrl !== oldImgUrl) {
-          var targetEan = String(newEan || "").trim();
-          var targetEanLow = targetEan.toLowerCase();
-          var targetProdLow = String(newProduct || "").trim().toLowerCase();
-          var hasReal = isRealEan(targetEan);
-          for (var mIdx = 0; mIdx < entries.length; mIdx++) {
-            if (mIdx === idx) continue;
-            var otherEntry = entries[mIdx];
-            if (!otherEntry) continue;
-            var otherEanLow = String(otherEntry.ean || "").trim().toLowerCase();
-            var otherProdLow = String(otherEntry.productName || "").trim().toLowerCase();
-            var sameProd = hasReal ? (otherEanLow === targetEanLow) : (targetProdLow && otherProdLow === targetProdLow);
-            if (sameProd && sanitizeUrl(otherEntry.imageUrl) !== newImgUrl) {
-              otherEntry.imageUrl = newImgUrl;
-              updatedImgCount++;
-            }
+        if (conflictInfo.changes.length > 0 && conflictInfo.matchingIndices.length > 0) {
+          var choice = await askConflictResolution({
+            title: "Stammdaten-Konflikt bei Bearbeitung",
+            description: "Für diesen Artikel existieren bereits " + conflictInfo.matchingIndices.length +
+              " weitere(r) Eintrag/Einträge. Folgende Stammdaten wurden geändert:",
+            changes: conflictInfo.changes,
+            scopeText: "Betroffene Gruppe: " + (isRealEan(oldItem.ean) ? ("EAN/ID " + oldItem.ean) : (oldItem.productName || "Artikel"))
+          });
+          if (choice === "cancel") {
+            editingIndex = null;
+            renderTableOnly();
+            showStatus("ok", "Bearbeitung abgebrochen, Eintrag rückgängig gemacht.");
+            return;
           }
+          propagate = (choice === "propagate");
         }
 
-        var updatedNameCount = 0;
-        if (isRealEan(newEan) && newProduct && newProduct !== oldProduct) {
-          var targetEanLow = newEan.toLowerCase();
-          var otherIndices = [];
-          for (var j = 0; j < entries.length; j++) {
-            if (j === idx) continue;
-            var otherEan = String(entries[j].ean || "").trim();
-            if (otherEan.toLowerCase() === targetEanLow && String(entries[j].productName || "").trim() !== newProduct) {
-              otherIndices.push(j);
+        entries[idx] = updated;
+        updateCatalogFromEntry(updated, { propagateToExisting: propagate });
+
+        var propagatedCount = 0;
+        if (propagate && conflictInfo.matchingIndices.length > 0) {
+          for (var k = 0; k < conflictInfo.matchingIndices.length; k++) {
+            var mIdx = conflictInfo.matchingIndices[k];
+            var target = entries[mIdx];
+            if (!target) continue;
+            for (var c = 0; c < conflictInfo.changes.length; c++) {
+              var key = conflictInfo.changes[c].key;
+              target[key] = updated[key];
             }
-          }
-          if (otherIndices.length > 0) {
-            var confirmMsg = 'Den neuen Produktnamen "' + newProduct + '" auch für ' +
-              otherIndices.length + ' weitere(n) Eintrag/Einträge mit EAN/ID "' + newEan + '" übernehmen?';
-            if (confirm(confirmMsg)) {
-              for (var k = 0; k < otherIndices.length; k++) {
-                entries[otherIndices[k]].productName = newProduct;
-                updatedNameCount++;
-              }
-            }
+            propagatedCount++;
           }
         }
 
         editingIndex = null;
         saveAndRender();
-        var extraParts = [];
-        if (updatedNameCount > 0) extraParts.push("Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge");
-        if (updatedImgCount > 0) extraParts.push("Bild-Link auf " + updatedImgCount + " weitere(n) Eintrag/Einträge");
-        if (extraParts.length > 0) {
-          showStatus("ok", "Eintrag aktualisiert und " + extraParts.join(" sowie ") + " übertragen.");
+        if (propagatedCount > 0) {
+          showStatus("ok", "Eintrag aktualisiert und geänderte Stammdaten auf " + propagatedCount + " weitere(n) Eintrag/Einträge übertragen.");
         } else {
           showStatus("ok", "Eintrag aktualisiert.");
         }
@@ -5267,7 +5632,47 @@
         eanEl.focus();
       });
 
-      document.getElementById("btn-submit").addEventListener("click", function () {
+      function findReferenceMasterItemForNewEntry(ean, productName) {
+        var eanLow = String(ean || "").trim().toLowerCase();
+        var prodLow = String(productName || "").trim().toLowerCase();
+        var matchingIndices = [];
+        var refItem = null;
+        var hasEan = isRealEan(ean);
+
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          if (!e) continue;
+          var eEanLow = String(e.ean || "").trim().toLowerCase();
+          var eProdLow = String(e.productName || "").trim().toLowerCase();
+          var isMatch = (hasEan && eEanLow === eanLow) ||
+            (prodLow && eProdLow === prodLow);
+          if (isMatch) {
+            matchingIndices.push(i);
+            if (!refItem) refItem = e;
+          }
+        }
+
+        if (!refItem && hasEan && catalog[ean]) {
+          var c = catalog[ean];
+          refItem = {
+            ean: ean,
+            productName: c.productName || "",
+            brand: c.brand || "",
+            packCount: c.packCount !== undefined ? c.packCount : 1,
+            amount: c.amount !== undefined ? c.amount : null,
+            unit: c.unit || "",
+            bio: Boolean(c.bio),
+            catDetail: c.catDetail || "",
+            catGroup: c.catGroup || "",
+            catMain: c.catMain || "",
+            imageUrl: c.imageUrl || ""
+          };
+        }
+
+        return { refItem: refItem, matchingIndices: matchingIndices };
+      }
+
+      document.getElementById("btn-submit").addEventListener("click", async function () {
         var ean = eanEl.value.trim();
         var date = normalizeDateInput(dateEl.value) || getToday();
         var store = storeEl.value.trim();
@@ -5323,52 +5728,78 @@
           imageUrl: cleanImgUrl
         };
 
-        entries.unshift(newItem);
-        if (editingIndex !== null) editingIndex++;
-        var prevImgByIndex = [];
-        for (var pI = 0; pI < entries.length; pI++) {
-          prevImgByIndex.push(sanitizeUrl(entries[pI].imageUrl));
-        }
-        updateCatalogFromEntry(newItem, { propagateToExisting: true });
-        var updatedImgCount = 0;
-        if (cleanImgUrl) {
-          for (var cI = 1; cI < entries.length; cI++) {
-            if (sanitizeUrl(entries[cI].imageUrl) === cleanImgUrl && prevImgByIndex[cI] !== cleanImgUrl) {
-              updatedImgCount++;
+        var refInfo = findReferenceMasterItemForNewEntry(ean, productName);
+        var propagate = false;
+        var conflictChanges = [];
+
+        if (refInfo.refItem) {
+          var compareCandidate = Object.assign({}, newItem);
+          if (!compareCandidate.productName) compareCandidate.productName = refInfo.refItem.productName || "";
+          if (!compareCandidate.brand) compareCandidate.brand = refInfo.refItem.brand || "";
+          if (!compareCandidate.unit) compareCandidate.unit = refInfo.refItem.unit || "";
+          if (!compareCandidate.catDetail) compareCandidate.catDetail = refInfo.refItem.catDetail || "";
+          if (!compareCandidate.catGroup) compareCandidate.catGroup = refInfo.refItem.catGroup || "";
+          if (!compareCandidate.catMain) compareCandidate.catMain = refInfo.refItem.catMain || "";
+          if (!compareCandidate.imageUrl) compareCandidate.imageUrl = refInfo.refItem.imageUrl || "";
+
+          var rawConflicts = collectMasterDataConflicts(refInfo.refItem, compareCandidate, -1).changes;
+          conflictChanges = rawConflicts.filter(function (ch) {
+            if (ch.key === "ean" && !isRealEan(ean)) return false;
+            if (ch.key === "productName" && !productName) return false;
+            if (ch.key === "brand" && !brand) return false;
+            if (ch.key === "unit" && !unit) return false;
+            if (ch.key === "catDetail" && !catDetail) return false;
+            if (ch.key === "catGroup" && !catGroup) return false;
+            if (ch.key === "catMain" && !catMain) return false;
+            if (ch.key === "imageUrl" && !cleanImgUrl) return false;
+            return true;
+          });
+
+          if (conflictChanges.length > 0 && refInfo.matchingIndices.length > 0) {
+            var choice = await askConflictResolution({
+              title: "Stammdaten-Konflikt bei Neuanlage",
+              description: "Für diesen Artikel existieren bereits " + refInfo.matchingIndices.length +
+                " Eintrag/Einträge mit abweichenden Stammdaten:",
+              changes: conflictChanges,
+              scopeText: "Betroffene Gruppe: " + (isRealEan(ean) ? ("EAN/ID " + ean) : (productName || "Artikel"))
+            });
+            if (choice === "cancel") {
+              showStatus("ok", "Neuanlage abgebrochen.");
+              return;
             }
+            propagate = (choice === "propagate");
           }
         }
 
-        var updatedNameCount = 0;
-        if (isRealEan(ean) && productName) {
+        entries.unshift(newItem);
+        if (editingIndex !== null) editingIndex++;
+        updateCatalogFromEntry(newItem, { propagateToExisting: propagate });
+
+        var propagatedCount = 0;
+        if (propagate && conflictChanges.length > 0) {
           var targetEanLow = ean.toLowerCase();
-          var otherIndices = [];
+          var targetProdLow = productName.toLowerCase();
           for (var j = 1; j < entries.length; j++) {
-            var otherEan = String(entries[j].ean || "").trim();
-            if (otherEan.toLowerCase() === targetEanLow && String(entries[j].productName || "").trim() !== productName) {
-              otherIndices.push(j);
+            var other = entries[j];
+            if (!other) continue;
+            var otherEanLow = String(other.ean || "").trim().toLowerCase();
+            var otherProdLow = String(other.productName || "").trim().toLowerCase();
+            var isMatch = (isRealEan(ean) && otherEanLow === targetEanLow) ||
+              (targetProdLow && otherProdLow === targetProdLow);
+            if (!isMatch) continue;
+            for (var c = 0; c < conflictChanges.length; c++) {
+              var key = conflictChanges[c].key;
+              other[key] = newItem[key];
             }
-          }
-          if (otherIndices.length > 0) {
-            var confirmMsg = 'Den Produktnamen "' + productName + '" auch für ' +
-              otherIndices.length + ' weitere(n) Eintrag/Einträge mit EAN/ID "' + ean + '" übernehmen?';
-            if (confirm(confirmMsg)) {
-              for (var k = 0; k < otherIndices.length; k++) {
-                entries[otherIndices[k]].productName = productName;
-                updatedNameCount++;
-              }
-            }
+            propagatedCount++;
           }
         }
 
         saveAndRender();
 
         clearEntryFields();
-        var subParts = [];
-        if (updatedNameCount > 0) subParts.push("Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge");
-        if (updatedImgCount > 0) subParts.push("Bild-Link auf " + updatedImgCount + " weitere(n) Eintrag/Einträge");
-        if (subParts.length > 0) {
-          showStatus("ok", "Eintrag gespeichert und " + subParts.join(" sowie ") + " übertragen.");
+        if (propagatedCount > 0) {
+          showStatus("ok", "Eintrag gespeichert und geänderte Stammdaten auf " + propagatedCount + " bestehende(n) Eintrag/Einträge übertragen.");
         } else {
           showStatus("ok", "Eintrag gespeichert.");
         }
@@ -5839,6 +6270,21 @@
       initCategories(false);
       saveAndRender();
       updatePriceComparison();
+      document.querySelectorAll(".section-toggle-btn[data-toggle-section]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var bodyId = btn.getAttribute("data-toggle-section");
+          var headerId = btn.getAttribute("data-toggle-header");
+          var bodyEl = document.getElementById(bodyId);
+          var headerEl = headerId ? document.getElementById(headerId) : null;
+          if (!bodyEl) return;
+          var willCollapse = !bodyEl.classList.contains("is-collapsed");
+          bodyEl.classList.toggle("is-collapsed", willCollapse);
+          if (headerEl) headerEl.classList.toggle("is-collapsed", willCollapse);
+          btn.setAttribute("aria-expanded", willCollapse ? "false" : "true");
+          btn.textContent = willCollapse ? "Einblenden ▾" : "Ausblenden ▴";
+        });
+      });
+
       syncMissingFromPriceListUrl(PRICE_LIST_URL, true);
     })();
   </script>
