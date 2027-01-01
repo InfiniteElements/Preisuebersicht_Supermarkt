@@ -833,7 +833,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.15</span>
+        <span class="version-badge">Version 1.16</span>
       </div>
     </header>
 
@@ -1258,6 +1258,7 @@
       var categoryRows = [];
       var entries = [];
       var catalog = {};
+      var lastCatDetailValue = "";
 
       var filterDebounceTimer = null;
       var FILTER_DEBOUNCE_MS = 140;
@@ -1591,22 +1592,60 @@
         eanSuggestMenu.classList.add("open");
       }
 
+      function findRecordByCode(code) {
+        var clean = String(code || "").trim();
+        if (!clean) return null;
+        if (catalog[clean]) return catalog[clean];
+        return entries.find(function (e) { return String(e.ean || "").trim().toLowerCase() === clean.toLowerCase(); }) || null;
+      }
+
+      function clearProductFieldsKeepCat() {
+        eanEl.value = "";
+        productEl.value = "";
+        brandEl.value = "";
+        priceEl.value = "";
+        countAmountEl.value = "1";
+        amountEl.value = "";
+        unitEl.value = "";
+        closeEanSuggestions();
+        closeProductSuggestions();
+        closeBrandSuggestions();
+        syncEntryImagePreview("");
+        linkOff.href = "https://world.openfoodfacts.org/";
+      }
+
       function applyCatalogForCode(code) {
         var clean = String(code || "").trim();
         var isNumericEan = /^\d{8,14}$/.test(clean);
         linkOff.href = isNumericEan ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(clean) : "https://world.openfoodfacts.org/";
-        var c = catalog[clean];
-        if (!c) {
-          var matchEntry = entries.find(function (e) { return String(e.ean || "").trim().toLowerCase() === clean.toLowerCase(); });
-          if (matchEntry) c = matchEntry;
-        }
+        var c = findRecordByCode(clean);
         if (!c) return;
+        var currentCat = catDetailEl.value.trim();
+        var targetCat = String(c.catDetail || "").trim();
+        if (currentCat && targetCat && currentCat.toLowerCase() !== targetCat.toLowerCase()) {
+          var ok = window.confirm(
+            "Der ausgewählte EAN-Code / die ID passt nicht zur gewählten Produktart (\"" + currentCat + "\").\n\n" +
+            "Möchten Sie zur Produktart \"" + targetCat + "\" wechseln? Die bisherigen Einträge werden dabei entsprechend aktualisiert/geleert."
+          );
+          if (!ok) {
+            eanEl.value = "";
+            linkOff.href = "https://world.openfoodfacts.org/";
+            flushFilterUpdateNow();
+            return;
+          }
+          clearProductFieldsKeepCat();
+          eanEl.value = clean;
+          linkOff.href = isNumericEan ? "https://world.openfoodfacts.org/product/" + encodeURIComponent(clean) : "https://world.openfoodfacts.org/";
+        }
         if (!productEl.value && c.productName) productEl.value = c.productName;
         if (!brandEl.value && c.brand) brandEl.value = c.brand;
         if (c.packCount !== undefined && c.packCount !== null) countAmountEl.value = String(Number(parsePackCount(c.packCount))).replace(".", ",");
         if (!amountEl.value && c.amount !== null && c.amount !== undefined) amountEl.value = String(c.amount).replace(".", ",");
         if (!unitEl.value && c.unit) unitEl.value = normUnit(c.unit);
-        if (c.catDetail) catDetailEl.value = c.catDetail;
+        if (targetCat) {
+          catDetailEl.value = targetCat;
+          lastCatDetailValue = targetCat;
+        }
         syncEntryImagePreview(c.imageUrl || "");
       }
 
@@ -1836,16 +1875,37 @@
       }
 
       function applyExistingProductByNameIfExact() {
-        var name = productEl.value.trim().toLowerCase();
+        var rawName = productEl.value.trim();
+        var name = rawName.toLowerCase();
         if (!name) return;
         var matchEntry = entries.find(function (e) { return String(e.productName || "").trim().toLowerCase() === name; });
         if (!matchEntry) return;
+        var currentCat = catDetailEl.value.trim();
+        var targetCat = String(matchEntry.catDetail || "").trim();
+        if (currentCat && targetCat && currentCat.toLowerCase() !== targetCat.toLowerCase()) {
+          var ok = window.confirm(
+            "Das ausgewählte Produkt \"" + rawName + "\" passt nicht zur gewählten Produktart (\"" + currentCat + "\").\n\n" +
+            "Möchten Sie zur Produktart \"" + targetCat + "\" wechseln? Die bisherigen Einträge werden dabei entsprechend aktualisiert/geleert."
+          );
+          if (!ok) {
+            productEl.value = "";
+            flushFilterUpdateNow();
+            return;
+          }
+          clearProductFieldsKeepCat();
+          productEl.value = rawName;
+          catDetailEl.value = targetCat;
+          lastCatDetailValue = targetCat;
+        }
         if (matchEntry.ean && !eanEl.value.trim()) eanEl.value = matchEntry.ean;
         if (matchEntry.brand && !brandEl.value.trim()) brandEl.value = matchEntry.brand;
         if (matchEntry.packCount !== undefined && matchEntry.packCount !== null) countAmountEl.value = String(Number(parsePackCount(matchEntry.packCount))).replace(".", ",");
         if (!amountEl.value && matchEntry.amount !== null && matchEntry.amount !== undefined) amountEl.value = String(matchEntry.amount).replace(".", ",");
         if (!unitEl.value && matchEntry.unit) unitEl.value = normUnit(matchEntry.unit);
-        if (!catDetailEl.value && matchEntry.catDetail) catDetailEl.value = matchEntry.catDetail;
+        if (!catDetailEl.value && targetCat) {
+          catDetailEl.value = targetCat;
+          lastCatDetailValue = targetCat;
+        }
         syncEntryImagePreview(getEntryImageUrl(matchEntry));
       }
 
@@ -2445,7 +2505,10 @@
         countAmountEl.value = String(parsePackCount(it.packCount));
         amountEl.value = it.amount != null ? String(it.amount).replace(".", ",") : "";
         unitEl.value = normUnit(it.unit);
-        if (it.catDetail) catDetailEl.value = it.catDetail;
+        if (it.catDetail) {
+          catDetailEl.value = it.catDetail;
+          lastCatDetailValue = it.catDetail;
+        }
         syncEntryImagePreview(getEntryImageUrl(it));
         flushFilterUpdateNow();
         showStatus("ok", "Artikel '" + (it.productName || it.ean) + "' übernommen.");
@@ -2454,6 +2517,7 @@
       function clearEntryFields() {
         eanEl.value = ""; priceEl.value = ""; productEl.value = ""; brandEl.value = "";
         countAmountEl.value = "1"; amountEl.value = ""; unitEl.value = ""; catDetailEl.value = "";
+        lastCatDetailValue = "";
         closeEanSuggestions();
         syncEntryImagePreview("");
         linkOff.href = "https://world.openfoodfacts.org/";
@@ -2494,10 +2558,31 @@
         flushFilterUpdateNow();
       });
 
-      [unitEl, catDetailEl].forEach(function (el) {
-        el.addEventListener("change", function () {
-          flushFilterUpdateNow();
-        });
+      unitEl.addEventListener("change", function () {
+        flushFilterUpdateNow();
+      });
+
+      catDetailEl.addEventListener("change", function () {
+        var newCat = catDetailEl.value.trim();
+        var hasProductData = Boolean(
+          eanEl.value.trim() ||
+          productEl.value.trim() ||
+          brandEl.value.trim()
+        );
+        if (hasProductData && newCat.toLowerCase() !== String(lastCatDetailValue || "").trim().toLowerCase()) {
+          var labelText = newCat ? ("\"" + newCat + "\"") : "keine Produktart";
+          var ok = window.confirm(
+            "Es ist bereits ein konkretes Produkt eingetragen.\n\n" +
+            "Möchten Sie die Produktart wirklich auf " + labelText + " ändern? Dabei werden die anderen Eingabefelder gelöscht."
+          );
+          if (!ok) {
+            catDetailEl.value = lastCatDetailValue || "";
+            return;
+          }
+          clearProductFieldsKeepCat();
+        }
+        lastCatDetailValue = newCat;
+        flushFilterUpdateNow();
       });
 
       var html5QrCode = null, isScanning = false;
