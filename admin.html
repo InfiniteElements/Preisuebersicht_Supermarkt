@@ -1380,7 +1380,7 @@
       <h1>Supermarkt Preisübersicht  |  Administration</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 2.75</span>
+        <span class="version-badge">Version 2.76</span>
       </div>
     </header>
 
@@ -4755,6 +4755,25 @@
             }
           }
         }
+
+        if (cleanImgUrl && opts.propagateToExisting) {
+          var itemEan = String(item.ean || "").trim();
+          var itemProdLow = String(item.productName || "").trim().toLowerCase();
+          var hasRealEan = isRealEan(itemEan);
+          var itemEanLow = itemEan.toLowerCase();
+          for (var j = 0; j < entries.length; j++) {
+            var other = entries[j];
+            if (!other) continue;
+            var otherEan = String(other.ean || "").trim();
+            var otherProdLow = String(other.productName || "").trim().toLowerCase();
+            var isSameProduct = hasRealEan
+              ? (otherEan.toLowerCase() === itemEanLow)
+              : (itemProdLow && otherProdLow === itemProdLow);
+            if (isSameProduct) {
+              other.imageUrl = cleanImgUrl;
+            }
+          }
+        }
       }
 
       function renderUnitSelectHtml(selected) {
@@ -5023,8 +5042,29 @@
         };
 
         var oldProduct = String(entries[idx].productName || "").trim();
+        var oldImgUrl = sanitizeUrl(entries[idx].imageUrl);
         entries[idx] = updated;
         updateCatalogFromEntry(updated, { propagateToExisting: true });
+
+        var updatedImgCount = 0;
+        if (newImgUrl && newImgUrl !== oldImgUrl) {
+          var targetEan = String(newEan || "").trim();
+          var targetEanLow = targetEan.toLowerCase();
+          var targetProdLow = String(newProduct || "").trim().toLowerCase();
+          var hasReal = isRealEan(targetEan);
+          for (var mIdx = 0; mIdx < entries.length; mIdx++) {
+            if (mIdx === idx) continue;
+            var otherEntry = entries[mIdx];
+            if (!otherEntry) continue;
+            var otherEanLow = String(otherEntry.ean || "").trim().toLowerCase();
+            var otherProdLow = String(otherEntry.productName || "").trim().toLowerCase();
+            var sameProd = hasReal ? (otherEanLow === targetEanLow) : (targetProdLow && otherProdLow === targetProdLow);
+            if (sameProd && sanitizeUrl(otherEntry.imageUrl) !== newImgUrl) {
+              otherEntry.imageUrl = newImgUrl;
+              updatedImgCount++;
+            }
+          }
+        }
 
         var updatedNameCount = 0;
         if (isRealEan(newEan) && newProduct && newProduct !== oldProduct) {
@@ -5051,8 +5091,11 @@
 
         editingIndex = null;
         saveAndRender();
-        if (updatedNameCount > 0) {
-          showStatus("ok", "Eintrag aktualisiert und Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge übertragen.");
+        var extraParts = [];
+        if (updatedNameCount > 0) extraParts.push("Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge");
+        if (updatedImgCount > 0) extraParts.push("Bild-Link auf " + updatedImgCount + " weitere(n) Eintrag/Einträge");
+        if (extraParts.length > 0) {
+          showStatus("ok", "Eintrag aktualisiert und " + extraParts.join(" sowie ") + " übertragen.");
         } else {
           showStatus("ok", "Eintrag aktualisiert.");
         }
@@ -5282,7 +5325,19 @@
 
         entries.unshift(newItem);
         if (editingIndex !== null) editingIndex++;
+        var prevImgByIndex = [];
+        for (var pI = 0; pI < entries.length; pI++) {
+          prevImgByIndex.push(sanitizeUrl(entries[pI].imageUrl));
+        }
         updateCatalogFromEntry(newItem, { propagateToExisting: true });
+        var updatedImgCount = 0;
+        if (cleanImgUrl) {
+          for (var cI = 1; cI < entries.length; cI++) {
+            if (sanitizeUrl(entries[cI].imageUrl) === cleanImgUrl && prevImgByIndex[cI] !== cleanImgUrl) {
+              updatedImgCount++;
+            }
+          }
+        }
 
         var updatedNameCount = 0;
         if (isRealEan(ean) && productName) {
@@ -5309,8 +5364,11 @@
         saveAndRender();
 
         clearEntryFields();
-        if (updatedNameCount > 0) {
-          showStatus("ok", "Eintrag gespeichert und Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge übertragen.");
+        var subParts = [];
+        if (updatedNameCount > 0) subParts.push("Produktname auf " + updatedNameCount + " weitere(n) Eintrag/Einträge");
+        if (updatedImgCount > 0) subParts.push("Bild-Link auf " + updatedImgCount + " weitere(n) Eintrag/Einträge");
+        if (subParts.length > 0) {
+          showStatus("ok", "Eintrag gespeichert und " + subParts.join(" sowie ") + " übertragen.");
         } else {
           showStatus("ok", "Eintrag gespeichert.");
         }
