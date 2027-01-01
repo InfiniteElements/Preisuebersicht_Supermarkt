@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supermarkt Preisübersicht  |  Einkaufsliste</title>
+  <title>Einkaufsliste</title>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -155,6 +155,42 @@
       font-size: 0.98rem;
       font-weight: 700;
       color: #0f172a;
+    }
+
+    .count-split-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 8px;
+    }
+
+    .stats-image-wrap {
+      margin: 0 0 12px 0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stats-image-wrap a {
+      display: block;
+      text-decoration: none;
+    }
+
+    .stats-image-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 190px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .stats-image-caption {
+      margin-top: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--secondary);
     }
 
     .stats-empty {
@@ -633,10 +669,10 @@
   <div class="container">
     <div class="desktop-sticky-header" id="desktop-sticky-header">
       <header class="top-banner">
-        <h1>Supermarkt Preisübersicht  |  Einkaufsliste</h1>
+        <h1>Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.13</span>
+          <span class="version-badge">Version 1.14</span>
         </div>
       </header>
 
@@ -662,10 +698,22 @@
           </div>
 
           <div class="entry-grid">
-            <label>
-              Anzahl *
-              <input type="text" id="entry-count" inputmode="text" value="1x" placeholder="z. B. 2x oder 3 kg" />
-            </label>
+            <div class="field-wrap">
+              <label for="entry-count">Anzahl *</label>
+              <div class="count-split-row">
+                <input type="text" id="entry-count" inputmode="decimal" value="1" placeholder="z. B. 2" aria-label="Anzahl Zahl" />
+                <select id="entry-count-unit" aria-label="Anzahl Einheit">
+                  <option value="x">x</option>
+                  <option value="kg">kg</option>
+                  <option value="l">l</option>
+                  <option value="St.">St.</option>
+                  <option value="Paar">Paar</option>
+                  <option value="Bund">Bund</option>
+                  <option value="Blatt">Blatt</option>
+                  <option value="m">m</option>
+                </select>
+              </div>
+            </div>
 
             <div class="field-wrap" id="product-field-wrap">
               <label for="entry-product">Produktname *</label>
@@ -730,6 +778,7 @@
       var shoppingListEl = document.getElementById("shopping-list");
 
       var entryCountEl = document.getElementById("entry-count");
+      var entryCountUnitEl = document.getElementById("entry-count-unit");
       var productFieldWrap = document.getElementById("product-field-wrap");
       var entryProductEl = document.getElementById("entry-product");
       var productSuggestMenu = document.getElementById("product-suggest-menu");
@@ -784,6 +833,14 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function sanitizeUrl(rawUrl) {
+        var s = String(rawUrl || "").trim();
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s) && /^www\./i.test(s)) s = "https://" + s;
+        if (/^https?:\/\/[^\s"'<>]+$/i.test(s)) return s;
+        return "";
       }
 
       function parseCsvLine(line, sep) {
@@ -1014,6 +1071,7 @@
         var idxUnit = findCol(["einheit", "unit"], 5);
         var idxPrice = findCol(["preis_eur", "preis", "price"], 7);
         var idxStore = findCol(["anbieter", "markt", "store"], 6);
+        var idxImgUrl = findCol(["bild_url", "bildurl", "bild-url", "bild link", "bildlink", "image_url", "imageurl", "bild"], 15);
 
         function parseNumLocal(raw) {
           if (raw === null || raw === undefined) return null;
@@ -1035,6 +1093,7 @@
           var amtVal = idxAmt !== -1 ? parseNumLocal(row[idxAmt]) : null;
           var unitVal = idxUnit !== -1 ? String(row[idxUnit] || "").trim() : "";
           var storeVal = idxStore !== -1 ? String(row[idxStore] || "").trim() : "";
+          var imgVal = idxImgUrl !== -1 ? sanitizeUrl(row[idxImgUrl] || "") : "";
           var unitPriceVal = (priceVal !== null && amtVal !== null && amtVal > 0 && countVal > 0)
             ? priceVal / (countVal * amtVal)
             : null;
@@ -1047,7 +1106,8 @@
               price: priceVal,
               unitPrice: unitPriceVal,
               unit: unitVal,
-              store: storeVal
+              store: storeVal,
+              imageUrl: imgVal
             });
           }
 
@@ -1057,11 +1117,13 @@
             map[key] = {
               productName: prod,
               brand: brandVal,
-              productType: typeVal
+              productType: typeVal,
+              imageUrl: imgVal
             };
           } else {
             if (!map[key].brand && brandVal) map[key].brand = brandVal;
             if (!map[key].productType && typeVal) map[key].productType = typeVal;
+            if (!map[key].imageUrl && imgVal) map[key].imageUrl = imgVal;
           }
         }
         priceListEntries = parsedEntries;
@@ -1595,6 +1657,36 @@
         }
 
         var html = [];
+        var statsImageUrl = "";
+        for (var im = 0; im < matched.length; im++) {
+          if (matched[im].imageUrl) {
+            statsImageUrl = sanitizeUrl(matched[im].imageUrl);
+            if (statsImageUrl) break;
+          }
+        }
+        if (!statsImageUrl && prodLow && priceListCatalog[prodLow] && priceListCatalog[prodLow].imageUrl) {
+          statsImageUrl = sanitizeUrl(priceListCatalog[prodLow].imageUrl);
+        }
+        if (!statsImageUrl && prodLow) {
+          var catKeys = Object.keys(storedCatalog);
+          for (var ck = 0; ck < catKeys.length; ck++) {
+            var ce = storedCatalog[catKeys[ck]];
+            if (ce && String(ce.productName || "").trim().toLowerCase() === prodLow && ce.imageUrl) {
+              statsImageUrl = sanitizeUrl(ce.imageUrl);
+              if (statsImageUrl) break;
+            }
+          }
+        }
+        if (statsImageUrl) {
+          html.push(
+            '<div class="stats-image-wrap">' +
+              '<a href="' + esc(statsImageUrl) + '" target="_blank" rel="noopener noreferrer" title="Produktbild in neuem Tab öffnen">' +
+                '<img src="' + esc(statsImageUrl) + '" alt="' + esc(target.productName || "Produktbild") + '" onerror="this.closest('.stats-image-wrap').style.display='none';" />' +
+                '<div class="stats-image-caption">Produktbild ↗</div>' +
+              '</a>' +
+            '</div>'
+          );
+        }
         if (uMetrics) {
           var suffix = dominantUnit || "Einheit";
           html.push(
@@ -1633,13 +1725,35 @@
         statsContentEl.innerHTML = data.bodyHtml;
       }
 
-      function normalizeCountDisplay(raw) {
+      var COUNT_UNITS = ["x", "kg", "l", "St.", "Paar", "Bund", "Blatt", "m"];
+
+      function parseCountParts(raw) {
         var s = String(raw || "").trim();
-        if (!s) return "1x";
-        if (/x$/i.test(s)) {
-          return s.slice(0, -1).trim() + "x";
+        if (!s) return { num: "1", unit: "x" };
+        for (var i = 0; i < COUNT_UNITS.length; i++) {
+          var u = COUNT_UNITS[i];
+          var escU = u.replace(".", "\\.");
+          var re = new RegExp("^([0-9.,]+)\\s*" + escU + "$", "i");
+          var m = re.exec(s);
+          if (m) {
+            return { num: m[1].trim() || "1", unit: u };
+          }
         }
-        return s + "x";
+        if (/x$/i.test(s)) {
+          return { num: s.slice(0, -1).trim() || "1", unit: "x" };
+        }
+        return { num: s, unit: "x" };
+      }
+
+      function formatCountValue(numRaw, unitRaw) {
+        var num = String(numRaw || "").trim() || "1";
+        var u = String(unitRaw || "x").trim() || "x";
+        return u === "x" ? (num + "x") : (num + " " + u);
+      }
+
+      function normalizeCountDisplay(raw) {
+        var parts = parseCountParts(raw);
+        return formatCountValue(parts.num, parts.unit);
       }
 
       function saveItems() {
@@ -1731,7 +1845,9 @@
         if (typeof editIndex === "number" && editIndex >= 0 && editIndex < items.length) {
           editingIdx = editIndex;
           var target = items[editIndex];
-          entryCountEl.value = normalizeCountDisplay(target.count);
+          var cParts = parseCountParts(target.count);
+          entryCountEl.value = cParts.num;
+          entryCountUnitEl.value = cParts.unit;
           entryProductEl.value = target.productName;
           populateProductTypeDropdown(target.productType);
           entryBrandEl.value = target.brand || "";
@@ -1743,7 +1859,7 @@
         }
         syncPanelMode();
         entryPanel.classList.add("open");
-        entryCountEl.focus();
+        entryProductEl.focus();
       }
 
       function closePanel() {
@@ -1754,7 +1870,8 @@
       }
 
       function clearForm() {
-        entryCountEl.value = "1x";
+        entryCountEl.value = "1";
+        entryCountUnitEl.value = "x";
         entryProductEl.value = "";
         entryTypeEl.value = "";
         entryBrandEl.value = "";
@@ -1774,7 +1891,7 @@
       btnCancelEdit.addEventListener("click", closePanel);
       btnClearEntry.addEventListener("click", function () {
         clearForm();
-        entryCountEl.focus();
+        entryProductEl.focus();
       });
 
       btnSaveEntry.addEventListener("click", function () {
@@ -1785,7 +1902,7 @@
           return;
         }
 
-        var countVal = normalizeCountDisplay(entryCountEl.value);
+        var countVal = formatCountValue(entryCountEl.value, entryCountUnitEl.value);
         var productType = entryTypeEl.value.trim();
         var brandVal = normalizeOptionalValue(entryBrandEl.value);
 
