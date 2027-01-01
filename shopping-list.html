@@ -203,6 +203,69 @@
       line-height: 1.45;
     }
 
+    .block-bio {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .block-bio.no-bio {
+      border-color: #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    .shopping-block.bought .block-bio {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .bio-tristate-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+      min-height: 40px;
+    }
+
+    .bio-tristate-row:hover {
+      background: #f8fafc;
+    }
+
+    .bio-tristate-checkbox {
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      margin: 0;
+      accent-color: #15803d;
+      cursor: pointer;
+    }
+
+    .bio-tristate-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .bio-tristate-hint {
+      margin-left: auto;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
     .block-brand {
       font-size: 0.84rem;
       font-weight: 600;
@@ -672,7 +735,7 @@
         <h1>Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.15</span>
+          <span class="version-badge">Version 1.16</span>
         </div>
       </header>
 
@@ -733,6 +796,15 @@
               <input type="text" id="entry-brand" autocomplete="off" placeholder="z. B. Milka, Ja!..." />
               <div class="suggest-menu" id="brand-suggest-menu" role="listbox" aria-label="Bekannte Marken"></div>
             </div>
+
+            <div class="field-wrap" style="grid-column: 1 / -1;">
+              <label>Bio (für Preisfilter)</label>
+              <div class="bio-tristate-row" id="bio-tristate-wrap" role="checkbox" aria-checked="mixed" tabindex="0" title="Klicken zum Wechseln: Egal → Nur Bio → Konventionell (Nein)">
+                <input type="checkbox" id="entry-bio" class="bio-tristate-checkbox" />
+                <span class="bio-tristate-label" id="entry-bio-label">Egal (alle Produkte)</span>
+                <span class="bio-tristate-hint" id="entry-bio-hint">Klick: Egal → Bio → Nein</span>
+              </div>
+            </div>
           </div>
 
           <div class="entry-actions">
@@ -786,6 +858,9 @@
       var brandFieldWrap = document.getElementById("brand-field-wrap");
       var entryBrandEl = document.getElementById("entry-brand");
       var brandSuggestMenu = document.getElementById("brand-suggest-menu");
+      var bioTristateWrap = document.getElementById("bio-tristate-wrap");
+      var entryBioEl = document.getElementById("entry-bio");
+      var entryBioLabelEl = document.getElementById("entry-bio-label");
       var entryPanelTitleEl = document.getElementById("entry-panel-title");
       var btnSaveEntry = document.getElementById("btn-save-entry");
       var btnCancelEdit = document.getElementById("btn-cancel-edit");
@@ -809,6 +884,8 @@
       var activeStatsIdx = -1;
 
       var typeManuallyOverridden = false;
+      var bioManuallyOverridden = false;
+      var bioState = "any"; // "any" | "yes" | "no"
       var lastProductKeyForOverride = "";
 
       function showStatus(type, msg) {
@@ -841,6 +918,54 @@
         if (!/^https?:\/\//i.test(s) && /^www\./i.test(s)) s = "https://" + s;
         if (/^https?:\/\/[^\s"'<>]+$/i.test(s)) return s;
         return "";
+      }
+
+      function normalizeBioState(raw) {
+        var s = String(raw == null ? "" : raw).trim().toLowerCase();
+        if (s === "yes" || s === "ja" || s === "bio" || s === "true" || s === "1" || s === "x") return "yes";
+        if (s === "no" || s === "nein" || s === "konventionell" || s === "false" || s === "0") return "no";
+        return "any";
+      }
+
+      function inferBioFromText(text) {
+        var s = String(text || "").trim().toLowerCase();
+        if (!s) return "any";
+        if (/(^|[^a-zäöüß])bio([^a-zäöüß]|$)/i.test(s)) return "yes";
+        return "any";
+      }
+
+      function setBioTriState(state) {
+        var norm = normalizeBioState(state);
+        bioState = norm;
+        if (norm === "yes") {
+          entryBioEl.indeterminate = false;
+          entryBioEl.checked = true;
+          entryBioLabelEl.textContent = "Nur Bio";
+          bioTristateWrap.setAttribute("aria-checked", "true");
+        } else if (norm === "no") {
+          entryBioEl.indeterminate = false;
+          entryBioEl.checked = false;
+          entryBioLabelEl.textContent = "Nein (konventionell)";
+          bioTristateWrap.setAttribute("aria-checked", "false");
+        } else {
+          entryBioEl.indeterminate = true;
+          entryBioEl.checked = false;
+          entryBioLabelEl.textContent = "Egal (alle Produkte)";
+          bioTristateWrap.setAttribute("aria-checked", "mixed");
+        }
+      }
+
+      function cycleBioTriState() {
+        bioManuallyOverridden = true;
+        if (bioState === "any") setBioTriState("yes");
+        else if (bioState === "yes") setBioTriState("no");
+        else setBioTriState("any");
+        renderPriceStats({
+          productName: entryProductEl.value.trim(),
+          productType: entryTypeEl.value.trim(),
+          brand: entryBrandEl.value.trim(),
+          bio: bioState
+        });
       }
 
       function parseCsvLine(line, sep) {
@@ -1072,6 +1197,7 @@
         var idxPrice = findCol(["preis_eur", "preis", "price"], 7);
         var idxStore = findCol(["anbieter", "markt", "store"], 6);
         var idxImgUrl = findCol(["bild_url", "bildurl", "bild-url", "bild link", "bildlink", "image_url", "imageurl", "bild"], 15);
+        var idxBio = findCol(["bio", "is_bio", "bioprodukt"], -1);
 
         function parseNumLocal(raw) {
           if (raw === null || raw === undefined) return null;
@@ -1094,6 +1220,9 @@
           var unitVal = idxUnit !== -1 ? String(row[idxUnit] || "").trim() : "";
           var storeVal = idxStore !== -1 ? String(row[idxStore] || "").trim() : "";
           var imgVal = idxImgUrl !== -1 ? sanitizeUrl(row[idxImgUrl] || "") : "";
+          var bioRawVal = idxBio !== -1 ? String(row[idxBio] || "").trim() : "";
+          var bioVal = normalizeBioState(bioRawVal);
+          if (bioVal === "any") bioVal = inferBioFromText(prod + " " + brandVal);
           var unitPriceVal = (priceVal !== null && amtVal !== null && amtVal > 0 && countVal > 0)
             ? priceVal / (countVal * amtVal)
             : null;
@@ -1107,7 +1236,8 @@
               unitPrice: unitPriceVal,
               unit: unitVal,
               store: storeVal,
-              imageUrl: imgVal
+              imageUrl: imgVal,
+              bio: bioVal
             });
           }
 
@@ -1118,12 +1248,14 @@
               productName: prod,
               brand: brandVal,
               productType: typeVal,
-              imageUrl: imgVal
+              imageUrl: imgVal,
+              bio: bioVal
             };
           } else {
             if (!map[key].brand && brandVal) map[key].brand = brandVal;
             if (!map[key].productType && typeVal) map[key].productType = typeVal;
             if (!map[key].imageUrl && imgVal) map[key].imageUrl = imgVal;
+            if (map[key].bio === "any" && bioVal !== "any") map[key].bio = bioVal;
           }
         }
         priceListEntries = parsedEntries;
@@ -1344,18 +1476,26 @@
         var cleanKey = String(name || "").trim().toLowerCase();
         if (cleanKey !== lastProductKeyForOverride) {
           typeManuallyOverridden = false;
+          bioManuallyOverridden = false;
           lastProductKeyForOverride = cleanKey;
         }
 
         var found = findCatalogProduct(name);
-        if (!found) return;
-
-        if (found.productType && (forceTypeUpdate || !typeManuallyOverridden)) {
-          populateProductTypeDropdown(found.productType);
+        if (found) {
+          if (found.productType && (forceTypeUpdate || !typeManuallyOverridden)) {
+            populateProductTypeDropdown(found.productType);
+          }
+          var cleanFoundBrand = normalizeOptionalValue(found.brand);
+          if (cleanFoundBrand && (overwriteBrand || !normalizeOptionalValue(entryBrandEl.value))) {
+            entryBrandEl.value = cleanFoundBrand;
+          }
         }
-        var cleanFoundBrand = normalizeOptionalValue(found.brand);
-        if (cleanFoundBrand && (overwriteBrand || !normalizeOptionalValue(entryBrandEl.value))) {
-          entryBrandEl.value = cleanFoundBrand;
+
+        if (!bioManuallyOverridden) {
+          var inferredBio = (found && found.bio && found.bio !== "any")
+            ? found.bio
+            : inferBioFromText(name + " " + (found && found.brand ? found.brand : entryBrandEl.value));
+          setBioTriState(inferredBio);
         }
       }
 
@@ -1364,9 +1504,24 @@
         renderPriceStats({
           productName: entryProductEl.value.trim(),
           productType: entryTypeEl.value.trim(),
-          brand: entryBrandEl.value.trim()
+          brand: entryBrandEl.value.trim(),
+          bio: bioState
         });
       });
+
+      bioTristateWrap.addEventListener("click", function (e) {
+        if (e.target === entryBioEl) e.preventDefault();
+        cycleBioTriState();
+      });
+
+      bioTristateWrap.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          cycleBioTriState();
+        }
+      });
+
+      setBioTriState("any");
 
       productSuggestMenu.addEventListener("mousedown", function (e) {
         var row = e.target.closest(".suggest-item[data-idx]");
@@ -1592,6 +1747,7 @@
         var prodLow = String(target.productName || "").trim().toLowerCase();
         var typeLow = String(target.productType || "").trim().toLowerCase();
         var brandLow = normalizeOptionalValue(target.brand).toLowerCase();
+        var bioFilter = normalizeBioState(target.bio);
 
         var exactMatches = priceListEntries.filter(function (e) {
           return e.productName && e.productName.toLowerCase() === prodLow;
@@ -1609,11 +1765,15 @@
           matched = priceListEntries.filter(function (e) {
             var okType = !typeLow || (e.productType && e.productType.toLowerCase() === typeLow);
             var okBrand = !brandLow || (e.brand && e.brand.toLowerCase() === brandLow);
-            return okType && okBrand && (typeLow || brandLow);
+            var entryBio = normalizeBioState(e.bio);
+            var okBio = (bioFilter === "any") || (bioFilter === "yes" && entryBio === "yes") || (bioFilter === "no" && entryBio !== "yes");
+            return okType && okBrand && okBio && (typeLow || brandLow || bioFilter !== "any");
           });
           var parts = [];
           if (typeLow) parts.push("Produktart: " + target.productType);
           if (brandLow) parts.push("Marke: " + target.brand);
+          if (bioFilter === "yes") parts.push("Nur Bio");
+          else if (bioFilter === "no") parts.push("Konventionell");
           scopeLabel = parts.length ? "Filter" : "Kein Treffer";
           contextText = parts.length
             ? "Artikel nicht direkt in Preisliste – gefiltert auf " + parts.join(" · ") + " (" + matched.length + " Einträge)."
@@ -1776,6 +1936,7 @@
               productName: String(it.productName || "").trim(),
               productType: String(it.productType || "").trim(),
               brand: String(it.brand || "").trim(),
+              bio: normalizeBioState(it.bio),
               bought: Boolean(it.bought)
             };
           }).filter(function (it) { return Boolean(it.productName); });
@@ -1820,6 +1981,7 @@
                   '<span class="block-product">' + esc(it.productName) + "</span>" +
                   (it.productType ? '<span class="block-type">' + esc(it.productType) + "</span>" : '<span class="block-meta">Ohne Produktart</span>') +
                   (it.brand ? '<span class="block-brand">' + esc(it.brand) + "</span>" : "") +
+                  (it.bio === "yes" ? '<span class="block-bio">Bio</span>' : (it.bio === "no" ? '<span class="block-bio no-bio">Konv.</span>' : "")) +
                 "</div>" +
                 '<div class="block-actions">' +
                   '<button type="button" class="icon-btn" data-up="' + idx + '" title="Nach oben verschieben" aria-label="Nach oben verschieben"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
@@ -1851,7 +2013,9 @@
           entryProductEl.value = target.productName;
           populateProductTypeDropdown(target.productType);
           entryBrandEl.value = target.brand || "";
+          setBioTriState(target.bio || "any");
           typeManuallyOverridden = true;
+          bioManuallyOverridden = true;
           lastProductKeyForOverride = String(target.productName || "").trim().toLowerCase();
         } else {
           editingIdx = -1;
@@ -1875,7 +2039,9 @@
         entryProductEl.value = "";
         entryTypeEl.value = "";
         entryBrandEl.value = "";
+        setBioTriState("any");
         typeManuallyOverridden = false;
+        bioManuallyOverridden = false;
         lastProductKeyForOverride = "";
         closeProductSuggestions();
         closeBrandSuggestions();
@@ -1911,6 +2077,7 @@
           items[editingIdx].productName = productName;
           items[editingIdx].productType = productType;
           items[editingIdx].brand = brandVal;
+          items[editingIdx].bio = bioState;
           activeStatsItem = items[editingIdx];
           activeStatsIdx = editingIdx;
           saveItems();
@@ -1927,6 +2094,7 @@
           productName: productName,
           productType: productType,
           brand: brandVal,
+          bio: bioState,
           bought: false
         };
         items.unshift(createdItem);
@@ -2047,13 +2215,14 @@
       }
 
       function buildShoppingCsv() {
-        var header = ["Anzahl", "Produktname", "Produktart", "Marke", "Gekauft"];
+        var header = ["Anzahl", "Produktname", "Produktart", "Marke", "Bio", "Gekauft"];
         var rows = items.map(function (it) {
           return [
             '"' + String(normalizeCountDisplay(it.count)).replace(/"/g, '""') + '"',
             '"' + String(it.productName || "").replace(/"/g, '""') + '"',
             '"' + String(it.productType || "").replace(/"/g, '""') + '"',
             '"' + String(it.brand || "").replace(/"/g, '""') + '"',
+            it.bio === "yes" ? "Ja" : (it.bio === "no" ? "Nein" : ""),
             it.bought ? "Ja" : "Nein"
           ].join(";");
         });
@@ -2130,6 +2299,7 @@
           var idxProd = findCol(["produktname", "produkt", "name"], 1);
           var idxType = findCol(["produktart", "kategorie", "type"], 2);
           var idxBrand = findCol(["marke", "hersteller", "brand"], 3);
+          var idxBio = findCol(["bio", "is_bio"], -1);
           var idxBought = findCol(["gekauft", "bought", "erledigt"], 4);
 
           var imported = [];
@@ -2144,6 +2314,7 @@
               productName: prod,
               productType: idxType !== -1 ? String(row[idxType] || "").trim() : "",
               brand: idxBrand !== -1 ? String(row[idxBrand] || "").trim() : "",
+              bio: idxBio !== -1 ? normalizeBioState(row[idxBio]) : "any",
               bought: isBought
             });
           }
