@@ -1476,6 +1476,7 @@
               <option value="Paar">Paar</option>
               <option value="Bund">Bund</option>
               <option value="Blatt">Blatt</option>
+              <option value="m">m</option>
             </select>
           </label>
 
@@ -1840,7 +1841,7 @@
         "SuperMarkt24",
         "E-Foodservice"
       ];
-      var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt"];
+      var ALLOWED_UNITS = ["kg", "l", "St.", "Paar", "Bund", "Blatt", "m"];
 
       var EXCEL_SYMBOL_PRESETS = {
         "e center": {
@@ -2831,6 +2832,7 @@
         if (low === "paar") return "Paar";
         if (low === "bund") return "Bund";
         if (low === "blatt" || low === "bl.") return "Blatt";
+        if (low === "m" || low === "meter") return "m";
         return "";
       }
 
