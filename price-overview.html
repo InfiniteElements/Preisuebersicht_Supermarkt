@@ -141,6 +141,10 @@
       margin-bottom: 14px;
     }
 
+    .card-header.is-collapsed {
+      margin-bottom: 0;
+    }
+
     h2, .chart-title, .card-header .chart-title { font-size: 1.14rem; font-weight: 700; line-height: 1.3; margin: 0; }
     .chart-panel .chart-title { font-size: 0.94rem; color: #0f172a; }
     .filter-help-footer {
@@ -218,6 +222,86 @@
     .collapsible-details-wrap.open { display: block; }
     .collapsible-section { display: none; }
     .collapsible-section.open { display: block; }
+
+    /* Screenshot-Stil: kompakte Ein-/Ausblenden-Buttons mit Dropdown-Pfeil */
+    .section-toggle-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    button.section-toggle-btn {
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button.section-toggle-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    button.section-toggle-btn.active,
+    button.section-toggle-btn[aria-expanded="true"] {
+      background: #ffffff;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+
+    .section-toggle-caret {
+      font-size: 0.68rem;
+      line-height: 1;
+      color: #334155;
+      transition: transform 0.15s ease;
+    }
+
+    button.section-toggle-btn[aria-expanded="true"] .section-toggle-caret {
+      transform: rotate(180deg);
+    }
+
+    .section-toggle-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      min-width: 170px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      padding: 4px;
+      z-index: 40;
+    }
+
+    .section-toggle-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .section-toggle-item {
+      width: 100%;
+      justify-content: flex-start;
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .section-toggle-item:hover {
+      background: #f1f5f9;
+    }
 
     .compare-bio-switch {
       display: inline-flex;
@@ -863,6 +947,7 @@
     .col-hidden { display: none !important; }
     .empty { color: var(--muted); text-align: center; padding: 18px; }
     .list-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .list-header.is-collapsed { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -871,7 +956,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.24</span>
+        <span class="version-badge">Version 1.25</span>
       </div>
     </header>
 
@@ -1027,9 +1112,17 @@
     </div>
 
     <div class="card" id="card-price-comparison">
-      <div class="card-header">
+      <div class="card-header is-collapsed">
         <h2>Preisvergleich</h2>
-        <button type="button" id="btn-toggle-compare" class="small-btn" aria-expanded="false" aria-controls="section-compare-body">Preisvergleich einblenden</button>
+        <div class="section-toggle-wrap" data-section-toggle="compare">
+          <button type="button" id="btn-toggle-compare" class="section-toggle-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="section-compare-body">
+            <span class="section-toggle-label">Einblenden</span>
+            <span class="section-toggle-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="section-toggle-menu" role="menu">
+            <button type="button" class="section-toggle-item" role="menuitem" data-section-action="toggle">Einblenden</button>
+          </div>
+        </div>
       </div>
 
       <div class="collapsible-section" id="section-compare-body">
@@ -1089,9 +1182,17 @@
     </div>
 
     <div class="card" id="card-chart">
-      <div class="card-header">
+      <div class="card-header is-collapsed">
         <h2 class="chart-title">Preisverlauf</h2>
-        <button type="button" id="btn-toggle-chart" class="small-btn" aria-expanded="false" aria-controls="section-chart">Diagramm einblenden</button>
+        <div class="section-toggle-wrap" data-section-toggle="chart">
+          <button type="button" id="btn-toggle-chart" class="section-toggle-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="section-chart">
+            <span class="section-toggle-label">Einblenden</span>
+            <span class="section-toggle-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="section-toggle-menu" role="menu">
+            <button type="button" class="section-toggle-item" role="menuitem" data-section-action="toggle">Einblenden</button>
+          </div>
+        </div>
       </div>
 
       <section class="chart-panel collapsible-section" id="section-chart" aria-label="Preisverlauf">
@@ -1106,13 +1207,21 @@
     </div>
 
     <div class="card" id="card-list">
-      <div class="list-header">
+      <div class="list-header is-collapsed">
         <div>
           <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
           <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-          <button type="button" id="btn-toggle-list" class="list-action" aria-expanded="false" aria-controls="section-list">Liste einblenden</button>
+          <div class="section-toggle-wrap" data-section-toggle="list">
+            <button type="button" id="btn-toggle-list" class="section-toggle-btn" aria-expanded="false" aria-haspopup="menu" aria-controls="section-list">
+              <span class="section-toggle-label">Einblenden</span>
+              <span class="section-toggle-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="section-toggle-menu" role="menu">
+              <button type="button" class="section-toggle-item" role="menuitem" data-section-action="toggle">Einblenden</button>
+            </div>
+          </div>
           <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
           <button type="button" id="btn-import" class="list-action">Liste importieren</button>
           <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
@@ -1549,13 +1658,11 @@
           return Math.max(0, Math.min(180, ratio * 180));
         };
 
-        // Farbzonen: Grün (0-60), Gelb (60-120), Rot (120-180)
         var bgArcs =
           '<path d="' + arcPath(0, 60, r) + '" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="butt" />' +
           '<path d="' + arcPath(60, 120, r) + '" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="butt" />' +
           '<path d="' + arcPath(120, 180, r) + '" fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="butt" />';
 
-        // Marker für Mittelwert (Teal) und Median (Violett)
         var markersHtml = "";
         if (stats.avg !== null && isFinite(stats.avg)) {
           var aDeg = degFromVal(stats.avg);
@@ -1568,7 +1675,6 @@
           markersHtml += '<line x1="' + mIn.x.toFixed(1) + '" y1="' + mIn.y.toFixed(1) + '" x2="' + mOut.x.toFixed(1) + '" y2="' + mOut.y.toFixed(1) + '" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2,1.5" />';
         }
 
-        // Dicke schwarze Nadel für aktuellen Preis
         var needleHtml = "";
         var captionText = modeLabel + (unitLabel ? " (€/" + unitLabel + ")" : "");
         var isBest = false, isWorst = false;
@@ -1917,10 +2023,17 @@
         if (items[brandActiveSuggestionIdx]) items[brandActiveSuggestionIdx].scrollIntoView({ block: "nearest" });
       });
 
+      function closeAllSectionMenus() {
+        document.querySelectorAll(".section-toggle-menu.open").forEach(function (m) {
+          m.classList.remove("open");
+        });
+      }
+
       document.addEventListener("click", function (e) {
         if (!eanFieldWrap.contains(e.target)) closeEanSuggestions();
         if (!productFieldWrap.contains(e.target)) closeProductSuggestions();
         if (!brandFieldWrap.contains(e.target)) closeBrandSuggestions();
+        if (!e.target.closest(".section-toggle-wrap")) closeAllSectionMenus();
       });
 
       function refreshSuggestions() {
@@ -2000,31 +2113,78 @@
         btnToggleExtraFields.textContent = isOpen ? "Reduzierte Ansicht" : "Erweiterte Ansicht";
       });
 
-      btnToggleCompare.addEventListener("click", function () {
-        var isOpen = !sectionCompareBody.classList.contains("open");
-        sectionCompareBody.classList.toggle("open", isOpen);
-        btnToggleCompare.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        btnToggleCompare.classList.toggle("active", isOpen);
-        btnToggleCompare.textContent = isOpen ? "Preisvergleich ausblenden" : "Preisvergleich einblenden";
-        if (isOpen) updatePriceComparison();
-      });
+      var sectionConfigs = {
+        compare: {
+          btn: btnToggleCompare,
+          section: sectionCompareBody,
+          onOpen: function () { updatePriceComparison(); }
+        },
+        chart: {
+          btn: btnToggleChart,
+          section: sectionChart,
+          onOpen: function () { updatePriceComparison(); }
+        },
+        list: {
+          btn: btnToggleList,
+          section: sectionList,
+          onOpen: function () { renderTableOnly(); }
+        }
+      };
 
-      btnToggleChart.addEventListener("click", function () {
-        var isOpen = !sectionChart.classList.contains("open");
-        sectionChart.classList.toggle("open", isOpen);
-        btnToggleChart.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        btnToggleChart.classList.toggle("active", isOpen);
-        btnToggleChart.textContent = isOpen ? "Diagramm ausblenden" : "Diagramm einblenden";
-        if (isOpen) updatePriceComparison();
-      });
+      function syncSectionToggleUi(key, isOpen) {
+        var cfg = sectionConfigs[key];
+        if (!cfg) return;
+        cfg.section.classList.toggle("open", isOpen);
+        cfg.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        cfg.btn.classList.toggle("active", isOpen);
+        var labelEl = cfg.btn.querySelector(".section-toggle-label");
+        var nextText = isOpen ? "Ausblenden" : "Einblenden";
+        if (labelEl) labelEl.textContent = nextText;
+        var wrap = cfg.btn.closest(".section-toggle-wrap");
+        if (wrap) {
+          var menuItem = wrap.querySelector(".section-toggle-item");
+          if (menuItem) menuItem.textContent = nextText;
+        }
+        var header = cfg.btn.closest(".card-header, .list-header");
+        if (header) header.classList.toggle("is-collapsed", !isOpen);
+      }
 
-      btnToggleList.addEventListener("click", function () {
-        var isOpen = !sectionList.classList.contains("open");
-        sectionList.classList.toggle("open", isOpen);
-        btnToggleList.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        btnToggleList.classList.toggle("active", isOpen);
-        btnToggleList.textContent = isOpen ? "Liste ausblenden" : "Liste einblenden";
-        if (isOpen) renderTableOnly();
+      function toggleSection(key) {
+        var cfg = sectionConfigs[key];
+        if (!cfg) return;
+        var isOpen = !cfg.section.classList.contains("open");
+        syncSectionToggleUi(key, isOpen);
+        if (isOpen && cfg.onOpen) cfg.onOpen();
+      }
+
+      document.querySelectorAll(".section-toggle-wrap[data-section-toggle]").forEach(function (wrap) {
+        var key = wrap.getAttribute("data-section-toggle");
+        var mainBtn = wrap.querySelector(".section-toggle-btn");
+        var menu = wrap.querySelector(".section-toggle-menu");
+        var menuItem = wrap.querySelector(".section-toggle-item");
+
+        if (mainBtn) {
+          mainBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var caret = e.target.closest(".section-toggle-caret");
+            if (caret && menu) {
+              var wasOpen = menu.classList.contains("open");
+              closeAllSectionMenus();
+              menu.classList.toggle("open", !wasOpen);
+              return;
+            }
+            closeAllSectionMenus();
+            toggleSection(key);
+          });
+        }
+
+        if (menuItem) {
+          menuItem.addEventListener("click", function (e) {
+            e.stopPropagation();
+            closeAllSectionMenus();
+            toggleSection(key);
+          });
+        }
       });
 
       function applyVatMarkup(vatPercent) {
@@ -2540,7 +2700,6 @@
           singlePriceNoteEl.textContent = "";
         }
 
-        // Preistacho aktualisieren (Variante A: Grundpreis über ALLE gefilterten Einträge; Fallback Einzelpreis)
         if (uStatsAll.min !== null && (validUnit !== null || mixedQty || !singlePrices.length)) {
           renderPriceGauge(validUnit, uStatsAll, "Grundpreis", f.selectedUnit || "");
         } else if (!mixedQty && sStats.min !== null) {
