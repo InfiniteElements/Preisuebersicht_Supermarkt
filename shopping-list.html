@@ -672,7 +672,7 @@
         <h1>Einkaufsliste</h1>
         <div class="top-banner-actions">
           <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-          <span class="version-badge">Version 1.14</span>
+          <span class="version-badge">Version 1.15</span>
         </div>
       </header>
 
@@ -1681,7 +1681,7 @@
           html.push(
             '<div class="stats-image-wrap">' +
               '<a href="' + esc(statsImageUrl) + '" target="_blank" rel="noopener noreferrer" title="Produktbild in neuem Tab öffnen">' +
-                '<img src="' + esc(statsImageUrl) + '" alt="' + esc(target.productName || "Produktbild") + '" onerror="this.closest('.stats-image-wrap').style.display='none';" />' +
+                '<img src="' + esc(statsImageUrl) + '" alt="' + esc(target.productName || "Produktbild") + '" onerror="this.parentNode.parentNode.style.display=\'none\';" />' +
                 '<div class="stats-image-caption">Produktbild ↗</div>' +
               '</a>' +
             '</div>'
