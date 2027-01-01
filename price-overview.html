@@ -833,7 +833,7 @@
       <h1>Supermarkt Preisübersicht</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></a>
-        <span class="version-badge">Version 1.16</span>
+        <span class="version-badge">Version 1.17</span>
       </div>
     </header>
 
@@ -945,9 +945,9 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="section-filter-selection">
       <div class="card-header">
-        <h2>Preisvergleich</h2>
+        <h2>Filter-Auswahl</h2>
         <div class="compare-controls">
           <div class="compare-scope-radio-group" role="radiogroup" aria-label="Vergleichsumfang">
             <label class="compare-scope-option active" data-scope-label="exact">
@@ -976,71 +976,77 @@
         <div class="filter-info" id="active-filter-info">Filter: Alle Einträge</div>
         <button type="button" id="btn-reset-all-filters" class="small-btn" style="display:none;">Filter zurücksetzen</button>
       </div>
+    </div>
 
-      <div class="compare-groups">
-        <section class="compare-group" aria-label="Grundpreis">
-          <div class="compare-group-head">
-            <h3 class="compare-group-title">Grundpreis</h3>
-            <span class="compare-group-tag">pro Einheit</span>
-          </div>
-          <div class="summary-grid">
-            <div class="stat-box highlight" id="box-live-unit-price">
-              <div class="stat-label">Aktueller Eintrag</div>
-              <div class="stat-value" id="live-unit-price">–</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Min-Grundpreis</div>
-              <div class="stat-value" id="unit-min">–</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Ø Grundpreis</div>
-              <div class="stat-value" id="unit-avg">–</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Max-Grundpreis</div>
-              <div class="stat-value" id="unit-max">–</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="compare-group" id="group-single-price" aria-label="Einzelpreis">
-          <div class="compare-group-head">
-            <h3 class="compare-group-title">Einzelpreis</h3>
-            <span class="compare-group-tag">pro Packung</span>
-          </div>
-          <div class="summary-grid">
-            <div class="stat-box highlight" id="box-live-single-price">
-              <div class="stat-label">Aktueller Eintrag</div>
-              <div class="stat-value" id="live-single-price">–</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Min-Einzelpreis</div>
-              <div class="stat-value" id="single-min">–</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Ø Einzelpreis</div>
-              <div class="stat-value" id="single-avg">–</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Max-Einzelpreis</div>
-              <div class="stat-value" id="single-max">–</div>
-            </div>
-          </div>
-          <div class="compare-group-note" id="single-price-note" style="display:none;"></div>
-        </section>
+    <div class="card" id="card-price-comparison">
+      <div class="card-header">
+        <h2>Preisvergleich</h2>
+        <button type="button" id="btn-toggle-compare" class="small-btn" aria-expanded="false" aria-controls="section-compare-body">Preisvergleich einblenden</button>
       </div>
 
-      <div class="compare-toolbar">
-        <div class="view-toggle-bar" role="group" aria-label="Zusätzliche Ansichten">
-          <button type="button" id="btn-toggle-chart" class="small-btn" aria-expanded="false" aria-controls="section-chart">Diagramm einblenden</button>
-          <button type="button" id="btn-toggle-list" class="small-btn" aria-expanded="false" aria-controls="section-list">Liste einblenden</button>
+      <div class="collapsible-section" id="section-compare-body">
+        <div class="compare-groups">
+          <section class="compare-group" aria-label="Grundpreis">
+            <div class="compare-group-head">
+              <h3 class="compare-group-title">Grundpreis</h3>
+              <span class="compare-group-tag">pro Einheit</span>
+            </div>
+            <div class="summary-grid">
+              <div class="stat-box highlight" id="box-live-unit-price">
+                <div class="stat-label">Aktueller Eintrag</div>
+                <div class="stat-value" id="live-unit-price">–</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Min-Grundpreis</div>
+                <div class="stat-value" id="unit-min">–</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Ø Grundpreis</div>
+                <div class="stat-value" id="unit-avg">–</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Max-Grundpreis</div>
+                <div class="stat-value" id="unit-max">–</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="compare-group" id="group-single-price" aria-label="Einzelpreis">
+            <div class="compare-group-head">
+              <h3 class="compare-group-title">Einzelpreis</h3>
+              <span class="compare-group-tag">pro Packung</span>
+            </div>
+            <div class="summary-grid">
+              <div class="stat-box highlight" id="box-live-single-price">
+                <div class="stat-label">Aktueller Eintrag</div>
+                <div class="stat-value" id="live-single-price">–</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Min-Einzelpreis</div>
+                <div class="stat-value" id="single-min">–</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Ø Einzelpreis</div>
+                <div class="stat-value" id="single-avg">–</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Max-Einzelpreis</div>
+                <div class="stat-value" id="single-max">–</div>
+              </div>
+            </div>
+            <div class="compare-group-note" id="single-price-note" style="display:none;"></div>
+          </section>
         </div>
+      </div>
+    </div>
+
+    <div class="card" id="card-chart">
+      <div class="card-header">
+        <h2 class="chart-title">Preisverlauf</h2>
+        <button type="button" id="btn-toggle-chart" class="small-btn" aria-expanded="false" aria-controls="section-chart">Diagramm einblenden</button>
       </div>
 
       <section class="chart-panel collapsible-section" id="section-chart" aria-label="Preisverlauf">
-        <div class="chart-head">
-          <h3 class="chart-title">Preisverlauf</h3>
-        </div>
         <div class="chart-tooltip-bar" id="chart-hover-info">Punkt berühren oder anklicken, um Details anzuzeigen.</div>
         <div class="chart-body-layout">
           <div id="unit-price-chart-container"></div>
@@ -1051,18 +1057,21 @@
       </section>
     </div>
 
-    <div class="card collapsible-section" id="section-list">
+    <div class="card" id="card-list">
       <div class="list-header">
         <div>
           <h2>Erfasste Artikel (<span id="shown-count">0</span> / <span id="total-count">0</span>)</h2>
           <div class="filter-info" id="table-filter-info">Anzeige: Alle Einträge</div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <button type="button" id="btn-toggle-list" class="list-action" aria-expanded="false" aria-controls="section-list">Liste einblenden</button>
           <input type="file" id="csv-file-input" accept=".csv,text/csv" style="display:none;" />
           <button type="button" id="btn-import" class="list-action">Liste importieren</button>
           <button type="button" id="btn-export" class="list-action">Liste exportieren</button>
         </div>
       </div>
+
+      <div class="collapsible-section" id="section-list">
 
       <div class="table-wrap">
         <table>
@@ -1087,6 +1096,7 @@
             <tr><td colspan="13" class="empty">Noch keine Einträge vorhanden.</td></tr>
           </tbody>
         </table>
+      </div>
       </div>
     </div>
 
@@ -1226,6 +1236,8 @@
 
       var btnToggleExtraFields = document.getElementById("btn-toggle-extra-fields");
       var extraEntryFields = document.getElementById("extra-entry-fields");
+      var btnToggleCompare = document.getElementById("btn-toggle-compare");
+      var sectionCompareBody = document.getElementById("section-compare-body");
       var btnToggleChart = document.getElementById("btn-toggle-chart");
       var sectionChart = document.getElementById("section-chart");
       var btnToggleList = document.getElementById("btn-toggle-list");
@@ -1914,7 +1926,16 @@
         extraEntryFields.classList.toggle("open", isOpen);
         btnToggleExtraFields.setAttribute("aria-expanded", isOpen ? "true" : "false");
         btnToggleExtraFields.classList.toggle("active", isOpen);
-        btnToggleExtraFields.textContent = isOpen ? "Hersteller, Anzahl, Menge & Einheit ausblenden" : "Erweiterte Ansicht";
+        btnToggleExtraFields.textContent = isOpen ? "Reduzierte Ansicht" : "Erweiterte Ansicht";
+      });
+
+      btnToggleCompare.addEventListener("click", function () {
+        var isOpen = !sectionCompareBody.classList.contains("open");
+        sectionCompareBody.classList.toggle("open", isOpen);
+        btnToggleCompare.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnToggleCompare.classList.toggle("active", isOpen);
+        btnToggleCompare.textContent = isOpen ? "Preisvergleich ausblenden" : "Preisvergleich einblenden";
+        if (isOpen) updatePriceComparison();
       });
 
       btnToggleChart.addEventListener("click", function () {
