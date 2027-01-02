@@ -815,7 +815,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.35</span>
+        <span class="version-badge">Version 1.36</span>
       </div>
     </header>
 
@@ -1169,7 +1169,9 @@
 
       function findMatchingEntries(query, preferredStore, catDetailFilter, strictStore) {
         var mapped = resolveMapping(query);
-        var effectiveQuery = (mapped && mapped.productart) ? mapped.productart : query;
+        var mappedArt = mapped ? String(mapped.productart || "").trim().toLowerCase() : "";
+        var mappedBrand = mapped ? String(mapped.marke || "").trim().toLowerCase() : "";
+        var effectiveQuery = mappedArt || query;
         var q = String(effectiveQuery || "").trim().toLowerCase();
         var cf = String(catDetailFilter || "").trim().toLowerCase();
         var pool = entries.filter(function (it) {
@@ -1179,7 +1181,11 @@
           var brand = String(it.brand || "").toLowerCase();
           var cat = String(it.catDetail || "").toLowerCase();
           if (cf && cat && cat !== cf) return false;
+          if (mappedBrand && brand.indexOf(mappedBrand) === -1) return false;
           if (!q) return true;
+          if (mappedArt) {
+            return cat === mappedArt || cat.indexOf(mappedArt) !== -1 || name.indexOf(mappedArt) !== -1;
+          }
           if (scopeMode === "exact") {
             return ean === q || name.indexOf(q) !== -1 || brand.indexOf(q) !== -1;
           }
@@ -1934,9 +1940,10 @@
         var latestPerStore = getLatestPerStore(matches);
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
+        var mappedSave = resolveMapping(newQuery);
         item.query = newQuery;
         item.productName = sample.productName || newQuery;
-        item.catDetail = newCat || sample.catDetail || item.catDetail || "";
+        item.catDetail = newCat || (mappedSave && mappedSave.productart) || sample.catDetail || item.catDetail || "";
         item.ean = sample.ean || item.ean || "";
         item.brand = sample.brand || item.brand || "";
         item.amount = sample.amount !== undefined ? sample.amount : item.amount;
