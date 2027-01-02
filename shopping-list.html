@@ -593,6 +593,10 @@
       display: block;
     }
 
+    .ac-item.is-mapped {
+      background: #f1f5f9;
+    }
+
     .ac-item {
       display: flex;
       align-items: center;
@@ -832,7 +836,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.39</span>
+        <span class="version-badge">Version 1.40</span>
       </div>
     </header>
 
@@ -1210,18 +1214,11 @@
         var isMapped = (rowItem && rowItem.matchMode === "mapped") || res.kind === "mapped";
         var mappedArt = (rowItem && rowItem.catDetail) || res.productart || fallbackCat || "";
 
-        var name = isFree
-          ? "*" + (rawQuery || "Freitext") + "*"
-          : (String((item && item.productName) || fallbackName || "").trim() || "Unbekanntes Produkt");
+        var name = String((item && item.productName) || fallbackName || rawQuery || "").trim() || "Unbekanntes Produkt";
 
-        var imgUrl = isFree ? "" : getEntryImageUrl(item);
-        var bioHtml = (!isFree && item && item.bio) ? ' <span class="bio-badge">Bio</span>' : '';
+        var imgUrl = getEntryImageUrl(item);
+        var bioHtml = (item && item.bio) ? ' <span class="bio-badge">Bio</span>' : '';
         var badgeHtml = "";
-        if (isMapped && mappedArt) {
-          badgeHtml = ' <span class="map-badge">Zuordnung</span> ' + renderCatBadgeHtml(mappedArt, "prod-cat-badge");
-        } else if (res.kind === "productart" && mappedArt) {
-          badgeHtml = ' ' + renderCatBadgeHtml(mappedArt, "prod-cat-badge");
-        }
         var thumbHtml = imgUrl
           ? '<img class="prod-thumb" data-zoom-src="' + esc(imgUrl) + '" data-zoom-caption="' + esc(name) + '" src="' + esc(imgUrl) + '" alt="' + esc(name) + '" loading="lazy" />'
           : '';
@@ -1354,8 +1351,8 @@
         }
         dropdownEl.innerHTML = items.map(function (it) {
           var badges = (it.bio ? ' <span class="bio-badge">Bio</span>' : '') +
-            (it.isMapped ? ' <span class="map-badge">Zuordnung</span>' : '');
-          return '<div class="ac-item" role="option" data-ac-target="' + esc(targetInputId) + '" data-ac-name="' + esc(it.productName) + '" data-ac-cat="' + esc(it.catDetail) + '" data-ac-mapped="' + (it.isMapped ? '1' : '0') + '">' +
+            "";
+          return '<div class="ac-item' + (it.isMapped ? ' is-mapped' : '') + '" role="option" data-ac-target="' + esc(targetInputId) + '" data-ac-name="' + esc(it.productName) + '" data-ac-cat="' + esc(it.catDetail) + '" data-ac-mapped="' + (it.isMapped ? '1' : '0') + '">' +
             '<span class="ac-item-name">' + esc(it.productName) + badges + '</span>' +
             renderCatBadgeHtml(it.catDetail) +
           '</div>';
@@ -1627,7 +1624,7 @@
 
             var productCellHtml = isEditing
               ? '<div class="ac-wrap">' +
-                  '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" autocomplete="off" data-cat="' + esc(row.item.catDetail || "") + '" value="' + esc(row.item.query || row.item.productName || "") + '" aria-label="Produkt" />' +
+                  '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" autocomplete="off" data-cat="' + esc(row.item.catDetail || "") + '" value="' + esc((row.item.matchMode === "freetext" ? "*" + (row.item.query || row.item.productName || "") + "*" : (row.item.query || row.item.productName || ""))) + '" aria-label="Produkt" />' +
                   '<div class="ac-dropdown" id="edit-ac-' + row.idx + '" role="listbox"></div>' +
                 '</div>'
               : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query, row.item.catDetail || '', row.item);
@@ -2032,7 +2029,7 @@
         var qtyEl = document.getElementById("edit-qty-" + sIdx);
         var unitEl = document.getElementById("edit-unit-" + sIdx);
 
-        var newQuery = prodEl ? prodEl.value.trim() : "";
+        var newQuery = prodEl ? prodEl.value.trim().replace(/^\*+|\*+$/g, "").trim() : "";
         if (!newQuery) {
           showStatus("err", "Produkt darf nicht leer sein.");
           if (prodEl) prodEl.focus();
