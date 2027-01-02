@@ -139,6 +139,7 @@
       margin-bottom: 12px;
     }
 
+    /* Alle 5 Block-Überschriften exakt gleich groß */
     .block-title {
       font-size: 1.15rem;
       font-weight: 700;
@@ -218,6 +219,19 @@
       border-color: #15803d;
     }
 
+    .product-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 2fr) minmax(130px, 1fr) minmax(130px, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     label {
       display: flex;
       flex-direction: column;
@@ -270,6 +284,32 @@
       background: #fef2f2;
     }
 
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -294,7 +334,7 @@
       white-space: nowrap;
     }
 
-    a.store-link {
+    a.product-img-link, a.store-link {
       color: #0f766e;
       font-weight: 600;
       text-decoration: none;
@@ -302,7 +342,7 @@
       padding-bottom: 1px;
     }
 
-    a.store-link:hover {
+    a.product-img-link:hover, a.store-link:hover {
       color: #115e59;
       border-bottom-style: solid;
     }
@@ -615,6 +655,28 @@
       transform: scale(1.08);
     }
 
+    .prod-cat-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+    }
+
+    .map-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .freetext-label {
+      font-style: italic;
+      color: #475569;
+    }
+
     .img-lightbox {
       display: none;
       position: fixed;
@@ -770,12 +832,13 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.38</span>
+        <span class="version-badge">Version 1.39</span>
       </div>
     </header>
 
     <div id="status-box"></div>
 
+    <!-- Block 2 -->
     <section class="card" aria-label="Einkaufsliste">
       <div class="list-header-bar">
         <div class="list-header-top">
@@ -822,6 +885,7 @@
       </div>
     </section>
 
+    <!-- Block 3 -->
     <section class="card" aria-label="Filter-Einstellungen">
       <div class="card-header">
         <h2 class="block-title">Filter-Einstellungen</h2>
@@ -850,6 +914,7 @@
       </div>
     </section>
 
+    <!-- Block 5 -->
     <section class="card" aria-label="Anbieter-Auswertung">
       <div class="card-header">
         <h2 class="block-title">Anbieter-Auswertung</h2>
@@ -889,8 +954,6 @@
       var COUNT_UNITS = ["x", "kg", "l", "St.", "m", "Paar", "Bund", "Blatt"];
       var mappings = {};
       var knownProductArts = {};
-      var activeAcIdx = -1;
-
       function registerProductArt(rawArt) {
         var a = String(rawArt || "").trim().toLowerCase();
         if (a) knownProductArts[a] = true;
@@ -906,6 +969,7 @@
       }
 
       var statusBox = document.getElementById("status-box");
+
       var shoppingBody = document.getElementById("shopping-body");
       var storeCardsEl = document.getElementById("store-cards");
 
@@ -1109,14 +1173,60 @@
         return '<span class="' + cls + '" style="background:' + pal.bg + ';color:' + pal.fg + ';border-color:' + pal.bd + ';">' + esc(c) + '</span>';
       }
 
-      function renderProductLinkHtml(item, fallbackName) {
-        var name = String((item && item.productName) || fallbackName || "").trim() || "Unbekanntes Produkt";
-        var imgUrl = getEntryImageUrl(item);
-        var bioHtml = (item && item.bio) ? ' <span class="bio-badge">Bio</span>' : '';
+      function getInputResolution(rawQuery, explicitCat) {
+        var raw = String(rawQuery || "").trim();
+        if (!raw) return { kind: "empty", query: "", productart: "", marke: "" };
+        var mapped = resolveMapping(raw);
+        if (mapped && mapped.productart) {
+          return {
+            kind: "mapped",
+            query: raw,
+            productart: String(mapped.productart || "").trim(),
+            marke: String(mapped.marke || "").trim()
+          };
+        }
+        var artFromExplicit = String(explicitCat || "").trim();
+        if (artFromExplicit && isDirectProductArt(artFromExplicit)) {
+          return { kind: "productart", query: raw, productart: artFromExplicit, marke: "" };
+        }
+        if (isDirectProductArt(raw)) {
+          return { kind: "productart", query: raw, productart: raw, marke: "" };
+        }
+        var lower = raw.toLowerCase();
+        var exactProd = entries.some(function (it) {
+          return String(it.productName || "").trim().toLowerCase() === lower;
+        });
+        if (exactProd) {
+          return { kind: "product", query: raw, productart: artFromExplicit, marke: "" };
+        }
+        return { kind: "freetext", query: raw, productart: "", marke: "" };
+      }
+
+      function renderProductLinkHtml(item, fallbackName, fallbackCat, rowItem) {
+        var rawQuery = String((rowItem && (rowItem.query || rowItem.productName)) || fallbackName || "").trim();
+        var res = getInputResolution(rawQuery, (rowItem && rowItem.catDetail) || fallbackCat || "");
+        var isFree = (rowItem && rowItem.matchMode === "freetext") || (!rowItem && res.kind === "freetext") ||
+                     (res.kind === "freetext" && !(item && item.productName && String(item.productName).trim().toLowerCase() === rawQuery.toLowerCase() && entries.some(function (e) { return String(e.productName || "").trim().toLowerCase() === rawQuery.toLowerCase(); })));
+        var isMapped = (rowItem && rowItem.matchMode === "mapped") || res.kind === "mapped";
+        var mappedArt = (rowItem && rowItem.catDetail) || res.productart || fallbackCat || "";
+
+        var name = isFree
+          ? "*" + (rawQuery || "Freitext") + "*"
+          : (String((item && item.productName) || fallbackName || "").trim() || "Unbekanntes Produkt");
+
+        var imgUrl = isFree ? "" : getEntryImageUrl(item);
+        var bioHtml = (!isFree && item && item.bio) ? ' <span class="bio-badge">Bio</span>' : '';
+        var badgeHtml = "";
+        if (isMapped && mappedArt) {
+          badgeHtml = ' <span class="map-badge">Zuordnung</span> ' + renderCatBadgeHtml(mappedArt, "prod-cat-badge");
+        } else if (res.kind === "productart" && mappedArt) {
+          badgeHtml = ' ' + renderCatBadgeHtml(mappedArt, "prod-cat-badge");
+        }
         var thumbHtml = imgUrl
           ? '<img class="prod-thumb" data-zoom-src="' + esc(imgUrl) + '" data-zoom-caption="' + esc(name) + '" src="' + esc(imgUrl) + '" alt="' + esc(name) + '" loading="lazy" />'
           : '';
-        return '<span class="prod-cell-wrap"><span>' + esc(name) + bioHtml + '</span>' + thumbHtml + '</span>';
+        var nameCls = isFree ? ' class="freetext-label"' : '';
+        return '<span class="prod-cell-wrap"><span' + nameCls + '>' + esc(name) + bioHtml + badgeHtml + '</span>' + thumbHtml + '</span>';
       }
 
       function renderStoreLinkHtml(item, fallbackStore) {
@@ -1184,6 +1294,29 @@
         var q = String(rawQuery || "").trim().toLowerCase();
         var seen = {};
         var list = [];
+
+        // 1) Zugeordnete Begriffe aus produkt_zuordnungen.csv (z. B. "Apfel" -> "Äpfel")
+        var mapKeys = Object.keys(mappings || {});
+        for (var m = 0; m < mapKeys.length; m++) {
+          var termKey = mapKeys[m];
+          var mObj = mappings[termKey];
+          if (!mObj || !mObj.productart) continue;
+          var art = String(mObj.productart || "").trim();
+          if (q && termKey.indexOf(q) === -1 && art.toLowerCase().indexOf(q) === -1) continue;
+          var displayTerm = termKey.charAt(0).toUpperCase() + termKey.slice(1);
+          var mId = "map::" + termKey + "::" + art.toLowerCase();
+          if (!seen[mId]) {
+            seen[mId] = true;
+            list.push({
+              productName: displayTerm,
+              catDetail: art,
+              bio: false,
+              isMapped: true
+            });
+          }
+        }
+
+        // 2) Konkrete Produkte aus Preisliste/Speicher
         for (var i = 0; i < entries.length; i++) {
           var it = entries[i];
           var name = String(it.productName || "").trim();
@@ -1198,13 +1331,14 @@
               brand.toLowerCase().indexOf(q) === -1) {
             continue;
           }
-          var key = name.toLowerCase() + "::" + cat.toLowerCase();
+          var key = "prod::" + name.toLowerCase() + "::" + cat.toLowerCase();
           if (!seen[key]) {
             seen[key] = true;
-            list.push({ productName: name, catDetail: cat, bio: Boolean(it.bio) });
+            list.push({ productName: name, catDetail: cat, bio: Boolean(it.bio), isMapped: false });
           }
         }
         list.sort(function (a, b) {
+          if (a.isMapped !== b.isMapped) return a.isMapped ? -1 : 1;
           return a.productName.localeCompare(b.productName, "de", { sensitivity: "base", numeric: true });
         });
         return list.slice(0, 30);
@@ -1219,8 +1353,10 @@
           return;
         }
         dropdownEl.innerHTML = items.map(function (it) {
-          return '<div class="ac-item" role="option" data-ac-target="' + esc(targetInputId) + '" data-ac-name="' + esc(it.productName) + '" data-ac-cat="' + esc(it.catDetail) + '">' +
-            '<span class="ac-item-name">' + esc(it.productName) + (it.bio ? ' <span class="bio-badge">Bio</span>' : '') + '</span>' +
+          var badges = (it.bio ? ' <span class="bio-badge">Bio</span>' : '') +
+            (it.isMapped ? ' <span class="map-badge">Zuordnung</span>' : '');
+          return '<div class="ac-item" role="option" data-ac-target="' + esc(targetInputId) + '" data-ac-name="' + esc(it.productName) + '" data-ac-cat="' + esc(it.catDetail) + '" data-ac-mapped="' + (it.isMapped ? '1' : '0') + '">' +
+            '<span class="ac-item-name">' + esc(it.productName) + badges + '</span>' +
             renderCatBadgeHtml(it.catDetail) +
           '</div>';
         }).join("");
@@ -1288,12 +1424,24 @@
         return '<span class="date-frame date-stale" title="Angebot > ' + STALE_DAYS + ' Tage alt (' + ageDays + ' T.)">' + esc(label) + '</span>';
       }
 
-      function refreshControls() {}
+      function refreshControls() {
+        var names = {};
+        var stores = getAllKnownStores();
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i];
+          var n = String(it.productName || "").trim();
+          if (n) names[n] = true;
+        }
+
+
+
+      }
 
       function renderAll() {
         var totalQty = 0;
         var bestTotal = 0;
         var selectedTotal = 0;
+        var staleCount = 0;
         var storeTotals = {};
         var allStores = getAllKnownStores();
 
@@ -1312,6 +1460,7 @@
             var selStore = String(item.preferredStore || "").trim();
             var hasPrefStore = Boolean(selStore);
 
+            // 1) Alle Anbieter für besten Preis & Anbieter-Auswertung
             var allMatches = findMatchingEntries(queryKey, "", catKey, false);
             if (!allMatches.length && item.ean) {
               allMatches = entries.filter(function (e) {
@@ -1335,6 +1484,7 @@
               bestTotal += bestOverallPrice * qty;
             }
 
+            // 2) Zeile selbst: strikt nach gewähltem Anbieter, sonst bester Preis
             var matches = hasPrefStore
               ? findMatchingEntries(queryKey, selStore, catKey, true)
               : allMatches;
@@ -1360,12 +1510,15 @@
                   : item);
             var refDate = hasStoreMatch ? bestStoreRecord.date : null;
             var refAge = hasStoreMatch ? bestStoreRecord.ageDays : null;
+            var refStale = hasStoreMatch ? (refAge === null || refAge > STALE_DAYS) : false;
 
             var price = hasStoreMatch ? parseNum(refEntry.price) : null;
             if (price !== null && !item.checked) {
               selectedTotal += price * qty;
             }
-
+            if (!item.checked && refStale && refAge !== null) {
+              staleCount += 1;
+            }
             for (var j = 0; j < latestPerStoreForEval.length; j++) {
               var rec = latestPerStoreForEval[j];
               if (rec.storeName === "–") continue;
@@ -1404,6 +1557,7 @@
             });
           }
 
+          // Automatisch nach Anbieter sortieren (alphabetisch, "Ohne Anbieter" ganz unten; aktiver Neu-Eintrag bleibt oben)
           computedRows.sort(function (a, b) {
             if (isNewDraft && editingIdx === a.idx) return -1;
             if (isNewDraft && editingIdx === b.idx) return 1;
@@ -1419,6 +1573,7 @@
             );
           });
 
+          // Nach Anbieter gruppieren
           var groupCounts = {};
           for (var gc = 0; gc < computedRows.length; gc++) {
             var gKey = computedRows[gc].displayStore.toLowerCase();
@@ -1475,7 +1630,7 @@
                   '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" autocomplete="off" data-cat="' + esc(row.item.catDetail || "") + '" value="' + esc(row.item.query || row.item.productName || "") + '" aria-label="Produkt" />' +
                   '<div class="ac-dropdown" id="edit-ac-' + row.idx + '" role="listbox"></div>' +
                 '</div>'
-              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query);
+              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query, row.item.catDetail || '', row.item);
 
             var actionCellHtml = isEditing
               ? '<div class="row-actions">' +
@@ -1512,7 +1667,12 @@
 
         if (!storeKeys.length) {
           storeCardsEl.innerHTML = '<div class="empty">Noch keine Anbieter-Auswertung verfügbar.</div>';
+          var bestStoreElEmpty = document.getElementById("stat-best-store");
+          if (bestStoreElEmpty) bestStoreElEmpty.textContent = "–";
         } else {
+          var bestStoreInfo = storeTotals[storeKeys[0]];
+          var bestStoreEl = document.getElementById("stat-best-store");
+          if (bestStoreEl) bestStoreEl.textContent = bestStoreInfo.storeName + " (" + fmtEur(bestStoreInfo.sum) + ")";
           storeCardsEl.innerHTML = storeKeys.map(function (stKey, idx) {
             var info = storeTotals[stKey];
             return '<div class="store-card">' +
@@ -1532,12 +1692,37 @@
         if (selTotalEl) selTotalEl.textContent = fmtEur(selectedTotal);
       }
 
+
+
       shoppingBody.addEventListener("change", function (e) {
         var cb = e.target.closest("input[data-check]");
         if (cb) {
           var idx = Number(cb.getAttribute("data-check"));
           if (shoppingList[idx]) {
             shoppingList[idx].checked = Boolean(cb.checked);
+            saveShoppingList();
+            renderAll();
+          }
+          return;
+        }
+
+        var qtyEl = e.target.closest("input[data-qty]");
+        if (qtyEl) {
+          var qIdx = Number(qtyEl.getAttribute("data-qty"));
+          if (shoppingList[qIdx]) {
+            var val = parseNum(qtyEl.value);
+            shoppingList[qIdx].qty = (val !== null && val > 0) ? val : 1;
+            saveShoppingList();
+            renderAll();
+          }
+          return;
+        }
+
+        var unitEl = e.target.closest("select[data-unit]");
+        if (unitEl) {
+          var uIdx = Number(unitEl.getAttribute("data-unit"));
+          if (shoppingList[uIdx]) {
+            shoppingList[uIdx].qtyUnit = normalizeQtyUnit(unitEl.value);
             saveShoppingList();
             renderAll();
           }
@@ -1641,6 +1826,7 @@
         renderAll();
       });
 
+
       shoppingBody.addEventListener("input", function (e) {
         var inp = e.target.closest("input.product-inline-input");
         if (!inp) return;
@@ -1660,7 +1846,11 @@
           var targetInp = document.getElementById(targetId);
           if (targetInp) {
             targetInp.value = chosenName;
-            targetInp.setAttribute("data-cat", chosenCat);
+            if (targetId === "search-input") {
+              selectedCatDetail = chosenCat;
+            } else {
+              targetInp.setAttribute("data-cat", chosenCat);
+            }
           }
           document.querySelectorAll(".ac-dropdown.open").forEach(function (d) { d.classList.remove("open"); });
           return;
@@ -1795,6 +1985,7 @@
         reader.readAsText(file, "UTF-8");
       });
 
+
       var lightboxEl = document.getElementById("img-lightbox");
       var lightboxImg = document.getElementById("lightbox-img");
       var lightboxCaption = document.getElementById("lightbox-caption");
@@ -1857,18 +2048,29 @@
         var latestPerStore = getLatestPerStore(matches);
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
-        var mappedSave = resolveMapping(newQuery);
-        var directArtSave = (!mappedSave && isDirectProductArt(newQuery)) ? newQuery : "";
+        var resSave = getInputResolution(newQuery, newCat);
         item.query = newQuery;
-        item.productName = sample.productName || newQuery;
-        item.catDetail = newCat || (mappedSave && mappedSave.productart) || directArtSave || sample.catDetail || item.catDetail || "";
-        item.ean = sample.ean || item.ean || "";
-        item.brand = sample.brand || item.brand || "";
+        item.matchMode = resSave.kind;
+        if (resSave.kind === "mapped") {
+          item.catDetail = resSave.productart || newCat || "";
+          item.productName = sample.productName || newQuery;
+        } else if (resSave.kind === "productart") {
+          item.catDetail = resSave.productart || newCat || "";
+          item.productName = sample.productName || newQuery;
+        } else if (resSave.kind === "product") {
+          item.productName = sample.productName || newQuery;
+          item.catDetail = newCat || sample.catDetail || "";
+        } else {
+          item.catDetail = "";
+          item.productName = newQuery;
+        }
+        item.ean = (resSave.kind === "freetext") ? "" : (sample.ean || item.ean || "");
+        item.brand = (resSave.kind === "freetext") ? "" : (sample.brand || item.brand || "");
         item.amount = sample.amount !== undefined ? sample.amount : item.amount;
         item.unit = sample.unit || item.unit || "";
-        item.bio = sample.bio !== undefined ? Boolean(sample.bio) : item.bio;
-        item.productUrl = sample.productUrl || item.productUrl || "";
-        item.imageUrl = sample.imageUrl || item.imageUrl || "";
+        item.bio = (resSave.kind === "freetext") ? false : (sample.bio !== undefined ? Boolean(sample.bio) : item.bio);
+        item.productUrl = (resSave.kind === "freetext") ? "" : (sample.productUrl || item.productUrl || "");
+        item.imageUrl = (resSave.kind === "freetext") ? "" : (sample.imageUrl || item.imageUrl || "");
         item.date = sample.date || item.date || "";
         item.qty = newQty;
         item.qtyUnit = newUnit;
@@ -1908,6 +2110,8 @@
         var inp = document.getElementById("edit-product-0");
         if (inp) inp.focus();
       });
+
+      var activeAcIdx = -1;
 
       function highlightAcItem(dd, idx) {
         if (!dd) return;
@@ -2001,7 +2205,7 @@
         .then(function (r) { return r.ok ? r.text() : ""; })
         .then(function (txt) {
           if (!txt) return;
-          var lines = txt.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
+          var lines = txt.replace(/^﻿/, "").split(/\r?\n/).filter(Boolean);
           if (lines.length < 2) return;
           var sep = lines[0].indexOf(";") !== -1 ? ";" : ",";
           var headers = lines[0].split(sep).map(function (h) { return h.trim().toLowerCase(); });
