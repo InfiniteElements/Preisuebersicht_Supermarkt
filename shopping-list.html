@@ -754,7 +754,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.29</span>
+        <span class="version-badge">Version 1.30</span>
       </div>
     </header>
 
@@ -1109,7 +1109,7 @@
         return true;
       }
 
-      function findMatchingEntries(query, preferredStore, catDetailFilter) {
+      function findMatchingEntries(query, preferredStore, catDetailFilter, strictStore) {
         var q = String(query || "").trim().toLowerCase();
         var cf = String(catDetailFilter || "").trim().toLowerCase();
         var pool = entries.filter(function (it) {
@@ -1133,7 +1133,11 @@
           var byStore = pool.filter(function (it) {
             return String(it.store || "").trim().toLowerCase() === preferredStore.toLowerCase();
           });
-          if (byStore.length) pool = byStore;
+          if (strictStore) {
+            pool = byStore;
+          } else if (byStore.length) {
+            pool = byStore;
+          }
         }
         return pool;
       }
@@ -1276,8 +1280,9 @@
             var qtyUnit = normalizeQtyUnit(item.qtyUnit || "x");
             totalQty += qty;
 
-            var matches = findMatchingEntries(item.query || item.productName || item.ean, item.preferredStore || "", item.catDetail || "");
-            if (!matches.length && item.ean) {
+            var hasPrefStore = Boolean(String(item.preferredStore || "").trim());
+            var matches = findMatchingEntries(item.query || item.productName || item.ean, item.preferredStore || "", item.catDetail || "", hasPrefStore);
+            if (!matches.length && item.ean && !hasPrefStore) {
               matches = entries.filter(function (e) {
                 return String(e.ean || "").trim().toLowerCase() === String(item.ean).trim().toLowerCase();
               });
@@ -1296,12 +1301,18 @@
               }
             }
 
-            var refEntry = bestStoreRecord ? bestStoreRecord.entry : item;
-            var refDate = bestStoreRecord ? bestStoreRecord.date : extractEntryDate(item);
-            var refAge = bestStoreRecord ? bestStoreRecord.ageDays : getAgeDays(refDate);
-            var refStale = (refAge === null || refAge > STALE_DAYS);
+            var hasStoreMatch = Boolean(bestStoreRecord);
+            var fallbackLabel = String(item.query || item.productName || "").trim() || "Unbekanntes Produkt";
+            var refEntry = hasStoreMatch
+              ? bestStoreRecord.entry
+              : (hasPrefStore
+                  ? { productName: fallbackLabel, bio: false, price: null, amount: null, unit: "", ean: "", imageUrl: "", productUrl: "", store: item.preferredStore }
+                  : item);
+            var refDate = hasStoreMatch ? bestStoreRecord.date : null;
+            var refAge = hasStoreMatch ? bestStoreRecord.ageDays : null;
+            var refStale = hasStoreMatch ? (refAge === null || refAge > STALE_DAYS) : false;
 
-            var price = parseNum(refEntry.price);
+            var price = hasStoreMatch ? parseNum(refEntry.price) : null;
             if (price !== null && !item.checked) {
               bestTotal += price * qty;
             }
@@ -1309,8 +1320,12 @@
               staleCount += 1;
             }
 
-            for (var j = 0; j < latestPerStore.length; j++) {
-              var rec = latestPerStore[j];
+            var allMatchesForEval = hasPrefStore
+              ? findMatchingEntries(item.query || item.productName || item.ean, "", item.catDetail || "", false)
+              : matches;
+            var latestPerStoreForEval = hasPrefStore ? getLatestPerStore(allMatchesForEval) : latestPerStore;
+            for (var j = 0; j < latestPerStoreForEval.length; j++) {
+              var rec = latestPerStoreForEval[j];
               if (rec.storeName === "–") continue;
               var pr = parseNum(rec.entry.price);
               if (pr === null) continue;
