@@ -813,7 +813,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.31</span>
+        <span class="version-badge">Version 1.32</span>
       </div>
     </header>
 
@@ -1331,24 +1331,49 @@
             var qtyUnit = normalizeQtyUnit(item.qtyUnit || "x");
             totalQty += qty;
 
-            var hasPrefStore = Boolean(String(item.preferredStore || "").trim());
-            var matches = findMatchingEntries(item.query || item.productName || item.ean, item.preferredStore || "", item.catDetail || "", hasPrefStore);
-            if (!matches.length && item.ean && !hasPrefStore) {
-              matches = entries.filter(function (e) {
+            var queryKey = item.query || item.productName || item.ean;
+            var catKey = item.catDetail || "";
+            var selStore = String(item.preferredStore || "").trim();
+            var hasPrefStore = Boolean(selStore);
+
+            // 1) Alle Anbieter für besten Preis & Anbieter-Auswertung
+            var allMatches = findMatchingEntries(queryKey, "", catKey, false);
+            if (!allMatches.length && item.ean) {
+              allMatches = entries.filter(function (e) {
                 return String(e.ean || "").trim().toLowerCase() === String(item.ean).trim().toLowerCase();
               });
             }
+            var latestPerStoreForEval = getLatestPerStore(allMatches);
+            var freshAll = latestPerStoreForEval.filter(function (s) { return !s.isStale && parseNum(s.entry.price) !== null; });
+            var poolAll = freshAll.length ? freshAll : latestPerStoreForEval;
 
-            var latestPerStore = getLatestPerStore(matches);
+            var bestOverallRecord = null;
+            for (var i = 0; i < poolAll.length; i++) {
+              var pAll = parseNum(poolAll[i].entry.price);
+              if (pAll === null) continue;
+              if (!bestOverallRecord || pAll < parseNum(bestOverallRecord.entry.price)) {
+                bestOverallRecord = poolAll[i];
+              }
+            }
+            var bestOverallPrice = bestOverallRecord ? parseNum(bestOverallRecord.entry.price) : null;
+            if (bestOverallPrice !== null && !item.checked) {
+              bestTotal += bestOverallPrice * qty;
+            }
+
+            // 2) Zeile selbst: strikt nach gewähltem Anbieter, sonst bester Preis
+            var matches = hasPrefStore
+              ? findMatchingEntries(queryKey, selStore, catKey, true)
+              : allMatches;
+            var latestPerStore = hasPrefStore ? getLatestPerStore(matches) : latestPerStoreForEval;
             var freshLatest = latestPerStore.filter(function (s) { return !s.isStale && parseNum(s.entry.price) !== null; });
             var poolForBest = freshLatest.length ? freshLatest : latestPerStore;
 
             var bestStoreRecord = null;
-            for (var i = 0; i < poolForBest.length; i++) {
-              var p = parseNum(poolForBest[i].entry.price);
-              if (p === null) continue;
-              if (!bestStoreRecord || p < parseNum(bestStoreRecord.entry.price)) {
-                bestStoreRecord = poolForBest[i];
+            for (var rBest = 0; rBest < poolForBest.length; rBest++) {
+              var pRow = parseNum(poolForBest[rBest].entry.price);
+              if (pRow === null) continue;
+              if (!bestStoreRecord || pRow < parseNum(bestStoreRecord.entry.price)) {
+                bestStoreRecord = poolForBest[rBest];
               }
             }
 
@@ -1357,7 +1382,7 @@
             var refEntry = hasStoreMatch
               ? bestStoreRecord.entry
               : (hasPrefStore
-                  ? { productName: fallbackLabel, bio: false, price: null, amount: null, unit: "", ean: "", imageUrl: "", productUrl: "", store: item.preferredStore }
+                  ? { productName: fallbackLabel, bio: false, price: null, amount: null, unit: "", ean: "", imageUrl: "", productUrl: "", store: selStore }
                   : item);
             var refDate = hasStoreMatch ? bestStoreRecord.date : null;
             var refAge = hasStoreMatch ? bestStoreRecord.ageDays : null;
@@ -1365,35 +1390,11 @@
 
             var price = hasStoreMatch ? parseNum(refEntry.price) : null;
             if (price !== null && !item.checked) {
-              bestTotal += price * qty;
-            }
-
-            // Geschätzte Summe (ausgewählte Anbieter)
-            var selStore = String(item.preferredStore || "").trim();
-            var selPrice = null;
-            if (selStore) {
-              var selMatches = findMatchingEntries(item.query || item.productName || item.ean, selStore, item.catDetail || "", true);
-              var selLatest = getLatestPerStore(selMatches);
-              var selFresh = selLatest.filter(function (s) { return !s.isStale && parseNum(s.entry.price) !== null; });
-              var selPool = selFresh.length ? selFresh : selLatest;
-              for (var sp = 0; sp < selPool.length; sp++) {
-                var pVal = parseNum(selPool[sp].entry.price);
-                if (pVal !== null && (selPrice === null || pVal < selPrice)) selPrice = pVal;
-              }
-            } else {
-              selPrice = price;
-            }
-            if (selPrice !== null && !item.checked) {
-              selectedTotal += selPrice * qty;
+              selectedTotal += price * qty;
             }
             if (!item.checked && refStale && refAge !== null) {
               staleCount += 1;
             }
-
-            var allMatchesForEval = hasPrefStore
-              ? findMatchingEntries(item.query || item.productName || item.ean, "", item.catDetail || "", false)
-              : matches;
-            var latestPerStoreForEval = hasPrefStore ? getLatestPerStore(allMatchesForEval) : latestPerStore;
             for (var j = 0; j < latestPerStoreForEval.length; j++) {
               var rec = latestPerStoreForEval[j];
               if (rec.storeName === "–") continue;
@@ -1915,7 +1916,7 @@
         var newUnit = unitEl ? normalizeQtyUnit(unitEl.value) : "x";
 
         var newCat = prodEl ? (prodEl.getAttribute("data-cat") || "") : (item.catDetail || "");
-        var matches = findMatchingEntries(newQuery, item.preferredStore || "", newCat);
+        var matches = findMatchingEntries(newQuery, item.preferredStore || "", newCat, Boolean(String(item.preferredStore || "").trim()));
         var latestPerStore = getLatestPerStore(matches);
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
