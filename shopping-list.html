@@ -395,6 +395,62 @@
       color: var(--secondary);
       font-weight: 600;
     }
+
+    .stale-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .date-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    button.edit-btn {
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    button.edit-btn:hover {
+      background: #dbeafe;
+    }
+
+    .edit-row td {
+      background: #f8fafc;
+      padding: 12px;
+    }
+
+    .edit-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 2fr) 90px minmax(150px, 1.2fr) auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .edit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -410,7 +466,7 @@
           </svg>
         </a>
         <a class="home-btn" href="./admin.html">Admin</a>
-        <span class="version-badge">Version 1.18</span>
+        <span class="version-badge">Version 1.19</span>
       </div>
     </header>
 
@@ -462,11 +518,12 @@
               <th>Anbieter</th>
               <th>Preis</th>
               <th>Grundpreis</th>
-              <th style="width:76px;">Aktion</th>
+              <th>Stand</th>
+              <th style="width:92px;">Aktion</th>
             </tr>
           </thead>
           <tbody id="shopping-body">
-            <tr><td colspan="9" class="empty">Noch keine Artikel auf der Einkaufsliste.</td></tr>
+            <tr><td colspan="10" class="empty">Noch keine Artikel auf der Einkaufsliste.</td></tr>
           </tbody>
         </table>
       </div>
@@ -549,6 +606,8 @@
       var shoppingList = [];
       var scopeMode = "exact";
       var bioMode = "";
+      var editingIdx = -1;
+      var STALE_DAYS = 7;
 
       var statusBox = document.getElementById("status-box");
       var searchInput = document.getElementById("search-input");
@@ -615,6 +674,55 @@
       function fmtEur(val) {
         if (val === null || val === undefined || isNaN(Number(val))) return "–";
         return Number(val).toFixed(2).replace(".", ",") + " €";
+      }
+
+      function parseEntryDate(raw) {
+        if (!raw) return null;
+        if (raw instanceof Date) return isFinite(raw.getTime()) ? raw : null;
+        var s = String(raw).trim();
+        if (!s) return null;
+        var mDe = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
+        if (mDe) {
+          var dDe = new Date(Number(mDe[3]), Number(mDe[2]) - 1, Number(mDe[1]));
+          return isFinite(dDe.getTime()) ? dDe : null;
+        }
+        var mIso = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);
+        if (mIso) {
+          var dIso = new Date(Number(mIso[1]), Number(mIso[2]) - 1, Number(mIso[3]));
+          return isFinite(dIso.getTime()) ? dIso : null;
+        }
+        var ts = Date.parse(s);
+        if (!isNaN(ts)) {
+          var dTs = new Date(ts);
+          return isFinite(dTs.getTime()) ? dTs : null;
+        }
+        return null;
+      }
+
+      function extractEntryDate(entry) {
+        if (!entry) return null;
+        var candidates = [entry.date, entry.updatedAt, entry.createdAt, entry.stand, entry.datum];
+        for (var i = 0; i < candidates.length; i++) {
+          var d = parseEntryDate(candidates[i]);
+          if (d) return d;
+        }
+        return null;
+      }
+
+      function getAgeDays(dateObj) {
+        if (!dateObj) return null;
+        var now = new Date();
+        var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        var entryStart = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()).getTime();
+        return Math.max(0, Math.floor((todayStart - entryStart) / 86400000));
+      }
+
+      function fmtDateDe(dateObj) {
+        if (!dateObj) return "–";
+        var dd = String(dateObj.getDate()).padStart(2, "0");
+        var mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+        var yyyy = dateObj.getFullYear();
+        return dd + "." + mm + "." + yyyy;
       }
 
       function loadStorage() {
@@ -723,6 +831,44 @@
         return pool;
       }
 
+      function getLatestPerStore(matches) {
+        var byStore = {};
+        for (var i = 0; i < matches.length; i++) {
+          var entry = matches[i];
+          var rawStore = String(entry.store || "").trim();
+          var key = rawStore ? rawStore.toLowerCase() : "__ohne_anbieter__";
+          var dt = extractEntryDate(entry);
+          var ts = dt ? dt.getTime() : -Infinity;
+          var cur = byStore[key];
+          if (!cur || ts > cur.ts || (ts === cur.ts && i >= cur.idx)) {
+            byStore[key] = {
+              storeName: rawStore || "–",
+              entry: entry,
+              date: dt,
+              ts: ts,
+              idx: i,
+              ageDays: getAgeDays(dt)
+            };
+          }
+        }
+        return Object.keys(byStore).map(function (k) {
+          var item = byStore[k];
+          item.isStale = (item.ageDays === null || item.ageDays > STALE_DAYS);
+          return item;
+        });
+      }
+
+      function renderFreshnessHtml(dateObj, ageDays) {
+        var label = fmtDateDe(dateObj);
+        if (ageDays === null) {
+          return '<span class="date-meta">' + esc(label) + ' <span class="stale-badge" title="Kein Datum vorhanden">Kein Datum</span></span>';
+        }
+        if (ageDays > STALE_DAYS) {
+          return '<span class="date-meta">' + esc(label) + ' <span class="stale-badge" title="Älter als ' + STALE_DAYS + ' Tage">&gt; ' + STALE_DAYS + ' T. (' + ageDays + ' T.)</span></span>';
+        }
+        return '<span class="date-meta">' + esc(label) + '</span>';
+      }
+
       function refreshControls() {
         var names = {};
         var stores = {};
@@ -738,7 +884,7 @@
         }).join("");
 
         var prevStore = storeSelect.value;
-        storeSelect.innerHTML = '<option value="">Bester Preis (automatisch)</option>' +
+        storeSelect.innerHTML = '<option value="">Bester Preis (letzter Stand)</option>' +
           Object.keys(stores).sort().map(function (s) {
             return '<option value="' + esc(s) + '">' + esc(s) + '</option>';
           }).join("");
@@ -748,12 +894,15 @@
       function renderAll() {
         var totalQty = 0;
         var bestTotal = 0;
+        var staleCount = 0;
         var storeTotals = {};
 
         if (!shoppingList.length) {
-          shoppingBody.innerHTML = '<tr><td colspan="9" class="empty">Noch keine Artikel auf der Einkaufsliste.</td></tr>';
+          shoppingBody.innerHTML = '<tr><td colspan="10" class="empty">Noch keine Artikel auf der Einkaufsliste.</td></tr>';
         } else {
-          shoppingBody.innerHTML = shoppingList.map(function (item, idx) {
+          var rowsHtml = [];
+          for (var idx = 0; idx < shoppingList.length; idx++) {
+            var item = shoppingList[idx];
             var qty = parsePackCount(item.qty);
             totalQty += qty;
 
@@ -764,38 +913,53 @@
               });
             }
 
-            var bestEntry = null;
-            for (var i = 0; i < matches.length; i++) {
-              var p = parseNum(matches[i].price);
+            var latestPerStore = getLatestPerStore(matches);
+            var freshLatest = latestPerStore.filter(function (s) { return !s.isStale && parseNum(s.entry.price) !== null; });
+            var poolForBest = freshLatest.length ? freshLatest : latestPerStore;
+
+            var bestStoreRecord = null;
+            for (var i = 0; i < poolForBest.length; i++) {
+              var p = parseNum(poolForBest[i].entry.price);
               if (p === null) continue;
-              if (!bestEntry || p < parseNum(bestEntry.price)) {
-                bestEntry = matches[i];
+              if (!bestStoreRecord || p < parseNum(bestStoreRecord.entry.price)) {
+                bestStoreRecord = poolForBest[i];
               }
             }
 
-            var refEntry = bestEntry || item;
+            var refEntry = bestStoreRecord ? bestStoreRecord.entry : item;
+            var refDate = bestStoreRecord ? bestStoreRecord.date : extractEntryDate(item);
+            var refAge = bestStoreRecord ? bestStoreRecord.ageDays : getAgeDays(refDate);
+            var refStale = (refAge === null || refAge > STALE_DAYS);
+
             var price = parseNum(refEntry.price);
             if (price !== null && !item.checked) {
               bestTotal += price * qty;
             }
+            if (!item.checked && refStale) {
+              staleCount += 1;
+            }
 
-            // Anbieter-Summen berechnen
-            var byStoreMin = {};
-            for (var j = 0; j < matches.length; j++) {
-              var st = String(matches[j].store || "").trim();
-              var pr = parseNum(matches[j].price);
-              if (!st || pr === null) continue;
-              if (byStoreMin[st] === undefined || pr < byStoreMin[st]) {
-                byStoreMin[st] = pr;
+            for (var j = 0; j < latestPerStore.length; j++) {
+              var rec = latestPerStore[j];
+              if (rec.storeName === "–") continue;
+              var pr = parseNum(rec.entry.price);
+              if (pr === null) continue;
+              var stKey = rec.storeName.toLowerCase();
+              if (!storeTotals[stKey]) {
+                storeTotals[stKey] = {
+                  storeName: rec.storeName,
+                  sum: 0,
+                  count: 0,
+                  staleItems: 0,
+                  itemRef: rec.entry
+                };
+              }
+              if (!item.checked) {
+                storeTotals[stKey].sum += pr * qty;
+                storeTotals[stKey].count += 1;
+                if (rec.isStale) storeTotals[stKey].staleItems += 1;
               }
             }
-            Object.keys(byStoreMin).forEach(function (stName) {
-              if (!storeTotals[stName]) storeTotals[stName] = { sum: 0, count: 0, itemRef: matches[0] };
-              if (!item.checked) {
-                storeTotals[stName].sum += byStoreMin[stName] * qty;
-                storeTotals[stName].count += 1;
-              }
-            });
 
             var up = calcUnitPrice(refEntry.price, refEntry.packCount, refEntry.amount, refEntry.unit);
             var unitStr = String(refEntry.unit || "").trim();
@@ -803,7 +967,8 @@
               ? (String(refEntry.amount).replace(".", ",") + (unitStr ? " " + unitStr : ""))
               : "–";
 
-            return '<tr>' +
+            rowsHtml.push(
+              '<tr>' +
               '<td><input type="checkbox" data-check="' + idx + '"' + (item.checked ? ' checked' : '') + ' /></td>' +
               '<td>' + renderProductLinkHtml(refEntry, item.productName || item.query) + (refEntry.bio ? ' <span class="bio-badge">Bio</span>' : '') + '</td>' +
               '<td>' + esc(refEntry.brand || "–") + '</td>' +
@@ -812,34 +977,68 @@
               '<td>' + renderStoreLinkHtml(refEntry, item.preferredStore || "–") + '</td>' +
               '<td>' + (price !== null ? esc(fmtEur(price * qty)) : '–') + '</td>' +
               '<td>' + (up !== null ? esc(fmtEur(up) + " / " + unitStr) : '–') + '</td>' +
-              '<td><button type="button" class="small-btn danger" data-del="' + idx + '">✕</button></td>' +
-              '</tr>';
-          }).join("");
+              '<td>' + renderFreshnessHtml(refDate, refAge) + '</td>' +
+              '<td><div class="row-actions">' +
+                '<button type="button" class="small-btn edit-btn" data-edit="' + idx + '" title="Bearbeiten" aria-label="Bearbeiten">✎</button>' +
+                '<button type="button" class="small-btn danger" data-del="' + idx + '" title="Löschen" aria-label="Löschen">✕</button>' +
+              '</div></td>' +
+              '</tr>'
+            );
+
+            if (editingIdx === idx) {
+              var storeOptions = ['<option value="">Bester Preis (letzter Stand)</option>'];
+              var seenStores = {};
+              for (var k = 0; k < entries.length; k++) {
+                var stOpt = String(entries[k].store || "").trim();
+                if (stOpt && !seenStores[stOpt.toLowerCase()]) {
+                  seenStores[stOpt.toLowerCase()] = true;
+                  var sel = (item.preferredStore || "").toLowerCase() === stOpt.toLowerCase() ? ' selected' : '';
+                  storeOptions.push('<option value="' + esc(stOpt) + '"' + sel + '>' + esc(stOpt) + '</option>');
+                }
+              }
+              rowsHtml.push(
+                '<tr class="edit-row"><td colspan="10">' +
+                  '<div class="edit-grid">' +
+                    '<label>Produkt / Suche<input type="text" id="edit-query" value="' + esc(item.query || item.productName || "") + '" /></label>' +
+                    '<label>Anzahl<input type="number" id="edit-qty" min="1" step="1" value="' + esc(String(qty)) + '" /></label>' +
+                    '<label>Anbieter (optional)<select id="edit-store">' + storeOptions.join("") + '</select></label>' +
+                    '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                      '<button type="button" class="small-btn primary" data-save-edit="' + idx + '">Speichern</button>' +
+                      '<button type="button" class="small-btn" data-cancel-edit="' + idx + '">Abbrechen</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</td></tr>'
+              );
+            }
+          }
+          shoppingBody.innerHTML = rowsHtml.join("");
         }
 
-        var storeNames = Object.keys(storeTotals).sort(function (a, b) {
+        var storeKeys = Object.keys(storeTotals).sort(function (a, b) {
           return storeTotals[a].sum - storeTotals[b].sum;
         });
 
-        if (!storeNames.length) {
+        if (!storeKeys.length) {
           storeCardsEl.innerHTML = '<div class="empty">Noch keine Anbieter-Auswertung verfügbar.</div>';
           document.getElementById("stat-best-store").textContent = "–";
         } else {
-          var bestStoreName = storeNames[0];
-          document.getElementById("stat-best-store").textContent = bestStoreName + " (" + fmtEur(storeTotals[bestStoreName].sum) + ")";
-          storeCardsEl.innerHTML = storeNames.map(function (stName, idx) {
-            var info = storeTotals[stName];
+          var bestStoreInfo = storeTotals[storeKeys[0]];
+          document.getElementById("stat-best-store").textContent = bestStoreInfo.storeName + " (" + fmtEur(bestStoreInfo.sum) + ")";
+          storeCardsEl.innerHTML = storeKeys.map(function (stKey, idx) {
+            var info = storeTotals[stKey];
             return '<div class="store-card">' +
-              '<div class="store-card-title">' + (idx === 0 ? '🏆 ' : '') + renderStoreLinkHtml(info.itemRef, stName) + '</div>' +
-              '<div class="store-card-meta">Summe: <strong>' + esc(fmtEur(info.sum)) + '</strong></div>' +
+              '<div class="store-card-title">' + (idx === 0 ? '🏆 ' : '') + renderStoreLinkHtml(info.itemRef, info.storeName) + '</div>' +
+              '<div class="store-card-meta">Summe (letzter Stand): <strong>' + esc(fmtEur(info.sum)) + '</strong></div>' +
               '<div class="store-card-meta">Abgedeckte Artikel: ' + esc(String(info.count)) + '</div>' +
+              (info.staleItems > 0 ? '<div class="store-card-meta"><span class="stale-badge">' + info.staleItems + ' &gt; ' + STALE_DAYS + ' Tage</span></div>' : '') +
               '</div>';
           }).join("");
         }
 
         document.getElementById("stat-count").textContent = String(totalQty);
         document.getElementById("stat-best-total").textContent = fmtEur(bestTotal);
-        document.getElementById("summary-info").textContent = shoppingList.length + " Positionen";
+        document.getElementById("summary-info").textContent =
+          shoppingList.length + " Positionen" + (staleCount > 0 ? " · " + staleCount + " > " + STALE_DAYS + " Tage" : "");
       }
 
       document.getElementById("btn-add-item").addEventListener("click", function () {
@@ -852,7 +1051,8 @@
         var qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
         var prefStore = storeSelect.value.trim();
         var matches = findMatchingEntries(q, prefStore);
-        var sample = matches[0] || {};
+        var latestPerStore = getLatestPerStore(matches);
+        var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
         shoppingList.push({
           query: q,
@@ -864,6 +1064,7 @@
           bio: Boolean(sample.bio),
           productUrl: sample.productUrl || "",
           imageUrl: sample.imageUrl || "",
+          date: sample.date || "",
           preferredStore: prefStore,
           qty: qty,
           checked: false
@@ -887,16 +1088,74 @@
       });
 
       shoppingBody.addEventListener("click", function (e) {
+        var editBtn = e.target.closest("button[data-edit]");
+        if (editBtn) {
+          var eIdx = Number(editBtn.getAttribute("data-edit"));
+          editingIdx = (editingIdx === eIdx) ? -1 : eIdx;
+          renderAll();
+          return;
+        }
+
+        var cancelBtn = e.target.closest("button[data-cancel-edit]");
+        if (cancelBtn) {
+          editingIdx = -1;
+          renderAll();
+          return;
+        }
+
+        var saveBtn = e.target.closest("button[data-save-edit]");
+        if (saveBtn) {
+          var sIdx = Number(saveBtn.getAttribute("data-save-edit"));
+          var item = shoppingList[sIdx];
+          if (!item) return;
+          var qInput = document.getElementById("edit-query");
+          var nInput = document.getElementById("edit-qty");
+          var stInput = document.getElementById("edit-store");
+          var newQ = qInput ? qInput.value.trim() : "";
+          if (!newQ) {
+            showStatus("err", "Produkt / Suche darf nicht leer sein.");
+            return;
+          }
+          var newQty = Math.max(1, parseInt(nInput ? nInput.value : "1", 10) || 1);
+          var newStore = stInput ? stInput.value.trim() : "";
+          var matches = findMatchingEntries(newQ, newStore);
+          var latestPerStore = getLatestPerStore(matches);
+          var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
+
+          item.query = newQ;
+          item.productName = sample.productName || newQ;
+          item.ean = sample.ean || item.ean || "";
+          item.brand = sample.brand || item.brand || "";
+          item.amount = sample.amount !== undefined ? sample.amount : item.amount;
+          item.unit = sample.unit || item.unit || "";
+          item.bio = sample.bio !== undefined ? Boolean(sample.bio) : item.bio;
+          item.productUrl = sample.productUrl || item.productUrl || "";
+          item.imageUrl = sample.imageUrl || item.imageUrl || "";
+          item.date = sample.date || item.date || "";
+          item.preferredStore = newStore;
+          item.qty = newQty;
+
+          editingIdx = -1;
+          saveShoppingList();
+          renderAll();
+          showStatus("ok", "Eintrag '" + item.productName + "' aktualisiert.");
+          return;
+        }
+
         var delBtn = e.target.closest("button[data-del]");
-        if (!delBtn) return;
-        var idx = Number(delBtn.getAttribute("data-del"));
-        shoppingList.splice(idx, 1);
-        saveShoppingList();
-        renderAll();
+        if (delBtn) {
+          var idx = Number(delBtn.getAttribute("data-del"));
+          shoppingList.splice(idx, 1);
+          if (editingIdx === idx) editingIdx = -1;
+          else if (editingIdx > idx) editingIdx -= 1;
+          saveShoppingList();
+          renderAll();
+        }
       });
 
       document.getElementById("btn-clear-checked").addEventListener("click", function () {
         shoppingList = shoppingList.filter(function (it) { return !it.checked; });
+        editingIdx = -1;
         saveShoppingList();
         renderAll();
       });
@@ -904,6 +1163,7 @@
       document.getElementById("btn-clear-list").addEventListener("click", function () {
         if (!shoppingList.length) return;
         shoppingList = [];
+        editingIdx = -1;
         saveShoppingList();
         renderAll();
       });
@@ -971,6 +1231,7 @@
             var iUnit = idxOf(["einheit"], 11);
             var iPrice = idxOf(["preis", "preis_eur"], 13);
             var iImg = idxOf(["bild_url", "bildurl"], -1);
+            var iDate = idxOf(["datum", "date", "stand", "aktualisiert", "erfasst"], -1);
 
             for (var r = 1; r < lines.length; r++) {
               var cols = lines[r].split(sep).map(function (c) { return c.replace(/^"|"$/g, "").trim(); });
@@ -987,7 +1248,8 @@
                 amount: parseNum(cols[iAmt]),
                 unit: cols[iUnit] || "",
                 price: p,
-                imageUrl: iImg !== -1 ? sanitizeUrl(cols[iImg]) : ""
+                imageUrl: iImg !== -1 ? sanitizeUrl(cols[iImg]) : "",
+                date: iDate !== -1 ? (cols[iDate] || "") : ""
               });
             }
             refreshControls();
