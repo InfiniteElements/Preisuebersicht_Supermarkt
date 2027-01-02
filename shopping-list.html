@@ -606,7 +606,8 @@
       color: var(--text);
     }
 
-    .ac-item:hover {
+    .ac-item:hover,
+    .ac-item.active {
       background: #eff6ff;
     }
 
@@ -717,6 +718,28 @@
     .img-lightbox-close:hover {
       background: rgba(15, 23, 42, 0.95);
     }
+
+    tr.item-checked td {
+      color: #94a3b8;
+    }
+
+    tr.item-checked .qty-plain,
+    tr.item-checked .prod-cell-wrap > span:first-child,
+    tr.item-checked a.store-link,
+    tr.item-checked .store-inline-select {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    tr.item-checked .prod-thumb {
+      opacity: 0.45;
+      filter: grayscale(100%);
+    }
+
+    tr.item-checked .bio-badge,
+    tr.item-checked .date-frame {
+      opacity: 0.55;
+    }
   </style>
 </head>
 <body>
@@ -731,7 +754,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.24</span>
+        <span class="version-badge">Version 1.29</span>
       </div>
     </header>
 
@@ -1410,7 +1433,7 @@
                 '</div>';
 
             rowsHtml.push(
-              '<tr>' +
+              '<tr' + (row.item.checked ? ' class="item-checked"' : '') + '>' +
               '<td><input type="checkbox" data-check="' + row.idx + '"' + (row.item.checked ? ' checked' : '') + ' /></td>' +
               '<td>' + qtyCellHtml + '</td>' +
               '<td>' + productCellHtml + '</td>' +
@@ -1594,6 +1617,7 @@
         var inp = e.target.closest("input.product-inline-input");
         if (!inp) return;
         inp.setAttribute("data-cat", "");
+        activeAcIdx = -1;
         var idx = inp.id.replace("edit-product-", "");
         var dd = document.getElementById("edit-ac-" + idx);
         renderAcDropdown(dd, inp.value, inp.id);
@@ -1860,24 +1884,52 @@
         if (inp) inp.focus();
       });
 
+      var activeAcIdx = -1;
+
+      function highlightAcItem(dd, idx) {
+        if (!dd) return;
+        var items = dd.querySelectorAll(".ac-item");
+        if (!items.length) return;
+        activeAcIdx = ((idx % items.length) + items.length) % items.length;
+        items.forEach(function (el, i) {
+          el.classList.toggle("active", i === activeAcIdx);
+          if (i === activeAcIdx) el.scrollIntoView({ block: "nearest" });
+        });
+      }
+
       shoppingBody.addEventListener("keydown", function (e) {
         if (editingIdx === -1) return;
         var target = e.target;
         if (!target.closest || !target.closest("tr")) return;
+        var openDd = document.getElementById("edit-ac-" + editingIdx);
+
+        if (e.key === "ArrowDown" && openDd && openDd.classList.contains("open")) {
+          e.preventDefault();
+          highlightAcItem(openDd, activeAcIdx + 1);
+          return;
+        }
+        if (e.key === "ArrowUp" && openDd && openDd.classList.contains("open")) {
+          e.preventDefault();
+          highlightAcItem(openDd, activeAcIdx - 1);
+          return;
+        }
         if (e.key === "Enter") {
-          var openDd = document.getElementById("edit-ac-" + editingIdx);
-          if (openDd && openDd.classList.contains("open")) {
-            var firstItem = openDd.querySelector(".ac-item");
-            if (firstItem) {
-              e.preventDefault();
-              firstItem.click();
+          e.preventDefault();
+          if (openDd && openDd.classList.contains("open") && activeAcIdx >= 0) {
+            var items = openDd.querySelectorAll(".ac-item");
+            if (items[activeAcIdx]) {
+              items[activeAcIdx].click();
+              activeAcIdx = -1;
               return;
             }
           }
-          e.preventDefault();
-          saveEditingRow(editingIdx);
+          if (openDd) openDd.classList.remove("open");
+          activeAcIdx = -1;
+          var currentIdx = editingIdx;
+          saveEditingRow(currentIdx);
         } else if (e.key === "Escape") {
           e.preventDefault();
+          activeAcIdx = -1;
           if (isNewDraft && shoppingList[editingIdx]) {
             shoppingList.splice(editingIdx, 1);
             saveShoppingList();
