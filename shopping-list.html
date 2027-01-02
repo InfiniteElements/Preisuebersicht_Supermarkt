@@ -639,13 +639,83 @@
     }
 
     .prod-thumb {
-      width: 28px;
-      height: 28px;
-      object-fit: cover;
-      border-radius: 4px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border: none;
+      border-radius: 0;
+      background: transparent;
       flex-shrink: 0;
+      cursor: zoom-in;
+      transition: transform 0.12s ease;
+    }
+
+    .prod-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    .prod-cat-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+    }
+
+    .img-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.82);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 720px);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .img-lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border: none;
+      background: transparent;
+    }
+
+    .img-lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .img-lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.7);
+      color: #ffffff;
+      font-size: 1.3rem;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .img-lightbox-close:hover {
+      background: rgba(15, 23, 42, 0.95);
     }
   </style>
 </head>
@@ -661,7 +731,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.22</span>
+        <span class="version-badge">Version 1.23</span>
       </div>
     </header>
 
@@ -788,6 +858,14 @@
         <div class="empty">Noch keine Auswertung verfügbar.</div>
       </div>
     </section>
+  </div>
+
+  <div id="img-lightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Produktbild vergrößert">
+    <button type="button" id="lightbox-close" class="img-lightbox-close" title="Schließen" aria-label="Schließen">×</button>
+    <div class="img-lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="img-lightbox-caption"></div>
+    </div>
   </div>
 
   <script>
@@ -999,7 +1077,7 @@
         { bg: "#e2e8f0", fg: "#334155", bd: "#cbd5e1" }
       ];
 
-      function renderCatBadgeHtml(catDetail) {
+      function renderCatBadgeHtml(catDetail, extraClass) {
         var c = String(catDetail || "").trim();
         if (!c) return "";
         var hash = 0;
@@ -1008,17 +1086,20 @@
           hash |= 0;
         }
         var pal = CAT_PALETTE[Math.abs(hash) % CAT_PALETTE.length];
-        return '<span class="cat-badge" style="background:' + pal.bg + ';color:' + pal.fg + ';border-color:' + pal.bd + ';">' + esc(c) + '</span>';
+        var cls = "cat-badge" + (extraClass ? " " + extraClass : "");
+        return '<span class="' + cls + '" style="background:' + pal.bg + ';color:' + pal.fg + ';border-color:' + pal.bd + ';">' + esc(c) + '</span>';
       }
 
-      function renderProductLinkHtml(item, fallbackName) {
+      function renderProductLinkHtml(item, fallbackName, fallbackCat) {
         var name = String((item && item.productName) || fallbackName || "").trim() || "Unbekanntes Produkt";
+        var cat = String((item && item.catDetail) || fallbackCat || "").trim();
         var imgUrl = getEntryImageUrl(item);
         var bioHtml = (item && item.bio) ? ' <span class="bio-badge">Bio</span>' : '';
+        var catHtml = renderCatBadgeHtml(cat, "prod-cat-badge");
         var thumbHtml = imgUrl
-          ? '<img class="prod-thumb" src="' + esc(imgUrl) + '" alt="' + esc(name) + '" loading="lazy" />'
+          ? '<img class="prod-thumb" data-zoom-src="' + esc(imgUrl) + '" data-zoom-caption="' + esc(name) + '" src="' + esc(imgUrl) + '" alt="' + esc(name) + '" loading="lazy" />'
           : '';
-        return '<span class="prod-cell-wrap"><span>' + esc(name) + bioHtml + '</span>' + thumbHtml + '</span>';
+        return '<span class="prod-cell-wrap"><span>' + esc(name) + bioHtml + '</span>' + catHtml + thumbHtml + '</span>';
       }
 
       function renderStoreLinkHtml(item, fallbackStore) {
@@ -1350,7 +1431,7 @@
                   '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" autocomplete="off" data-cat="' + esc(row.item.catDetail || "") + '" value="' + esc(row.item.query || row.item.productName || "") + '" aria-label="Produkt" />' +
                   '<div class="ac-dropdown" id="edit-ac-' + row.idx + '" role="listbox"></div>' +
                 '</div>'
-              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query);
+              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query, row.item.catDetail || '');
 
             var actionCellHtml = isEditing
               ? '<div class="row-actions">' +
@@ -1778,6 +1859,45 @@
           }
         };
         reader.readAsText(file, "UTF-8");
+      });
+
+
+      var lightboxEl = document.getElementById("img-lightbox");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxCaption = document.getElementById("lightbox-caption");
+      var lightboxClose = document.getElementById("lightbox-close");
+
+      function openLightbox(srcUrl, caption) {
+        if (!srcUrl || !lightboxEl || !lightboxImg) return;
+        lightboxImg.src = srcUrl;
+        lightboxImg.alt = caption || "Produktbild";
+        if (lightboxCaption) lightboxCaption.textContent = caption || "";
+        lightboxEl.classList.add("open");
+      }
+
+      function closeLightbox() {
+        if (!lightboxEl) return;
+        lightboxEl.classList.remove("open");
+        if (lightboxImg) lightboxImg.src = "";
+      }
+
+      shoppingBody.addEventListener("click", function (e) {
+        var thumb = e.target.closest("img.prod-thumb[data-zoom-src]");
+        if (thumb) {
+          openLightbox(thumb.getAttribute("data-zoom-src"), thumb.getAttribute("data-zoom-caption"));
+        }
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+      if (lightboxEl) {
+        lightboxEl.addEventListener("click", function (e) {
+          if (e.target === lightboxEl) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightboxEl && lightboxEl.classList.contains("open")) {
+          closeLightbox();
+        }
       });
 
       loadStorage();
