@@ -567,6 +567,86 @@
     button.save-btn:hover {
       background: #bbf7d0;
     }
+
+    .ac-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .ac-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .ac-dropdown.open {
+      display: block;
+    }
+
+    .ac-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ac-item:hover {
+      background: #eff6ff;
+    }
+
+    .ac-item-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .prod-cell-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .prod-thumb {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -581,7 +661,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.21</span>
+        <span class="version-badge">Version 1.22</span>
       </div>
     </header>
 
@@ -595,8 +675,10 @@
       <div class="product-grid">
         <label>
           Produkt / EAN / Marke suchen
-          <input type="text" id="search-input" list="product-datalist" placeholder="z. B. Milch, 4001234567890 oder REWE" />
-          <datalist id="product-datalist"></datalist>
+          <div class="ac-wrap">
+            <input type="text" id="search-input" autocomplete="off" placeholder="z. B. Milch, 4001234567890 oder REWE" />
+            <div id="search-dropdown" class="ac-dropdown" role="listbox" aria-label="Produktvorschläge"></div>
+          </div>
         </label>
         <label>
           Anzahl
@@ -617,6 +699,9 @@
       <div class="card-header">
         <h2 class="block-title">Einkaufsliste</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-export-csv" class="small-btn">Liste exportieren</button>
+          <button type="button" id="btn-import-csv" class="small-btn">Liste importieren</button>
+          <input type="file" id="import-csv-file" accept=".csv,text/csv" style="display:none;" />
           <button type="button" id="btn-clear-checked" class="small-btn">Erledigte entfernen</button>
           <button type="button" id="btn-clear-list" class="small-btn danger">Liste leeren</button>
         </div>
@@ -725,7 +810,8 @@
 
       var statusBox = document.getElementById("status-box");
       var searchInput = document.getElementById("search-input");
-      var productDatalist = document.getElementById("product-datalist");
+      var searchDropdown = document.getElementById("search-dropdown");
+      var selectedCatDetail = "";
       var qtyInput = document.getElementById("qty-input");
       var storeSelect = document.getElementById("store-select");
       var shoppingBody = document.getElementById("shopping-body");
@@ -902,13 +988,37 @@
         return "";
       }
 
+      var CAT_PALETTE = [
+        { bg: "#dbeafe", fg: "#1e40af", bd: "#93c5fd" },
+        { bg: "#dcfce7", fg: "#166534", bd: "#86efac" },
+        { bg: "#fef3c7", fg: "#92400e", bd: "#fcd34d" },
+        { bg: "#fce7f3", fg: "#9d174d", bd: "#f9a8d4" },
+        { bg: "#ede9fe", fg: "#5b21b6", bd: "#c4b5fd" },
+        { bg: "#ffedd5", fg: "#9a3412", bd: "#fdba74" },
+        { bg: "#cffafe", fg: "#155e75", bd: "#67e8f9" },
+        { bg: "#e2e8f0", fg: "#334155", bd: "#cbd5e1" }
+      ];
+
+      function renderCatBadgeHtml(catDetail) {
+        var c = String(catDetail || "").trim();
+        if (!c) return "";
+        var hash = 0;
+        for (var i = 0; i < c.length; i++) {
+          hash = ((hash << 5) - hash) + c.charCodeAt(i);
+          hash |= 0;
+        }
+        var pal = CAT_PALETTE[Math.abs(hash) % CAT_PALETTE.length];
+        return '<span class="cat-badge" style="background:' + pal.bg + ';color:' + pal.fg + ';border-color:' + pal.bd + ';">' + esc(c) + '</span>';
+      }
+
       function renderProductLinkHtml(item, fallbackName) {
         var name = String((item && item.productName) || fallbackName || "").trim() || "Unbekanntes Produkt";
         var imgUrl = getEntryImageUrl(item);
-        if (imgUrl) {
-          return '<a class="product-img-link" href="' + esc(imgUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(imgUrl) + '">' + esc(name) + ' ↗</a>';
-        }
-        return esc(name);
+        var bioHtml = (item && item.bio) ? ' <span class="bio-badge">Bio</span>' : '';
+        var thumbHtml = imgUrl
+          ? '<img class="prod-thumb" src="' + esc(imgUrl) + '" alt="' + esc(name) + '" loading="lazy" />'
+          : '';
+        return '<span class="prod-cell-wrap"><span>' + esc(name) + bioHtml + '</span>' + thumbHtml + '</span>';
       }
 
       function renderStoreLinkHtml(item, fallbackStore) {
@@ -926,15 +1036,17 @@
         return true;
       }
 
-      function findMatchingEntries(query, preferredStore) {
+      function findMatchingEntries(query, preferredStore, catDetailFilter) {
         var q = String(query || "").trim().toLowerCase();
+        var cf = String(catDetailFilter || "").trim().toLowerCase();
         var pool = entries.filter(function (it) {
           if (!matchesBio(it)) return false;
-          if (!q) return true;
           var ean = String(it.ean || "").toLowerCase();
           var name = String(it.productName || "").toLowerCase();
           var brand = String(it.brand || "").toLowerCase();
           var cat = String(it.catDetail || "").toLowerCase();
+          if (cf && cat && cat !== cf) return false;
+          if (!q) return true;
           if (scopeMode === "exact") {
             return ean === q || name.indexOf(q) !== -1 || brand.indexOf(q) !== -1;
           }
@@ -951,6 +1063,53 @@
           if (byStore.length) pool = byStore;
         }
         return pool;
+      }
+
+      function buildProductSuggestions(rawQuery) {
+        var q = String(rawQuery || "").trim().toLowerCase();
+        var seen = {};
+        var list = [];
+        for (var i = 0; i < entries.length; i++) {
+          var it = entries[i];
+          var name = String(it.productName || "").trim();
+          if (!name) continue;
+          var cat = String(it.catDetail || "").trim();
+          var ean = String(it.ean || "").trim();
+          var brand = String(it.brand || "").trim();
+          if (q &&
+              name.toLowerCase().indexOf(q) === -1 &&
+              cat.toLowerCase().indexOf(q) === -1 &&
+              ean.toLowerCase().indexOf(q) === -1 &&
+              brand.toLowerCase().indexOf(q) === -1) {
+            continue;
+          }
+          var key = name.toLowerCase() + "::" + cat.toLowerCase();
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push({ productName: name, catDetail: cat, bio: Boolean(it.bio) });
+          }
+        }
+        list.sort(function (a, b) {
+          return a.productName.localeCompare(b.productName, "de", { sensitivity: "base", numeric: true });
+        });
+        return list.slice(0, 30);
+      }
+
+      function renderAcDropdown(dropdownEl, rawQuery, targetInputId) {
+        if (!dropdownEl) return;
+        var items = buildProductSuggestions(rawQuery);
+        if (!items.length) {
+          dropdownEl.innerHTML = "";
+          dropdownEl.classList.remove("open");
+          return;
+        }
+        dropdownEl.innerHTML = items.map(function (it) {
+          return '<div class="ac-item" role="option" data-ac-target="' + esc(targetInputId) + '" data-ac-name="' + esc(it.productName) + '" data-ac-cat="' + esc(it.catDetail) + '">' +
+            '<span class="ac-item-name">' + esc(it.productName) + (it.bio ? ' <span class="bio-badge">Bio</span>' : '') + '</span>' +
+            renderCatBadgeHtml(it.catDetail) +
+          '</div>';
+        }).join("");
+        dropdownEl.classList.add("open");
       }
 
       function getLatestPerStore(matches) {
@@ -1022,9 +1181,7 @@
           var n = String(it.productName || "").trim();
           if (n) names[n] = true;
         }
-        productDatalist.innerHTML = Object.keys(names).sort().map(function (n) {
-          return '<option value="' + esc(n) + '"></option>';
-        }).join("");
+
 
         var prevStore = storeSelect.value;
         storeSelect.innerHTML = '<option value="">Bester Preis (letzter Stand)</option>' +
@@ -1051,7 +1208,7 @@
             var qtyUnit = normalizeQtyUnit(item.qtyUnit || "x");
             totalQty += qty;
 
-            var matches = findMatchingEntries(item.query || item.productName || item.ean, item.preferredStore || "");
+            var matches = findMatchingEntries(item.query || item.productName || item.ean, item.preferredStore || "", item.catDetail || "");
             if (!matches.length && item.ean) {
               matches = entries.filter(function (e) {
                 return String(e.ean || "").trim().toLowerCase() === String(item.ean).trim().toLowerCase();
@@ -1189,8 +1346,11 @@
               : '<span class="qty-plain">' + esc(String(row.qty).replace(".", ",") + " " + row.qtyUnit) + '</span>';
 
             var productCellHtml = isEditing
-              ? '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" list="product-datalist" value="' + esc(row.item.query || row.item.productName || "") + '" aria-label="Produkt" />'
-              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query) + (row.refEntry.bio ? ' <span class="bio-badge">Bio</span>' : '');
+              ? '<div class="ac-wrap">' +
+                  '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" autocomplete="off" data-cat="' + esc(row.item.catDetail || "") + '" value="' + esc(row.item.query || row.item.productName || "") + '" aria-label="Produkt" />' +
+                  '<div class="ac-dropdown" id="edit-ac-' + row.idx + '" role="listbox"></div>' +
+                '</div>'
+              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query);
 
             var actionCellHtml = isEditing
               ? '<div class="row-actions">' +
@@ -1257,13 +1417,14 @@
         }
         var qty = Math.max(0.01, parseNum(qtyInput.value) || 1);
         var prefStore = storeSelect.value.trim();
-        var matches = findMatchingEntries(q, prefStore);
+        var matches = findMatchingEntries(q, prefStore, selectedCatDetail);
         var latestPerStore = getLatestPerStore(matches);
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
         shoppingList.push({
           query: q,
           productName: sample.productName || q,
+          catDetail: selectedCatDetail || sample.catDetail || "",
           ean: sample.ean || "",
           brand: sample.brand || "",
           amount: sample.amount || null,
@@ -1281,6 +1442,8 @@
         renderAll();
         showStatus("ok", "'" + (sample.productName || q) + "' zur Einkaufsliste hinzugefügt.");
         searchInput.value = "";
+        selectedCatDetail = "";
+        searchDropdown.classList.remove("open");
         qtyInput.value = "1";
       });
 
@@ -1367,12 +1530,14 @@
           var newQty = (newQtyVal !== null && newQtyVal > 0) ? newQtyVal : 1;
           var newUnit = unitEl ? normalizeQtyUnit(unitEl.value) : "x";
 
-          var matches = findMatchingEntries(newQuery, item.preferredStore || "");
+          var newCat = prodEl ? (prodEl.getAttribute("data-cat") || "") : (item.catDetail || "");
+          var matches = findMatchingEntries(newQuery, item.preferredStore || "", newCat);
           var latestPerStore = getLatestPerStore(matches);
           var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
           item.query = newQuery;
           item.productName = sample.productName || newQuery;
+          item.catDetail = newCat || sample.catDetail || item.catDetail || "";
           item.ean = sample.ean || item.ean || "";
           item.brand = sample.brand || item.brand || "";
           item.amount = sample.amount !== undefined ? sample.amount : item.amount;
@@ -1447,6 +1612,172 @@
           b.classList.toggle("active", b.getAttribute("data-bio") === "");
         });
         renderAll();
+      });
+
+
+      searchInput.addEventListener("input", function () {
+        selectedCatDetail = "";
+        renderAcDropdown(searchDropdown, searchInput.value, "search-input");
+      });
+      searchInput.addEventListener("focus", function () {
+        renderAcDropdown(searchDropdown, searchInput.value, "search-input");
+      });
+
+      shoppingBody.addEventListener("input", function (e) {
+        var inp = e.target.closest("input.product-inline-input");
+        if (!inp) return;
+        inp.setAttribute("data-cat", "");
+        var idx = inp.id.replace("edit-product-", "");
+        var dd = document.getElementById("edit-ac-" + idx);
+        renderAcDropdown(dd, inp.value, inp.id);
+      });
+
+      document.addEventListener("click", function (e) {
+        var acItem = e.target.closest(".ac-item");
+        if (acItem) {
+          var targetId = acItem.getAttribute("data-ac-target");
+          var chosenName = acItem.getAttribute("data-ac-name") || "";
+          var chosenCat = acItem.getAttribute("data-ac-cat") || "";
+          var targetInp = document.getElementById(targetId);
+          if (targetInp) {
+            targetInp.value = chosenName;
+            if (targetId === "search-input") {
+              selectedCatDetail = chosenCat;
+            } else {
+              targetInp.setAttribute("data-cat", chosenCat);
+            }
+          }
+          document.querySelectorAll(".ac-dropdown.open").forEach(function (d) { d.classList.remove("open"); });
+          return;
+        }
+        if (!e.target.closest(".ac-wrap")) {
+          document.querySelectorAll(".ac-dropdown.open").forEach(function (d) { d.classList.remove("open"); });
+        }
+      });
+
+      function csvCell(v) {
+        var s = String(v == null ? "" : v);
+        if (/[;"\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      document.getElementById("btn-export-csv").addEventListener("click", function () {
+        if (!shoppingList.length) {
+          showStatus("err", "Die Einkaufsliste ist leer – nichts zu exportieren.");
+          return;
+        }
+        var now = new Date();
+        var yyyy = now.getFullYear();
+        var mm = String(now.getMonth() + 1).padStart(2, "0");
+        var dd = String(now.getDate()).padStart(2, "0");
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mi = String(now.getMinutes()).padStart(2, "0");
+        var filename = "Einkaufsliste_" + yyyy + "-" + mm + "-" + dd + "_" + hh + "_" + mi + ".csv";
+
+        var header = ["query", "productName", "catDetail", "ean", "brand", "amount", "unit", "bio", "productUrl", "imageUrl", "date", "preferredStore", "qty", "qtyUnit", "checked"];
+        var lines = [header.join(";")];
+        for (var i = 0; i < shoppingList.length; i++) {
+          var it = shoppingList[i];
+          lines.push([
+            csvCell(it.query), csvCell(it.productName), csvCell(it.catDetail),
+            csvCell(it.ean), csvCell(it.brand), csvCell(it.amount),
+            csvCell(it.unit), csvCell(it.bio ? "true" : "false"),
+            csvCell(it.productUrl), csvCell(it.imageUrl), csvCell(it.date),
+            csvCell(it.preferredStore), csvCell(it.qty), csvCell(it.qtyUnit || "x"),
+            csvCell(it.checked ? "true" : "false")
+          ].join(";"));
+        }
+        var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatus("ok", "Liste als '" + filename + "' exportiert.");
+      });
+
+      var importFileInput = document.getElementById("import-csv-file");
+      document.getElementById("btn-import-csv").addEventListener("click", function () {
+        importFileInput.value = "";
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener("change", function () {
+        var file = importFileInput.files && importFileInput.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var txt = String(ev.target.result || "").replace(/^\uFEFF/, "");
+            var lines = txt.split(/\r?\n/).filter(function (l) { return l.trim() !== ""; });
+            if (lines.length < 2) {
+              showStatus("err", "CSV-Datei enthält keine Einträge.");
+              return;
+            }
+            var sep = lines[0].indexOf(";") !== -1 ? ";" : ",";
+            function parseCsvLine(line) {
+              var out = [], cur = "", inQ = false;
+              for (var i = 0; i < line.length; i++) {
+                var ch = line[i];
+                if (inQ) {
+                  if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+                  else if (ch === '"') inQ = false;
+                  else cur += ch;
+                } else {
+                  if (ch === '"') inQ = true;
+                  else if (ch === sep) { out.push(cur); cur = ""; }
+                  else cur += ch;
+                }
+              }
+              out.push(cur);
+              return out;
+            }
+            var headers = parseCsvLine(lines[0]).map(function (h) { return h.trim().toLowerCase(); });
+            function col(cols, name, fb) {
+              var idx = headers.indexOf(name.toLowerCase());
+              return idx !== -1 ? (cols[idx] || "") : (fb || "");
+            }
+            var imported = [];
+            for (var r = 1; r < lines.length; r++) {
+              var cols = parseCsvLine(lines[r]);
+              var pName = col(cols, "productName") || col(cols, "produkt") || col(cols, "query");
+              if (!pName.trim()) continue;
+              imported.push({
+                query: col(cols, "query") || pName,
+                productName: pName,
+                catDetail: col(cols, "catDetail") || col(cols, "produktart"),
+                ean: col(cols, "ean"),
+                brand: col(cols, "brand") || col(cols, "marke"),
+                amount: parseNum(col(cols, "amount") || col(cols, "menge")),
+                unit: col(cols, "unit") || col(cols, "einheit"),
+                bio: /^(ja|true|1|bio)$/i.test(col(cols, "bio")),
+                productUrl: sanitizeUrl(col(cols, "productUrl")),
+                imageUrl: sanitizeUrl(col(cols, "imageUrl")),
+                date: col(cols, "date") || col(cols, "datum"),
+                preferredStore: col(cols, "preferredStore") || col(cols, "anbieter"),
+                qty: parsePackCount(col(cols, "qty") || col(cols, "anzahl")),
+                qtyUnit: normalizeQtyUnit(col(cols, "qtyUnit") || "x"),
+                checked: /^(ja|true|1)$/i.test(col(cols, "checked"))
+              });
+            }
+            if (!imported.length) {
+              showStatus("err", "Keine gültigen Artikel in der CSV gefunden.");
+              return;
+            }
+            shoppingList = imported;
+            editingIdx = -1;
+            saveShoppingList();
+            refreshControls();
+            renderAll();
+            showStatus("ok", imported.length + " Positionen aus '" + file.name + "' importiert.");
+          } catch (err) {
+            showStatus("err", "Fehler beim Importieren der CSV: " + err.message);
+          }
+        };
+        reader.readAsText(file, "UTF-8");
       });
 
       loadStorage();
