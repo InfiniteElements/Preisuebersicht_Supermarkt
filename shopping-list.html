@@ -740,6 +740,65 @@
     tr.item-checked .date-frame {
       opacity: 0.55;
     }
+
+    .list-header-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .list-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .list-summary-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .summary-pill {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 11px;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .summary-pill strong {
+      color: #0f172a;
+    }
+
+    .list-toolbar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .list-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .list-header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .summary-pill {
+        white-space: normal;
+      }
+    }
   </style>
 </head>
 <body>
@@ -754,7 +813,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.30</span>
+        <span class="version-badge">Version 1.31</span>
       </div>
     </header>
 
@@ -762,15 +821,28 @@
 
     <!-- Block 2 -->
     <section class="card" aria-label="Einkaufsliste">
-      <div class="card-header">
-        <h2 class="block-title">Einkaufsliste</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btn-new-item" class="small-btn primary">+ neuer Eintrag</button>
-          <button type="button" id="btn-export-csv" class="small-btn">Liste exportieren</button>
-          <button type="button" id="btn-import-csv" class="small-btn">Liste importieren</button>
-          <input type="file" id="import-csv-file" accept=".csv,text/csv" style="display:none;" />
-          <button type="button" id="btn-clear-checked" class="small-btn">Erledigte entfernen</button>
-          <button type="button" id="btn-clear-list" class="small-btn danger">Liste leeren</button>
+      <div class="list-header-bar">
+        <div class="list-header-top">
+          <h2 class="block-title">Einkaufsliste</h2>
+          <div class="list-summary-pills" aria-label="Zusammenfassung">
+            <span class="summary-pill"><strong id="stat-count">0</strong> Artikel gesamt</span>
+            <span class="summary-pill">geschätzte Summe (bester Preis): <strong id="stat-best-total">0,00 €</strong></span>
+            <span class="summary-pill">geschätzte Summe (ausgewählte Anbieter): <strong id="stat-selected-total">0,00 €</strong></span>
+          </div>
+        </div>
+        <div class="list-toolbar">
+          <div class="list-toolbar-row">
+            <button type="button" id="btn-export-csv" class="small-btn">Liste exportieren</button>
+            <button type="button" id="btn-import-csv" class="small-btn">Liste importieren</button>
+            <input type="file" id="import-csv-file" accept=".csv,text/csv" style="display:none;" />
+          </div>
+          <div class="list-toolbar-row">
+            <button type="button" id="btn-clear-checked" class="small-btn">Erledigte entfernen</button>
+            <button type="button" id="btn-clear-list" class="small-btn danger">Liste leeren</button>
+          </div>
+          <div class="list-toolbar-row">
+            <button type="button" id="btn-new-item" class="small-btn primary">+ neuer Eintrag</button>
+          </div>
         </div>
       </div>
       <div class="table-wrap">
@@ -819,28 +891,6 @@
             <button type="button" class="seg-btn" data-bio="bio">Bio</button>
             <button type="button" class="seg-btn" data-bio="nonbio">Kein Bio</button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Block 4 -->
-    <section class="card" aria-label="Zusammenfassung">
-      <div class="card-header">
-        <h2 class="block-title">Zusammenfassung</h2>
-        <span class="filter-info" id="summary-info">0 Artikel</span>
-      </div>
-      <div class="summary-grid">
-        <div class="stat-box">
-          <div class="stat-label">Artikel gesamt</div>
-          <div class="stat-value" id="stat-count">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Geschätzte Summe (bester Preis)</div>
-          <div class="stat-value" id="stat-best-total">0,00 €</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Günstigster Anbieter (Gesamt)</div>
-          <div class="stat-value" id="stat-best-store">–</div>
         </div>
       </div>
     </section>
@@ -1266,6 +1316,7 @@
       function renderAll() {
         var totalQty = 0;
         var bestTotal = 0;
+        var selectedTotal = 0;
         var staleCount = 0;
         var storeTotals = {};
         var allStores = getAllKnownStores();
@@ -1315,6 +1366,25 @@
             var price = hasStoreMatch ? parseNum(refEntry.price) : null;
             if (price !== null && !item.checked) {
               bestTotal += price * qty;
+            }
+
+            // Geschätzte Summe (ausgewählte Anbieter)
+            var selStore = String(item.preferredStore || "").trim();
+            var selPrice = null;
+            if (selStore) {
+              var selMatches = findMatchingEntries(item.query || item.productName || item.ean, selStore, item.catDetail || "", true);
+              var selLatest = getLatestPerStore(selMatches);
+              var selFresh = selLatest.filter(function (s) { return !s.isStale && parseNum(s.entry.price) !== null; });
+              var selPool = selFresh.length ? selFresh : selLatest;
+              for (var sp = 0; sp < selPool.length; sp++) {
+                var pVal = parseNum(selPool[sp].entry.price);
+                if (pVal !== null && (selPrice === null || pVal < selPrice)) selPrice = pVal;
+              }
+            } else {
+              selPrice = price;
+            }
+            if (selPrice !== null && !item.checked) {
+              selectedTotal += selPrice * qty;
             }
             if (!item.checked && refStale && refAge !== null) {
               staleCount += 1;
@@ -1489,8 +1559,8 @@
 
         document.getElementById("stat-count").textContent = String(totalQty);
         document.getElementById("stat-best-total").textContent = fmtEur(bestTotal);
-        document.getElementById("summary-info").textContent =
-          shoppingList.length + " Positionen" + (staleCount > 0 ? " · " + staleCount + " > " + STALE_DAYS + " Tage" : "");
+        var selTotalEl = document.getElementById("stat-selected-total");
+        if (selTotalEl) selTotalEl.textContent = fmtEur(selectedTotal);
       }
 
 
