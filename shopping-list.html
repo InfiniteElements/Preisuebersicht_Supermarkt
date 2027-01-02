@@ -829,6 +829,24 @@
       .summary-pill {
         white-space: normal;
       }
+      .ac-dropdown {
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        top: auto;
+        bottom: 10px;
+        max-height: 50vh;
+        z-index: 120;
+      }
+      .ac-item {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+      }
+      .ac-item-name {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
     }
   </style>
 </head>
@@ -844,7 +862,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.42</span>
+        <span class="version-badge">Version 1.43</span>
       </div>
     </header>
 
@@ -1201,9 +1219,22 @@
         return '<span class="' + cls + '" style="background:' + pal.bg + ';color:' + pal.fg + ';border-color:' + pal.bd + ';">' + esc(c) + '</span>';
       }
 
+      function parseFreetextSyntax(rawQuery) {
+        var raw = String(rawQuery || "").trim();
+        var m = /^\*+([^*]+?)\*+$/.exec(raw);
+        if (m && m[1].trim()) {
+          return { forced: true, term: m[1].trim() };
+        }
+        return { forced: false, term: raw };
+      }
+
       function getInputResolution(rawQuery, explicitCat) {
         var raw = String(rawQuery || "").trim();
-        if (!raw) return { kind: "empty", query: "", productart: "", marke: "" };
+        if (!raw) return { kind: "empty", query: "", productart: "", marke: "", forcedFreetext: false };
+        var ft = parseFreetextSyntax(raw);
+        if (ft.forced) {
+          return { kind: "freetext", query: ft.term, productart: "", marke: "", forcedFreetext: true };
+        }
         var mapped = resolveMapping(raw);
         if (mapped && mapped.productart) {
           return {
@@ -1233,7 +1264,7 @@
       function renderProductLinkHtml(item, fallbackName, fallbackCat, rowItem) {
         var rawQuery = String((rowItem && (rowItem.query || rowItem.productName)) || fallbackName || "").trim();
         var res = getInputResolution(rawQuery, (rowItem && rowItem.catDetail) || fallbackCat || "");
-        var isFree = (rowItem && rowItem.matchMode === "freetext") || (!rowItem && res.kind === "freetext") ||
+        var isFree = (rowItem && (rowItem.matchMode === "freetext" || rowItem.forcedFreetext)) || (!rowItem && res.kind === "freetext") ||
                      (res.kind === "freetext" && !(item && item.productName && String(item.productName).trim().toLowerCase() === rawQuery.toLowerCase() && entries.some(function (e) { return String(e.productName || "").trim().toLowerCase() === rawQuery.toLowerCase(); })));
         var isMapped = (rowItem && rowItem.matchMode === "mapped") || res.kind === "mapped";
         var mappedArt = (rowItem && rowItem.catDetail) || res.productart || fallbackCat || "";
@@ -1266,12 +1297,15 @@
       }
 
       function findMatchingEntries(query, preferredStore, catDetailFilter, strictStore) {
-        var mapped = resolveMapping(query);
+        var ft = parseFreetextSyntax(query);
+        var forcedFree = ft.forced;
+        var cleanQuery = ft.term;
+        var mapped = forcedFree ? null : resolveMapping(cleanQuery);
         var mappedArt = mapped ? String(mapped.productart || "").trim().toLowerCase() : "";
         var mappedBrand = mapped ? String(mapped.marke || "").trim().toLowerCase() : "";
-        var rawLower = String(query || "").trim().toLowerCase();
-        var directArt = (!mappedArt && isDirectProductArt(rawLower)) ? rawLower : "";
-        var effectiveQuery = mappedArt || directArt || query;
+        var rawLower = String(cleanQuery || "").trim().toLowerCase();
+        var directArt = (!forcedFree && !mappedArt && isDirectProductArt(rawLower)) ? rawLower : "";
+        var effectiveQuery = mappedArt || directArt || cleanQuery;
         var q = String(effectiveQuery || "").trim().toLowerCase();
         var cf = String(catDetailFilter || "").trim().toLowerCase();
         var pool = entries.filter(function (it) {
@@ -2074,7 +2108,9 @@
         var qtyEl = document.getElementById("edit-qty-" + sIdx);
         var unitEl = document.getElementById("edit-unit-" + sIdx);
 
-        var newQuery = prodEl ? prodEl.value.trim().replace(/^\*+|\*+$/g, "").trim() : "";
+        var rawProdInput = prodEl ? prodEl.value.trim() : "";
+        var ftSave = parseFreetextSyntax(rawProdInput);
+        var newQuery = ftSave.term;
         if (!newQuery) {
           showStatus("err", "Produkt darf nicht leer sein.");
           if (prodEl) prodEl.focus();
@@ -2090,9 +2126,10 @@
         var latestPerStore = getLatestPerStore(matches);
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
-        var resSave = getInputResolution(newQuery, newCat);
+        var resSave = getInputResolution(rawProdInput, newCat);
         item.query = newQuery;
         item.matchMode = resSave.kind;
+        item.forcedFreetext = Boolean(resSave.forcedFreetext);
         if (resSave.kind === "mapped") {
           item.catDetail = resSave.productart || newCat || "";
           item.productName = sample.productName || newQuery;
