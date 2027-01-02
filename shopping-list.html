@@ -813,7 +813,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.32</span>
+        <span class="version-badge">Version 1.33</span>
       </div>
     </header>
 
@@ -1543,10 +1543,12 @@
 
         if (!storeKeys.length) {
           storeCardsEl.innerHTML = '<div class="empty">Noch keine Anbieter-Auswertung verfügbar.</div>';
-          document.getElementById("stat-best-store").textContent = "–";
+          var bestStoreElEmpty = document.getElementById("stat-best-store");
+          if (bestStoreElEmpty) bestStoreElEmpty.textContent = "–";
         } else {
           var bestStoreInfo = storeTotals[storeKeys[0]];
-          document.getElementById("stat-best-store").textContent = bestStoreInfo.storeName + " (" + fmtEur(bestStoreInfo.sum) + ")";
+          var bestStoreEl = document.getElementById("stat-best-store");
+          if (bestStoreEl) bestStoreEl.textContent = bestStoreInfo.storeName + " (" + fmtEur(bestStoreInfo.sum) + ")";
           storeCardsEl.innerHTML = storeKeys.map(function (stKey, idx) {
             var info = storeTotals[stKey];
             return '<div class="store-card">' +
@@ -1558,8 +1560,10 @@
           }).join("");
         }
 
-        document.getElementById("stat-count").textContent = String(totalQty);
-        document.getElementById("stat-best-total").textContent = fmtEur(bestTotal);
+        var cntEl = document.getElementById("stat-count");
+        if (cntEl) cntEl.textContent = String(totalQty);
+        var bestTotEl = document.getElementById("stat-best-total");
+        if (bestTotEl) bestTotEl.textContent = fmtEur(bestTotal);
         var selTotalEl = document.getElementById("stat-selected-total");
         if (selTotalEl) selTotalEl.textContent = fmtEur(selectedTotal);
       }
