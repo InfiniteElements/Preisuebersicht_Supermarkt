@@ -546,6 +546,44 @@
       display: inline-flex;
       gap: 4px;
       align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .bio-tri-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #e2e8f0;
+      padding: 2px;
+      border-radius: 6px;
+      gap: 2px;
+    }
+
+    .bio-tri-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .bio-tri-btn.active[data-bio-pref="any"] {
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.12);
+    }
+
+    .bio-tri-btn.active[data-bio-pref="bio"] {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .bio-tri-btn.active[data-bio-pref="nonbio"] {
+      background: #f59e0b;
+      color: #ffffff;
     }
 
     button.edit-btn {
@@ -862,7 +900,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.43</span>
+        <span class="version-badge">Version 1.44</span>
       </div>
     </header>
 
@@ -915,35 +953,6 @@
       </div>
     </section>
 
-    <!-- Block 3 -->
-    <section class="card" aria-label="Filter-Einstellungen">
-      <div class="card-header">
-        <h2 class="block-title">Filter-Einstellungen</h2>
-        <button type="button" id="btn-reset-filters" class="small-btn">Filter zurücksetzen</button>
-      </div>
-      <p class="filter-help">
-        Legt fest, wie Produkte verglichen werden (genau, Produkt oder Produktart) und ob Bio-Einträge ein- oder ausgeschlossen sind – wirkt sich auf Kennzahlen, Liste und Anbieter-Auswertung aus.
-      </p>
-      <div class="filter-rows">
-        <div class="filter-row-line">
-          <span class="filter-group-label">Produktvergleich</span>
-          <div class="segmented" role="group" aria-label="Produktvergleich">
-            <button type="button" class="seg-btn active" data-scope="exact">Genaues Produkt</button>
-            <button type="button" class="seg-btn" data-scope="product">Produkt vergleichen</button>
-            <button type="button" class="seg-btn" data-scope="category">Produktart vergleichen</button>
-          </div>
-        </div>
-        <div class="filter-row-line">
-          <span class="filter-group-label">Bio</span>
-          <div class="segmented" role="group" aria-label="Bio-Filter">
-            <button type="button" class="seg-btn active" data-bio="">Alle</button>
-            <button type="button" class="seg-btn" data-bio="bio">Bio</button>
-            <button type="button" class="seg-btn" data-bio="nonbio">Kein Bio</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Block 5 -->
     <section class="card" aria-label="Anbieter-Auswertung">
       <div class="card-header">
@@ -976,8 +985,7 @@
       var catalog = {};
       var storeLinks = {};
       var shoppingList = [];
-      var scopeMode = "exact";
-      var bioMode = "";
+      var editBioPref = "any";
       var STALE_DAYS = 7;
       var editingIdx = -1;
       var isNewDraft = false;
@@ -1290,13 +1298,20 @@
         return esc(storeName);
       }
 
-      function matchesBio(item) {
-        if (bioMode === "bio") return Boolean(item.bio);
-        if (bioMode === "nonbio") return !item.bio;
+      function normalizeBioPref(raw) {
+        var v = String(raw || "").trim().toLowerCase();
+        if (v === "bio" || v === "nonbio") return v;
+        return "any";
+      }
+
+      function matchesBioPref(entry, bioPref) {
+        var pref = normalizeBioPref(bioPref);
+        if (pref === "bio") return Boolean(entry && entry.bio);
+        if (pref === "nonbio") return !(entry && entry.bio);
         return true;
       }
 
-      function findMatchingEntries(query, preferredStore, catDetailFilter, strictStore) {
+      function findMatchingEntries(query, preferredStore, catDetailFilter, strictStore, bioPref) {
         var ft = parseFreetextSyntax(query);
         var forcedFree = ft.forced;
         var cleanQuery = ft.term;
@@ -1309,7 +1324,7 @@
         var q = String(effectiveQuery || "").trim().toLowerCase();
         var cf = String(catDetailFilter || "").trim().toLowerCase();
         var pool = entries.filter(function (it) {
-          if (!matchesBio(it)) return false;
+          if (!matchesBioPref(it, bioPref)) return false;
           var ean = String(it.ean || "").toLowerCase();
           var name = String(it.productName || "").toLowerCase();
           var brand = String(it.brand || "").toLowerCase();
@@ -1323,13 +1338,7 @@
           if (directArt) {
             return cat === directArt;
           }
-          if (scopeMode === "exact") {
-            return ean === q || name.indexOf(q) !== -1 || brand.indexOf(q) !== -1;
-          }
-          if (scopeMode === "product") {
-            return name.indexOf(q) !== -1 || brand.indexOf(q) !== -1 || ean.indexOf(q) !== -1;
-          }
-          return cat.indexOf(q) !== -1 || name.indexOf(q) !== -1 || ean.indexOf(q) !== -1;
+          return ean === q || name.indexOf(q) !== -1 || brand.indexOf(q) !== -1 || cat.indexOf(q) !== -1;
         });
 
         if (preferredStore) {
@@ -1536,8 +1545,9 @@
             var selStore = String(item.preferredStore || "").trim();
             var hasPrefStore = Boolean(selStore);
 
+            var itemBioPref = normalizeBioPref(item.bioPref);
             // 1) Alle Anbieter für besten Preis & Anbieter-Auswertung
-            var allMatches = findMatchingEntries(queryKey, "", catKey, false);
+            var allMatches = findMatchingEntries(queryKey, "", catKey, false, itemBioPref);
             if (!allMatches.length && item.ean) {
               allMatches = entries.filter(function (e) {
                 return String(e.ean || "").trim().toLowerCase() === String(item.ean).trim().toLowerCase();
@@ -1562,7 +1572,7 @@
 
             // 2) Zeile selbst: strikt nach gewähltem Anbieter, sonst bester Preis
             var matches = hasPrefStore
-              ? findMatchingEntries(queryKey, selStore, catKey, true)
+              ? findMatchingEntries(queryKey, selStore, catKey, true, itemBioPref)
               : allMatches;
             var latestPerStore = hasPrefStore ? getLatestPerStore(matches) : latestPerStoreForEval;
             var freshLatest = latestPerStore.filter(function (s) { return !s.isStale && parseNum(s.entry.price) !== null; });
@@ -1708,8 +1718,16 @@
                 '</div>'
               : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query, row.item.catDetail || '', row.item);
 
+            var curBioPref = normalizeBioPref(row.item.bioPref);
+            var bioToggleHtml =
+              '<div class="bio-tri-toggle" role="group" aria-label="Bio-Auswahl">' +
+                '<button type="button" class="bio-tri-btn' + (curBioPref === "any" ? ' active' : '') + '" data-bio-pref="any" data-bio-idx="' + row.idx + '" title="Bio egal / Alle">Alle</button>' +
+                '<button type="button" class="bio-tri-btn' + (curBioPref === "bio" ? ' active' : '') + '" data-bio-pref="bio" data-bio-idx="' + row.idx + '" title="Nur Bio">Bio</button>' +
+                '<button type="button" class="bio-tri-btn' + (curBioPref === "nonbio" ? ' active' : '') + '" data-bio-pref="nonbio" data-bio-idx="' + row.idx + '" title="Kein Bio">Kein Bio</button>' +
+              '</div>';
             var actionCellHtml = isEditing
               ? '<div class="row-actions">' +
+                  bioToggleHtml +
                   '<button type="button" class="small-btn save-btn" data-save="' + row.idx + '" title="Speichern" aria-label="Speichern">✓</button>' +
                   '<button type="button" class="small-btn" data-cancel="' + row.idx + '" title="Abbrechen" aria-label="Abbrechen">↩</button>' +
                 '</div>'
@@ -1817,10 +1835,29 @@
       });
 
       shoppingBody.addEventListener("click", function (e) {
+        var bioBtn = e.target.closest("button[data-bio-pref]");
+        if (bioBtn) {
+          var bIdx = Number(bioBtn.getAttribute("data-bio-idx"));
+          var bPref = normalizeBioPref(bioBtn.getAttribute("data-bio-pref"));
+          if (shoppingList[bIdx]) {
+            shoppingList[bIdx].bioPref = bPref;
+            saveShoppingList();
+            renderAll();
+          }
+          return;
+        }
+
         var editBtn = e.target.closest("button[data-edit]");
         if (editBtn) {
           var eIdx = Number(editBtn.getAttribute("data-edit"));
-          editingIdx = (editingIdx === eIdx) ? -1 : eIdx;
+          if (editingIdx === eIdx) {
+            editingIdx = -1;
+          } else {
+            editingIdx = eIdx;
+            if (shoppingList[eIdx] && !shoppingList[eIdx].bioPref) {
+              shoppingList[eIdx].bioPref = "any";
+            }
+          }
           renderAll();
           return;
         }
@@ -1870,37 +1907,7 @@
         renderAll();
       });
 
-      document.querySelectorAll(".seg-btn[data-scope]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          scopeMode = btn.getAttribute("data-scope") || "exact";
-          document.querySelectorAll(".seg-btn[data-scope]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          renderAll();
-        });
-      });
 
-      document.querySelectorAll(".seg-btn[data-bio]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          bioMode = btn.getAttribute("data-bio") || "";
-          document.querySelectorAll(".seg-btn[data-bio]").forEach(function (b) {
-            b.classList.toggle("active", b === btn);
-          });
-          renderAll();
-        });
-      });
-
-      document.getElementById("btn-reset-filters").addEventListener("click", function () {
-        scopeMode = "exact";
-        bioMode = "";
-        document.querySelectorAll(".seg-btn[data-scope]").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-scope") === "exact");
-        });
-        document.querySelectorAll(".seg-btn[data-bio]").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-bio") === "");
-        });
-        renderAll();
-      });
 
 
       shoppingBody.addEventListener("input", function (e) {
@@ -2122,7 +2129,9 @@
         var newUnit = unitEl ? normalizeQtyUnit(unitEl.value) : "x";
 
         var newCat = prodEl ? (prodEl.getAttribute("data-cat") || "") : (item.catDetail || "");
-        var matches = findMatchingEntries(newQuery, item.preferredStore || "", newCat, Boolean(String(item.preferredStore || "").trim()));
+        var itemBioPrefSave = normalizeBioPref(item.bioPref);
+        item.bioPref = itemBioPrefSave;
+        var matches = findMatchingEntries(newQuery, item.preferredStore || "", newCat, Boolean(String(item.preferredStore || "").trim()), itemBioPrefSave);
         var latestPerStore = getLatestPerStore(matches);
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
@@ -2178,6 +2187,7 @@
           imageUrl: "",
           date: "",
           preferredStore: "",
+          bioPref: "any",
           qty: 1,
           qtyUnit: "x",
           checked: false
