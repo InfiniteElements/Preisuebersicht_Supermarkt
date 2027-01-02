@@ -815,7 +815,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.36</span>
+        <span class="version-badge">Version 1.37</span>
       </div>
     </header>
 
@@ -936,10 +936,19 @@
       var isNewDraft = false;
       var COUNT_UNITS = ["x", "kg", "l", "St.", "m", "Paar", "Bund", "Blatt"];
       var mappings = {};
+      var knownProductArts = {};
+      function registerProductArt(rawArt) {
+        var a = String(rawArt || "").trim().toLowerCase();
+        if (a) knownProductArts[a] = true;
+      }
       function resolveMapping(raw) {
         if (!mappings || typeof mappings !== "object") return null;
         var k = String(raw || "").trim().toLowerCase();
         return (k && Object.prototype.hasOwnProperty.call(mappings, k)) ? mappings[k] : null;
+      }
+      function isDirectProductArt(raw) {
+        var k = String(raw || "").trim().toLowerCase();
+        return Boolean(k && knownProductArts[k]);
       }
 
       var statusBox = document.getElementById("status-box");
@@ -1068,7 +1077,12 @@
           var eRaw = localStorage.getItem(ENTRIES_KEY);
           if (eRaw) {
             var eParsed = JSON.parse(eRaw);
-            if (Array.isArray(eParsed)) entries = eParsed;
+            if (Array.isArray(eParsed)) {
+              entries = eParsed;
+              for (var k = 0; k < entries.length; k++) {
+                if (entries[k] && entries[k].catDetail) registerProductArt(entries[k].catDetail);
+              }
+            }
           }
           var cRaw = localStorage.getItem(CATALOG_KEY);
           if (cRaw) {
@@ -1171,7 +1185,9 @@
         var mapped = resolveMapping(query);
         var mappedArt = mapped ? String(mapped.productart || "").trim().toLowerCase() : "";
         var mappedBrand = mapped ? String(mapped.marke || "").trim().toLowerCase() : "";
-        var effectiveQuery = mappedArt || query;
+        var rawLower = String(query || "").trim().toLowerCase();
+        var directArt = (!mappedArt && isDirectProductArt(rawLower)) ? rawLower : "";
+        var effectiveQuery = mappedArt || directArt || query;
         var q = String(effectiveQuery || "").trim().toLowerCase();
         var cf = String(catDetailFilter || "").trim().toLowerCase();
         var pool = entries.filter(function (it) {
@@ -1185,6 +1201,9 @@
           if (!q) return true;
           if (mappedArt) {
             return cat === mappedArt || cat.indexOf(mappedArt) !== -1 || name.indexOf(mappedArt) !== -1;
+          }
+          if (directArt) {
+            return cat === directArt;
           }
           if (scopeMode === "exact") {
             return ean === q || name.indexOf(q) !== -1 || brand.indexOf(q) !== -1;
@@ -1941,9 +1960,10 @@
         var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
 
         var mappedSave = resolveMapping(newQuery);
+        var directArtSave = (!mappedSave && isDirectProductArt(newQuery)) ? newQuery : "";
         item.query = newQuery;
         item.productName = sample.productName || newQuery;
-        item.catDetail = newCat || (mappedSave && mappedSave.productart) || sample.catDetail || item.catDetail || "";
+        item.catDetail = newCat || (mappedSave && mappedSave.productart) || directArtSave || sample.catDetail || item.catDetail || "";
         item.ean = sample.ean || item.ean || "";
         item.brand = sample.brand || item.brand || "";
         item.amount = sample.amount !== undefined ? sample.amount : item.amount;
@@ -2069,10 +2089,32 @@
             var cols = lines[r].split(sep).map(function (c) { return c.replace(/^"|"$/g, "").trim(); });
             var term = (cols[iTerm] || "").toLowerCase();
             if (!term) continue;
+            var artVal = cols[iArt] || "";
             mappings[term] = {
-              productart: cols[iArt] || "",
+              productart: artVal,
               marke: iBrand !== -1 ? (cols[iBrand] || "") : ""
             };
+            registerProductArt(artVal);
+          }
+          renderAll();
+        })
+        .catch(function () {});
+
+      var CATEGORIES_URL = "./kategorien.csv";
+      fetch(CATEGORIES_URL + "?_ts=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (txt) {
+          if (!txt) return;
+          var lines = txt.replace(/^﻿/, "").split(/?
+/).filter(Boolean);
+          if (lines.length < 2) return;
+          var sep = lines[0].indexOf(";") !== -1 ? ";" : ",";
+          var headers = lines[0].split(sep).map(function (h) { return h.trim().toLowerCase(); });
+          var iArt = headers.indexOf("produktart");
+          if (iArt === -1) iArt = 0;
+          for (var r = 1; r < lines.length; r++) {
+            var cols = lines[r].split(sep).map(function (c) { return c.replace(/^"|"$/g, "").trim(); });
+            if (cols[iArt]) registerProductArt(cols[iArt]);
           }
           renderAll();
         })
@@ -2125,6 +2167,7 @@
                 imageUrl: iImg !== -1 ? sanitizeUrl(cols[iImg]) : "",
                 date: iDate !== -1 ? (cols[iDate] || "") : ""
               });
+              if (iCatD !== -1 && cols[iCatD]) registerProductArt(cols[iCatD]);
             }
             refreshControls();
             renderAll();
