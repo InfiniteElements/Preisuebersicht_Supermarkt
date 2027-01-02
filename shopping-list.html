@@ -815,7 +815,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.34</span>
+        <span class="version-badge">Version 1.35</span>
       </div>
     </header>
 
@@ -935,6 +935,12 @@
       var editingIdx = -1;
       var isNewDraft = false;
       var COUNT_UNITS = ["x", "kg", "l", "St.", "m", "Paar", "Bund", "Blatt"];
+      var mappings = {};
+      function resolveMapping(raw) {
+        if (!mappings || typeof mappings !== "object") return null;
+        var k = String(raw || "").trim().toLowerCase();
+        return (k && Object.prototype.hasOwnProperty.call(mappings, k)) ? mappings[k] : null;
+      }
 
       var statusBox = document.getElementById("status-box");
 
@@ -2038,12 +2044,7 @@
       refreshControls();
       renderAll();
 
-      var mappings = {};
       var MAPPINGS_URL = "./produkt_zuordnungen.csv";
-      function resolveMapping(raw) {
-        var k = String(raw || "").trim().toLowerCase();
-        return (k && mappings[k]) ? mappings[k] : null;
-      }
       fetch(MAPPINGS_URL + "?_ts=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.text() : ""; })
         .then(function (txt) {
