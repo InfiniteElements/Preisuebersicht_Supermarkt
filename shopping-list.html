@@ -844,7 +844,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <span class="version-badge">Version 1.41</span>
+        <span class="version-badge">Version 1.42</span>
       </div>
     </header>
 
@@ -966,14 +966,30 @@
       var COUNT_UNITS = ["x", "kg", "l", "St.", "m", "Paar", "Bund", "Blatt"];
       var mappings = {};
       var knownProductArts = {};
+      var productArtLabels = {};
       function registerProductArt(rawArt) {
-        var a = String(rawArt || "").trim().toLowerCase();
-        if (a) knownProductArts[a] = true;
+        var raw = String(rawArt || "").trim();
+        var a = raw.toLowerCase();
+        if (a) {
+          knownProductArts[a] = true;
+          if (!productArtLabels[a]) productArtLabels[a] = raw;
+        }
+      }
+      function getProductArtDisplayName(keyOrLabel) {
+        var raw = String(keyOrLabel || "").trim();
+        var k = raw.toLowerCase();
+        return productArtLabels[k] || raw;
       }
       function resolveMapping(raw) {
         if (!mappings || typeof mappings !== "object") return null;
         var k = String(raw || "").trim().toLowerCase();
-        return (k && Object.prototype.hasOwnProperty.call(mappings, k)) ? mappings[k] : null;
+        if (!k) return null;
+        if (Object.prototype.hasOwnProperty.call(mappings, k)) return mappings[k];
+        if (knownProductArts[k]) {
+          var displayArt = String(raw || "").trim();
+          return { productart: displayArt, marke: "", isSelfArt: true };
+        }
+        return null;
       }
       function isDirectProductArt(raw) {
         var k = String(raw || "").trim().toLowerCase();
@@ -1302,11 +1318,13 @@
 
         // 1) Zugeordnete Begriffe aus produkt_zuordnungen.csv (z. B. "Apfel" -> "Äpfel")
         var mapKeys = Object.keys(mappings || {});
+        var mappedTermSet = {};
         for (var m = 0; m < mapKeys.length; m++) {
           var termKey = mapKeys[m];
           var mObj = mappings[termKey];
           if (!mObj || !mObj.productart) continue;
           var art = String(mObj.productart || "").trim();
+          mappedTermSet[termKey] = true;
           if (q && termKey.indexOf(q) === -1 && art.toLowerCase().indexOf(q) === -1) continue;
           var displayTerm = termKey.charAt(0).toUpperCase() + termKey.slice(1);
           var mId = "map::" + termKey + "::" + art.toLowerCase();
@@ -1315,6 +1333,25 @@
             list.push({
               productName: displayTerm,
               catDetail: art,
+              bio: false,
+              isMapped: true
+            });
+          }
+        }
+
+        // 1b) Produktarten automatisch wie Selbst-Zuordnung behandeln (z. B. "Zucchini" -> "Zucchini")
+        var artKeys = Object.keys(knownProductArts || {});
+        for (var a = 0; a < artKeys.length; a++) {
+          var artKey = artKeys[a];
+          if (!artKey || mappedTermSet[artKey]) continue;
+          var artLabel = getProductArtDisplayName(artKey);
+          if (q && artKey.indexOf(q) === -1 && artLabel.toLowerCase().indexOf(q) === -1) continue;
+          var aId = "map::" + artKey + "::" + artKey;
+          if (!seen[aId]) {
+            seen[aId] = true;
+            list.push({
+              productName: artLabel,
+              catDetail: artLabel,
               bio: false,
               isMapped: true
             });
