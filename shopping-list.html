@@ -410,13 +410,69 @@
           </svg>
         </a>
         <a class="home-btn" href="./admin.html">Admin</a>
-        <span class="version-badge">Version 1.04</span>
+        <span class="version-badge">Version 1.18</span>
       </div>
     </header>
 
     <div id="status-box"></div>
 
     <!-- Block 1 -->
+    <section class="card" aria-label="Produkt">
+      <div class="card-header">
+        <h2 class="block-title">Produkt</h2>
+      </div>
+      <div class="product-grid">
+        <label>
+          Produkt / EAN / Marke suchen
+          <input type="text" id="search-input" list="product-datalist" placeholder="z. B. Milch, 4001234567890 oder REWE" />
+          <datalist id="product-datalist"></datalist>
+        </label>
+        <label>
+          Anzahl
+          <input type="number" id="qty-input" min="1" step="1" value="1" />
+        </label>
+        <label>
+          Anbieter (optional)
+          <select id="store-select">
+            <option value="">Bester Preis (automatisch)</option>
+          </select>
+        </label>
+        <button type="button" id="btn-add-item" class="primary">Zur Liste hinzufügen</button>
+      </div>
+    </section>
+
+    <!-- Block 2 -->
+    <section class="card" aria-label="Einkaufsliste">
+      <div class="card-header">
+        <h2 class="block-title">Einkaufsliste</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-clear-checked" class="small-btn">Erledigte entfernen</button>
+          <button type="button" id="btn-clear-list" class="small-btn danger">Liste leeren</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">✓</th>
+              <th>Produkt</th>
+              <th>Marke</th>
+              <th>Menge / Einheit</th>
+              <th>Anzahl</th>
+              <th>Anbieter</th>
+              <th>Preis</th>
+              <th>Grundpreis</th>
+              <th style="width:76px;">Aktion</th>
+            </tr>
+          </thead>
+          <tbody id="shopping-body">
+            <tr><td colspan="9" class="empty">Noch keine Artikel auf der Einkaufsliste.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Block 3 -->
     <section class="card" aria-label="Filter-Einstellungen">
       <div class="card-header">
         <h2 class="block-title">Filter-Einstellungen</h2>
@@ -445,32 +501,7 @@
       </div>
     </section>
 
-    <!-- Block 2 -->
-    <section class="card" aria-label="Produkt">
-      <div class="card-header">
-        <h2 class="block-title">Produkt</h2>
-      </div>
-      <div class="product-grid">
-        <label>
-          Produkt / EAN / Marke suchen
-          <input type="text" id="search-input" list="product-datalist" placeholder="z. B. Milch, 4001234567890 oder REWE" />
-          <datalist id="product-datalist"></datalist>
-        </label>
-        <label>
-          Anzahl
-          <input type="number" id="qty-input" min="1" step="1" value="1" />
-        </label>
-        <label>
-          Anbieter (optional)
-          <select id="store-select">
-            <option value="">Bester Preis (automatisch)</option>
-          </select>
-        </label>
-        <button type="button" id="btn-add-item" class="primary">Zur Liste hinzufügen</button>
-      </div>
-    </section>
-
-    <!-- Block 3 -->
+    <!-- Block 4 -->
     <section class="card" aria-label="Zusammenfassung">
       <div class="card-header">
         <h2 class="block-title">Zusammenfassung</h2>
@@ -489,37 +520,6 @@
           <div class="stat-label">Günstigster Anbieter (Gesamt)</div>
           <div class="stat-value" id="stat-best-store">–</div>
         </div>
-      </div>
-    </section>
-
-    <!-- Block 4 -->
-    <section class="card" aria-label="Einkaufsliste">
-      <div class="card-header">
-        <h2 class="block-title">Einkaufsliste</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btn-clear-checked" class="small-btn">Erledigte entfernen</button>
-          <button type="button" id="btn-clear-list" class="small-btn danger">Liste leeren</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:44px;">✓</th>
-              <th>Produkt</th>
-              <th>Marke</th>
-              <th>Menge / Einheit</th>
-              <th>Anzahl</th>
-              <th>Anbieter</th>
-              <th>Preis</th>
-              <th>Grundpreis</th>
-              <th style="width:76px;">Aktion</th>
-            </tr>
-          </thead>
-          <tbody id="shopping-body">
-            <tr><td colspan="9" class="empty">Noch keine Artikel auf der Einkaufsliste.</td></tr>
-          </tbody>
-        </table>
       </div>
     </section>
 
