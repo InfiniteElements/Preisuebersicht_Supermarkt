@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Einkaufsliste | Supermarkt Preisübersicht</title>
+  <title>Einkaufsliste</title>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -525,12 +525,54 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+
+    .qty-plain {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .product-inline-input {
+      width: 100%;
+      min-width: 140px;
+      padding: 4px 7px;
+      font-size: 0.86rem;
+      border: 1px solid var(--primary);
+      border-radius: 5px;
+      background: #fff;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    button.edit-btn {
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+
+    button.edit-btn:hover {
+      background: #dbeafe;
+    }
+
+    button.save-btn {
+      color: #166534;
+      border-color: #86efac;
+      background: #dcfce7;
+    }
+
+    button.save-btn:hover {
+      background: #bbf7d0;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="top-banner">
-      <h1>Einkaufsliste | Supermarkt Preisübersicht</h1>
+      <h1>Einkaufsliste</h1>
       <div class="top-banner-actions">
         <a class="home-btn" href="./index.html" title="Startseite / Home" aria-label="Startseite / Home">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -539,8 +581,7 @@
             <path d="M9.5 20v-6h5v6" />
           </svg>
         </a>
-        <a class="home-btn" href="./admin.html">Admin</a>
-        <span class="version-badge">Version 1.20</span>
+        <span class="version-badge">Version 1.21</span>
       </div>
     </header>
 
@@ -591,7 +632,7 @@
               <th>Preis</th>
               <th>Grundpreis</th>
               <th>Stand</th>
-              <th style="width:52px;">Aktion</th>
+              <th style="width:92px;">Aktion</th>
             </tr>
           </thead>
           <tbody id="shopping-body">
@@ -679,6 +720,7 @@
       var scopeMode = "exact";
       var bioMode = "";
       var STALE_DAYS = 7;
+      var editingIdx = -1;
       var COUNT_UNITS = ["x", "kg", "l", "St.", "m", "Paar", "Bund", "Blatt"];
 
       var statusBox = document.getElementById("status-box");
@@ -1138,14 +1180,33 @@
               ? '<a class="store-link store-link-sub" href="' + esc(storeLinkUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(storeLinkUrl) + '">↗</a>'
               : '';
 
+            var isEditing = (editingIdx === row.idx);
+            var qtyCellHtml = isEditing
+              ? '<div class="qty-inline-wrap">' +
+                  '<input type="number" class="qty-inline-input" id="edit-qty-' + row.idx + '" min="0.01" step="any" value="' + esc(String(row.qty)) + '" aria-label="Anzahl" />' +
+                  '<select class="unit-inline-select" id="edit-unit-' + row.idx + '" aria-label="Einheit">' + unitOptionsHtml + '</select>' +
+                '</div>'
+              : '<span class="qty-plain">' + esc(String(row.qty).replace(".", ",") + " " + row.qtyUnit) + '</span>';
+
+            var productCellHtml = isEditing
+              ? '<input type="text" class="product-inline-input" id="edit-product-' + row.idx + '" list="product-datalist" value="' + esc(row.item.query || row.item.productName || "") + '" aria-label="Produkt" />'
+              : renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query) + (row.refEntry.bio ? ' <span class="bio-badge">Bio</span>' : '');
+
+            var actionCellHtml = isEditing
+              ? '<div class="row-actions">' +
+                  '<button type="button" class="small-btn save-btn" data-save="' + row.idx + '" title="Speichern" aria-label="Speichern">✓</button>' +
+                  '<button type="button" class="small-btn" data-cancel="' + row.idx + '" title="Abbrechen" aria-label="Abbrechen">↩</button>' +
+                '</div>'
+              : '<div class="row-actions">' +
+                  '<button type="button" class="small-btn edit-btn" data-edit="' + row.idx + '" title="Bearbeiten" aria-label="Bearbeiten">✎</button>' +
+                  '<button type="button" class="small-btn danger" data-del="' + row.idx + '" title="Löschen" aria-label="Löschen">✕</button>' +
+                '</div>';
+
             rowsHtml.push(
               '<tr>' +
               '<td><input type="checkbox" data-check="' + row.idx + '"' + (row.item.checked ? ' checked' : '') + ' /></td>' +
-              '<td><div class="qty-inline-wrap">' +
-                '<input type="number" class="qty-inline-input" data-qty="' + row.idx + '" min="0.01" step="any" value="' + esc(String(row.qty)) + '" title="Anzahl anklicken zum Ändern" aria-label="Anzahl" />' +
-                '<select class="unit-inline-select" data-unit="' + row.idx + '" aria-label="Einheit">' + unitOptionsHtml + '</select>' +
-              '</div></td>' +
-              '<td>' + renderProductLinkHtml(row.refEntry, row.item.productName || row.item.query) + (row.refEntry.bio ? ' <span class="bio-badge">Bio</span>' : '') + '</td>' +
+              '<td>' + qtyCellHtml + '</td>' +
+              '<td>' + productCellHtml + '</td>' +
               '<td><div style="display:inline-flex;align-items:center;">' +
                 '<select class="store-inline-select" data-store="' + row.idx + '" aria-label="Anbieter wechseln">' + rowStoreOptions.join("") + '</select>' +
                 storeLinkIcon +
@@ -1153,7 +1214,7 @@
               '<td>' + (row.price !== null ? esc(fmtEur(row.price * row.qty)) : '–') + '</td>' +
               '<td>' + (up !== null ? esc(fmtEur(up) + " / " + unitStr) : '–') + '</td>' +
               '<td>' + renderFreshnessHtml(row.refDate, row.refAge) + '</td>' +
-              '<td><button type="button" class="small-btn danger" data-del="' + row.idx + '" title="Löschen" aria-label="Löschen">✕</button></td>' +
+              '<td>' + actionCellHtml + '</td>' +
               '</tr>'
             );
           }
@@ -1270,10 +1331,72 @@
       });
 
       shoppingBody.addEventListener("click", function (e) {
+        var editBtn = e.target.closest("button[data-edit]");
+        if (editBtn) {
+          var eIdx = Number(editBtn.getAttribute("data-edit"));
+          editingIdx = (editingIdx === eIdx) ? -1 : eIdx;
+          renderAll();
+          return;
+        }
+
+        var cancelBtn = e.target.closest("button[data-cancel]");
+        if (cancelBtn) {
+          editingIdx = -1;
+          renderAll();
+          return;
+        }
+
+        var saveBtn = e.target.closest("button[data-save]");
+        if (saveBtn) {
+          var sIdx = Number(saveBtn.getAttribute("data-save"));
+          var item = shoppingList[sIdx];
+          if (!item) return;
+
+          var prodEl = document.getElementById("edit-product-" + sIdx);
+          var qtyEl = document.getElementById("edit-qty-" + sIdx);
+          var unitEl = document.getElementById("edit-unit-" + sIdx);
+
+          var newQuery = prodEl ? prodEl.value.trim() : "";
+          if (!newQuery) {
+            showStatus("err", "Produkt darf nicht leer sein.");
+            if (prodEl) prodEl.focus();
+            return;
+          }
+
+          var newQtyVal = qtyEl ? parseNum(qtyEl.value) : null;
+          var newQty = (newQtyVal !== null && newQtyVal > 0) ? newQtyVal : 1;
+          var newUnit = unitEl ? normalizeQtyUnit(unitEl.value) : "x";
+
+          var matches = findMatchingEntries(newQuery, item.preferredStore || "");
+          var latestPerStore = getLatestPerStore(matches);
+          var sample = (latestPerStore[0] && latestPerStore[0].entry) || matches[0] || {};
+
+          item.query = newQuery;
+          item.productName = sample.productName || newQuery;
+          item.ean = sample.ean || item.ean || "";
+          item.brand = sample.brand || item.brand || "";
+          item.amount = sample.amount !== undefined ? sample.amount : item.amount;
+          item.unit = sample.unit || item.unit || "";
+          item.bio = sample.bio !== undefined ? Boolean(sample.bio) : item.bio;
+          item.productUrl = sample.productUrl || item.productUrl || "";
+          item.imageUrl = sample.imageUrl || item.imageUrl || "";
+          item.date = sample.date || item.date || "";
+          item.qty = newQty;
+          item.qtyUnit = newUnit;
+
+          editingIdx = -1;
+          saveShoppingList();
+          renderAll();
+          showStatus("ok", "Eintrag '" + item.productName + "' aktualisiert.");
+          return;
+        }
+
         var delBtn = e.target.closest("button[data-del]");
         if (delBtn) {
           var idx = Number(delBtn.getAttribute("data-del"));
           shoppingList.splice(idx, 1);
+          if (editingIdx === idx) editingIdx = -1;
+          else if (editingIdx > idx) editingIdx -= 1;
           saveShoppingList();
           renderAll();
         }
@@ -1281,6 +1404,7 @@
 
       document.getElementById("btn-clear-checked").addEventListener("click", function () {
         shoppingList = shoppingList.filter(function (it) { return !it.checked; });
+        editingIdx = -1;
         saveShoppingList();
         renderAll();
       });
@@ -1288,6 +1412,7 @@
       document.getElementById("btn-clear-list").addEventListener("click", function () {
         if (!shoppingList.length) return;
         shoppingList = [];
+        editingIdx = -1;
         saveShoppingList();
         renderAll();
       });
